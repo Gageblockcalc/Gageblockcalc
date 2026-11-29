@@ -1,3 +1,9 @@
+## 2026-11-29 — Weekly tool-deals newsletter signup (v1.0.145)
+
+- Home and the FAQ page now have a muted "Weekly machinist tool deals" email signup. It is a plain HTML form that POSTs to the Buttondown embed-subscribe endpoint (field name `email`), plus the line "Free, weekly, unsubscribe anytime." and a Past issues link to the archive. No third-party script and no tracker.
+- The home page Content-Security-Policy `form-action` now includes `https://buttondown.com` so the form can submit. No other CSP directive changed. The FAQ page has no CSP meta and did not get one. `algorithm.js` is unchanged. The locked "More from Nick: OppsGo free browser games" line is unchanged.
+- Version stamp is 1.0.145, the next patch after 1.0.144. `scripts/write-version.sh 1.0.145` wrote the stamp. Rollback is v1.0.144 at 94b0efd.
+
 ## 2026-11-27 — Footer Christmas games link (v1.0.144)
 
 - The seasonal footer games link now shows Free Christmas Games, pointing at https://oppsgo.com/christmas-games, from November 27 through December 31. Thanksgiving games stay through November 26. The date rule lives in `seasonal.js`, with the same window in `boot.js` and `faq-boot.js` for leftover Halloween catalog links. Static HTML ships the Christmas link as the current-season fallback. The top seasonal strip is unchanged: deals November 27–30, Christmas greeting from December 1.

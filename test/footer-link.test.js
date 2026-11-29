@@ -95,5 +95,22 @@ if (hub.textContent !== 'Machinist Hub') bad('hub mutated');
 runSwap([evergreen]);
 if (evergreen.href !== 'https://oppsgo.com/') bad('second pass mutated evergreen');
 
+
+const nlAction = 'action="https://buttondown.com/api/emails/embed-subscribe/machinisttooldeals"';
+if (!index.includes('Weekly machinist tool deals')) bad('home newsletter heading missing');
+if (!index.includes(nlAction) || !index.includes('method="post"')) bad('home newsletter form action missing');
+if (!index.includes('name="email"')) bad('home newsletter email field missing');
+if (!index.includes('Free, weekly, unsubscribe anytime.')) bad('home newsletter note missing');
+if (!index.includes('href="https://buttondown.com/machinisttooldeals"') || !index.includes('>Past issues</a>')) bad('home past issues link missing');
+if (!faq.includes('Weekly machinist tool deals')) bad('FAQ newsletter heading missing');
+if (!faq.includes(nlAction) || !faq.includes('method="post"') || !faq.includes('name="email"')) bad('FAQ newsletter form missing');
+if (!faq.includes('Free, weekly, unsubscribe anytime.')) bad('FAQ newsletter note missing');
+if (!faq.includes('href="https://buttondown.com/machinisttooldeals"') || !faq.includes('>Past issues</a>')) bad('FAQ past issues link missing');
+if (/Content-Security-Policy/i.test(faq)) bad('FAQ unexpectedly gained a CSP meta');
+const csp = (index.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [null, ''])[1];
+if (!csp.includes("form-action 'self' https://www.amazon.com https://buttondown.com")) bad('home CSP form-action does not allow buttondown.com');
+const cspNoFa = csp.replace(/form-action [^;]+/, '');
+if (/buttondown/i.test(cspNoFa)) bad('buttondown.com leaked into a CSP directive other than form-action');
+
 console.log(fail ? fail + ' FAILURES' : 'ALL PASS');
 process.exit(fail ? 1 : 0);
