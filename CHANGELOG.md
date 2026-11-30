@@ -1,3 +1,9 @@
+## 2026-11-30 — More sine bar angle stack recipes (v1.0.147)
+
+- Five new static stack recipe pages that fill remaining rows on the sine bar angle table: `/calculators/stacks/0.4358-in-81.html` (5 in bar at 5°, 5 × sin(5°) = 0.43577871 in → 0.200 + 0.135 + 0.1008), `/calculators/stacks/1.7365-in-81.html` (10 in bar at 10°, 1.73648178 in → 1.000 + 0.500 + 0.136 + 0.1005), `/calculators/stacks/2.5882-in-81.html` (10 in bar at 15°, 2.58819045 in → 2.000 + 0.350 + 0.138 + 0.1002), `/calculators/stacks/8.716-mm-88.html` (100 mm bar at 5°, 8.71557427 mm → 6.5 + 1.21 + 1.006), and `/calculators/stacks/34.202-mm-88.html` (100 mm bar at 20°, 34.20201433 mm → 30 + 2 + 1.2 + 1.002). Each stack comes from the existing solver and matches the sine bar angle table.
+- The sine bar page, the sine bar angle table, the 81-piece and 88-piece landing pages, the stacks index, llms.txt, and the sitemap link the new pages. Recipe count is now 56, the current cap. `algorithm.js` is unchanged.
+- Version stamp is 1.0.147. Rollback is v1.0.146 at 3309553.
+
 ## 2026-11-30 — Sine bar angle stack recipes (v1.0.146)
 
 - Three new static stack recipe pages for common sine bar angles: `/calculators/stacks/1.2941-in-81.html` (5 in bar at 15°, 5 × sin(15°) = 1.29409523 in → 1.000 + 0.144 + 0.1001 + 0.050), `/calculators/stacks/1.7101-in-81.html` (5 in bar at 20°, 1.71010072 in → 1.000 + 0.500 + 0.110 + 0.1001), and `/calculators/stacks/25.882-mm-88.html` (100 mm bar at 15°, 25.88190451 mm → 20 + 3.5 + 1.38 + 1.002). Each stack comes from the existing solver and matches the sine bar angle table.

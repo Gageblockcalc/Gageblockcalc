@@ -66,7 +66,7 @@ const SET_HUB = {
   sine: { href: 'https://askmachinist.com/guides/how-to-use-a-sine-bar-with-gage-blocks', label: 'Sine bar with gage blocks on AskMachinist' },
 };
 
-const SINE_SLUGS = new Set(['0.8682-in-81', '2.5000-in-81', '3.5355-in-81', '1.2941-in-81', '1.7101-in-81', '17.365-mm-88', '25.882-mm-88']);
+const SINE_SLUGS = new Set(['0.8682-in-81', '2.5000-in-81', '3.5355-in-81', '1.2941-in-81', '1.7101-in-81', '17.365-mm-88', '25.882-mm-88', '0.4358-in-81', '1.7365-in-81', '2.5882-in-81', '8.716-mm-88', '34.202-mm-88']);
 const AFF_REL = 'sponsored nofollow noopener';
 
 const GROUP_ORDER = [
@@ -324,7 +324,7 @@ function pageHtml(solved, near) {
   if (recipe.slug === '0.105-in-81' || recipe.slug === '0.210-in-81' || recipe.slug === '0.315-in-81' || recipe.slug === '0.420-in-81') {
     extra.push('<a href="https://askmachinist.com/guides/how-to-check-a-micrometer-with-gage-blocks" rel="noopener">Check a micrometer</a>');
   }
-  if (recipe.slug === '0.8682-in-81' || recipe.slug === '2.5000-in-81' || recipe.slug === '3.5355-in-81' || recipe.slug === '17.365-mm-88') {
+  if (SINE_SLUGS.has(recipe.slug)) {
     extra.push('<a href="/calculators/sine-bar-gage-block-stack.html">Sine bar height</a>');
   }
   if (recipe.slug === '0.625-in-81') extra.push('<a href="/calculators/stacks/0.625-in-36.html">0.625 in on the 36-piece set</a>');

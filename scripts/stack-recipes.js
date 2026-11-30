@@ -261,4 +261,29 @@ module.exports = [
     use: 'Three-quarter inch when both ends of the stack need a wear block. Without wear blocks, 0.750 in is the single 0.750 in block.',
     context: 'The two wear blocks consume 0.100 in, so the inside block is 0.650 in. The calculator lists 0.650 + 0.050 + 0.050. Put the wear blocks on the outside, marked or carbide face out, so the 0.650 in block stays off the work.',
   },
+  {
+    slug: '0.4358-in-81', target: '0.4358', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 5 in sine bar at 5 degrees, after rounding to 0.0001 in. 5 × sin(5°) is 0.43577871 in, which is 0.00002129 in under 0.4358 in.',
+    context: '0.1008 in clears the fourth decimal. 0.135 in clears the thousandths. 0.200 in, from the 0.050 in series, finishes the size. Three blocks, two joints. This is not 0.4375 in, which is 7/16 in and a different recipe on AskMachinist. A 10 in bar at 5 degrees is 0.8716 in.',
+  },
+  {
+    slug: '1.7365-in-81', target: '1.7365', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 10 in sine bar at 10 degrees, after rounding to 0.0001 in. 10 × sin(10°) is 1.73648178 in, which is 0.00001822 in under 1.7365 in.',
+    context: '0.1005 in clears the fourth decimal. 0.136 in clears the thousandths. 0.500 in and the 1 in block finish the size. Four blocks. 1.7365 in is close to the 5 in bar at 20 degrees, 1.7101 in, but it is not the same stack.',
+  },
+  {
+    slug: '2.5882-in-81', target: '2.5882', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 10 in sine bar at 15 degrees, after rounding to 0.0001 in. 10 × sin(15°) is 2.58819045 in, which is 0.00000955 in under 2.5882 in.',
+    context: '0.1002 in clears the fourth decimal. 0.138 in clears the thousandths. 0.350 in is in the 0.050 in series and the 2 in block finishes the size. Four blocks. A 5 in bar at 15 degrees is 1.2941 in, a different height, so check which bar is on the plate.',
+  },
+  {
+    slug: '8.716-mm-88', target: '8.716', set: 'metric-88', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 100 mm sine bar at 5 degrees, rounded to 0.001 mm. 100 × sin(5°) is 8.71557427 mm, which is 0.00042573 mm under 8.716 mm.',
+    context: '1.006 mm clears the thousandths. 1.21 mm clears the hundredths. 6.5 mm is in the 0.5 mm series, which runs from 0.5 mm through 9.5 mm. Three blocks. The repeating step of this set is 0.001 mm, so the sine height is rounded to 0.001 mm.',
+  },
+  {
+    slug: '34.202-mm-88', target: '34.202', set: 'metric-88', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 100 mm sine bar at 20 degrees, rounded to 0.001 mm. 100 × sin(20°) is 34.20201433 mm, which is 0.00001433 mm above 34.202 mm.',
+    context: '1.002 mm clears the thousandths. 1.2 mm is in the 0.01 mm series, 1.01 mm through 1.49 mm. 2 mm is in the 0.5 mm series and 30 mm is in the 10 mm series. Four blocks. The 88-piece long steps are 10 mm, so 34 mm is not one block.',
+  },
 ];
