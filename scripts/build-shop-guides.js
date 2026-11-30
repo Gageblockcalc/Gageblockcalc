@@ -1192,7 +1192,7 @@ patchOnce(
   'calculators/metric-gage-block-stack.html',
   'ceramic-vs-steel-vs-carbide-gage-blocks.html',
   '<a href="/calculators/sine-bar-gage-block-stack.html">Sine bar stack</a></nav>',
-  '<a href="/calculators/sine-bar-gage-block-stack.html">Sine bar stack</a> <a href="/calculators/inch-mm-gage-block-conversion.html">Inch–mm conversion</a> <a href="/calculators/gage-block-temperature-correction.html">Temperature correction</a> <a href="/guides/ceramic-vs-steel-vs-carbide-gage-blocks.html">Ceramic, steel, carbide</a></nav>'
+  '<a href="/calculators/sine-bar-gage-block-stack.html">Sine bar stack</a> <a href="/calculators/inch-mm-gage-block-conversion.html">Inch–mm conversion</a> <a href="/calculators/gage-block-temperature-correction.html">Temperature correction</a> <a href="/calculators/gage-block-stack-tolerance.html">Stack tolerance by grade</a> <a href="/guides/ceramic-vs-steel-vs-carbide-gage-blocks.html">Ceramic, steel, carbide</a></nav>'
 );
 
 patchOnce(
@@ -1242,6 +1242,7 @@ const smBody =
     ['https://gageblockcalc.com/guides/ceramic-vs-steel-vs-carbide-gage-blocks.html', '0.7'],
     ['https://gageblockcalc.com/calculators/sine-bar-angle-table.html', '0.8'],
     ['https://gageblockcalc.com/calculators/gage-block-temperature-correction.html', '0.8'],
+    ['https://gageblockcalc.com/calculators/gage-block-stack-tolerance.html', '0.8'],
     ['https://gageblockcalc.com/calculators/inch-mm-gage-block-conversion.html', '0.8']
   ]
     .map(
@@ -1278,6 +1279,7 @@ const llmsBlock = `## Shop how-tos
 - Ceramic, steel, and carbide: https://gageblockcalc.com/guides/ceramic-vs-steel-vs-carbide-gage-blocks.html
 - Sine bar angle table: https://gageblockcalc.com/calculators/sine-bar-angle-table.html
 - Temperature correction: https://gageblockcalc.com/calculators/gage-block-temperature-correction.html
+- Stack tolerance by grade: https://gageblockcalc.com/calculators/gage-block-stack-tolerance.html
 - Inch and millimetre conversion: https://gageblockcalc.com/calculators/inch-mm-gage-block-conversion.html
 `;
 if (llms.includes('## Shop how-tos')) {

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gage Block Stack Tolerance by Grade | GageBlockCalc</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Look up published ASME B89.1.9 length limits for grades 00, 0, AS-1, and AS-2, then add them for a stack. Only listed size rows. The certificate governs.">
+<link rel="canonical" href="https://gageblockcalc.com/calculators/gage-block-stack-tolerance.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Gage Block Stack Tolerance by Grade"><meta property="og:description" content="Look up published ASME B89.1.9 length limits for grades 00, 0, AS-1, and AS-2, then add them for a stack. Only listed size rows. The certificate governs.">
+<meta property="og:url" content="https://gageblockcalc.com/calculators/gage-block-stack-tolerance.html"><meta property="og:image" content="https://gageblockcalc.com/icons/og-image.png?v=2026-10-27">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"HowTo","name":"How to look up a gage block stack chart-limit envelope","step":[{"@type":"HowToStep","name":"List the nominal blocks","text":"Enter each block in inches, for example 1.000, 0.144, 0.1001, and 0.050."},{"@type":"HowToStep","name":"Pick the grade on the certificate","text":"This page uses grades 00, 0, AS-1, and AS-2. Grade K is not in the published length table used here."},{"@type":"HowToStep","name":"Read the published row for each size","text":"A 1.000 in block uses the over 0.400 in through 1.000 in row. A 0.050 in block uses the through 0.050 in row. Sizes in a range this site does not list, including over 2 in through 3 in, are not computed."},{"@type":"HowToStep","name":"Add the listed limits only","text":"For an AS-2 stack of 1.000 + 0.144 + 0.1001 + 0.050 the published limits are ±24, ±18, ±18, and ±24 millionths of an inch. The sum of those figures is ±84 millionths, or ±0.000084 in. That sum is a chart-limit envelope, not a calibration."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this page replace a calibration certificate?","acceptedAnswer":{"@type":"Answer","text":"No. The figures are published length-limit values from comparison charts of ASME B89.1.9. The measured deviation of each block you have is on the calibration certificate, and that is what you use on a job."}},{"@type":"Question","name":"Why is a 3 inch block not computed?","acceptedAnswer":{"@type":"Answer","text":"The length table published on this site and on AskMachinist lists through 2 in, then over 3 in through 4 in. It does not list over 2 in through 3 in. A 3.000 in block sits in that gap, so this page will not invent a number for it."}},{"@type":"Question","name":"What is the chart-limit envelope?","acceptedAnswer":{"@type":"Answer","text":"It is the sum of the published plus-or-minus length limits for the blocks you entered, when every block falls in a listed row. It is not a measurement uncertainty, not a stack from the solver, and not a substitute for the certificate."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GageBlockCalc","item":"https://gageblockcalc.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://gageblockcalc.com/calculators/"},{"@type":"ListItem","position":3,"name":"Stack tolerance by grade","item":"https://gageblockcalc.com/calculators/gage-block-stack-tolerance.html"}]}]</script>
+<style>html{box-sizing:border-box}*,*:before,*:after{box-sizing:inherit}body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;background:#f8fafc;color:#0f172a;line-height:1.6;overflow-wrap:anywhere}a{color:#0a58ca}h1{font-size:1.6rem;line-height:1.25}h2{margin-top:2rem;font-size:1.2rem;color:#0f172a}.card{background:#fff;border:1px solid #e2e8f0;border-radius:.6rem;padding:1rem 1.2rem;margin:1rem 0}.f{font-family:ui-monospace,monospace;background:#f1f5f9;padding:.6rem .8rem;border-radius:.4rem;display:block;overflow-x:auto;max-width:100%}.cta{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;background:#0a58ca;color:#fff;font-weight:700;padding:.6rem 1rem;border-radius:.45rem;text-decoration:none;margin:.25rem .5rem .25rem 0}.table-wrap{overflow-x:auto;max-width:100%;margin:.5rem 0 1rem}table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid #e2e8f0;padding:.4rem .45rem;text-align:left;vertical-align:top}details{margin:.6rem 0;padding:.7rem 1rem;background:#fff;border:1px solid #e2e8f0;border-radius:.5rem}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}nav.rel a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;margin-right:.35rem;max-width:100%}main p a:not(.cta){display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;max-width:100%}header.gbc-brand{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;row-gap:.4rem;padding:.25rem 0 1rem;margin-bottom:1rem;border-bottom:1px solid #e2e8f0}header.gbc-brand>a{min-height:44px;display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;font-weight:700;font-size:1.15rem}footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.9rem;color:#334155}footer a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;max-width:100%;padding:.15rem .45rem}.legal-nav{font-weight:700}.seasonal-xlink,.nick-also{margin:.75rem 0 0}.calc-version{margin-top:.4rem;font-size:12px;color:#595959}label.lbl{font-weight:600;font-size:.92rem;display:block;margin:.7rem 0 .25rem}input,select{width:100%;max-width:100%;font:inherit;padding:.45rem .55rem;border:1px solid #cbd5e1;border-radius:.4rem;background:#fff;color:#0f172a;min-height:44px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.65rem}.note{font-size:.92rem;color:#334155}.big{font-size:1.35rem;font-weight:700;margin:.2rem 0}ol.steps{padding-left:1.2rem}ol.steps li{margin:.35rem 0}@media(max-width:420px){body{padding:1rem}h1{font-size:1.35rem}}@media print{.no-print,header,footer{display:none !important}body{background:#fff;max-width:none;color:#000}a{color:#000;text-decoration:none}}</style>
+</head><body>
+<header class="gbc-brand"><a href="/"><img src="/icons/favicon.svg?v=2026-10-27" width="32" height="32" alt="GageBlockCalc logo">GageBlockCalc</a><span style="opacity:.7;font-size:.9rem">Free gage block stack calculator</span></header>
+<script>/* Sync seasonal strip. Inserted during parse so the line is in the first layout. Keep in step with seasonal.js. */
+(function(){
+  if(document.getElementById('gbc-season'))return;
+  var d=new Date(),m=d.getMonth(),day=d.getDate(),id='',spec=null;
+  if(m===10&&day>=18&&day<=26)id='thanksgiving';
+  else if(m===10&&day>=27)id='deals';
+  else if(m===11)id='christmas';
+  if(id==='thanksgiving')spec=['\uD83E\uDD83','Happy Thanksgiving from GageBlockCalc. The ','/','stack calculator',' is free, with no login.'];
+  else if(id==='deals')spec=['\uD83D\uDED2','Black Friday and Cyber Monday: see our ','/black-friday-machinist-tool-deals.html','machinist tool guide',''];
+  else if(id==='christmas')spec=['\uD83C\uDF84','Merry Christmas from GageBlockCalc. ','https://askmachinist.com/guides/machinist-christmas-gift-guide','Gift ideas for machinists',''];
+  if(!spec)return;
+  var s=document.currentScript;
+  if(!s||!s.parentNode)return;
+  var p=document.createElement('p');
+  p.id='gbc-season';
+  p.className='gbc-season no-print';
+  p.setAttribute('role','note');
+  p.setAttribute('data-gbc-season',id);
+  var home=s.parentNode.classList&&s.parentNode.classList.contains('container');
+  p.style.cssText='box-sizing:border-box;display:block;max-width:100%;min-height:2.25rem;margin:'+(home?'0':'.75rem 0 0')+';padding:.35rem .7rem;font-size:.875rem;line-height:1.4;text-align:left;background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;overflow-wrap:anywhere';
+  var em=document.createElement('span');
+  em.setAttribute('aria-hidden','true');
+  em.textContent=spec[0]+' ';
+  p.appendChild(em);
+  p.appendChild(document.createTextNode(spec[1]));
+  var a=document.createElement('a');
+  a.setAttribute('href',spec[2]);
+  a.textContent=spec[3];
+  a.style.cssText='color:#0a58ca;display:inline;min-height:0;text-decoration:underline;text-underline-offset:2px';
+  if(spec[2].indexOf('https:')===0)a.setAttribute('rel','noopener');
+  p.appendChild(a);
+  if(spec[4])p.appendChild(document.createTextNode(spec[4]));
+  s.parentNode.insertBefore(p,s.nextSibling);
+})();</script>
+<main>
+<h1>Gage Block Stack Tolerance by Grade</h1>
+<p>A grade is the length tolerance the blocks were made and certified to. It is not a different stack. The stack calculator on this site adds nominal sizes. This page looks up the <b>published ASME B89.1.9 length limits</b> already listed on the <a href="/guides/gage-block-grades.html">grades guide</a> and on AskMachinist's grades page, then adds those figures when every block falls in a listed size row.</p>
+<p>The result is a <b>chart-limit envelope</b>, in millionths of an inch. It is not a calibration, not a measurement uncertainty, and not a substitute for the certificate that came with the set. The measured deviation of each block you have is on that certificate, and that is what you use on a job. Variation in length and flatness are separate limits in the standard and are not in this table.</p>
+
+<h2>Published length limits</h2>
+<p>Values are millionths of an inch (±0.000001 in). The first three rows are on this site's grades guide, from comparison charts of ASME B89.1.9. The last two rows, and the more precise "over … through …" wording, are from the same figures as summarized on AskMachinist's grades page as a summary of ASME B89.1.9-2002. Grade K is not in this table. Over 2 in through 3 in is not listed on either page, so a 3 in block is not computed here.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Nominal length</th><th>Grade 00</th><th>Grade 0</th><th>Grade AS-1</th><th>Grade AS-2</th></tr></thead>
+<tbody>
+<tr><td>Through 0.050 in</td><td>±4</td><td>±6</td><td>±12</td><td>±24</td></tr>
+<tr><td>Over 0.050 in through 0.400 in</td><td>±3</td><td>±5</td><td>±8</td><td>±18</td></tr>
+<tr><td>Over 0.400 in through 1.000 in</td><td>±3</td><td>±6</td><td>±12</td><td>±24</td></tr>
+<tr><td>Over 1 in through 2 in</td><td>±4</td><td>±8</td><td>±16</td><td>±32</td></tr>
+<tr><td>Over 3 in through 4 in</td><td>±6</td><td>±12</td><td>±24</td><td>±48</td></tr>
+</tbody></table></div>
+<p class="note">Longer blocks, and sizes in the unlisted 2 in to 3 in gap, have no figure on this page. Use the standard itself or the certificate for those sizes. This table is inch only. It does not compute ISO 3650 metric grades.</p>
+
+<h2>Calculator</h2>
+<div class="card" id="tolCalc">
+<div class="fields">
+<div><label class="lbl" for="grade">Grade</label><select id="grade"><option value="00">00</option><option value="0">0</option><option value="AS-1">AS-1</option><option value="AS-2" selected>AS-2</option></select></div>
+<div style="grid-column:1/-1"><label class="lbl" for="blocks">Block sizes in inches</label><input id="blocks" type="text" inputmode="decimal" value="1.000, 0.144, 0.1001, 0.050" spellcheck="false" autocomplete="off"></div>
+</div>
+<p class="note">Separate sizes with commas or plus signs. The default is the 1.2941 in sine-bar stack: 1.000 + 0.144 + 0.1001 + 0.050.</p>
+<div class="table-wrap" id="resultTable"></div>
+<p id="envelopeOut" class="big"></p>
+<p id="noteOut" class="note"></p>
+<p id="linkOut"></p>
+</div>
+
+<h2>Worked example</h2>
+<p>A 5 in sine bar at 15° uses a 1.2941 in stack: 1.000 + 0.144 + 0.1001 + 0.050 on the 81-piece set. For grade AS-2 the published limits are:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Block</th><th>Published row</th><th>AS-2 limit</th></tr></thead>
+<tbody>
+<tr><td>1.000 in</td><td>Over 0.400 in through 1.000 in</td><td>±24</td></tr>
+<tr><td>0.144 in</td><td>Over 0.050 in through 0.400 in</td><td>±18</td></tr>
+<tr><td>0.1001 in</td><td>Over 0.050 in through 0.400 in</td><td>±18</td></tr>
+<tr><td>0.050 in</td><td>Through 0.050 in</td><td>±24</td></tr>
+</tbody></table></div>
+<span class="f">±24 + ±18 + ±18 + ±24 = ±84 millionths of an inch = ±0.000084 in</span>
+<p>That 84 millionths figure is the sum of the chart limits, not the measured error of a real stack. If the certificate lists a departure for each block, add those measured values instead. <a href="/?target=1.2941&amp;set=inch-81&amp;wear=0">Open 1.2941 in on the 81-piece set</a> for the nominal stack, or see the <a href="/calculators/stacks/1.2941-in-81.html">1.2941 in recipe</a>.</p>
+<p>The same four blocks in grade 00 use ±3, ±3, ±3, and ±4, which add to ±13 millionths, or ±0.000013 in. A 3.000 in block has no published row on this page, so the form will say that size is unlisted rather than invent a number.</p>
+
+<h2>On this site</h2>
+<nav class="rel"><a href="/guides/gage-block-grades.html">Gage block grades</a> <a href="/calculators/gage-block-temperature-correction.html">Temperature correction</a> <a href="/calculators/stacks/1.2941-in-81.html">1.2941 in recipe</a></nav>
+<h2>On Ask a Machinist</h2>
+<nav class="rel"><a href="https://askmachinist.com/guides/gage-block-grades-explained" rel="noopener">Gage block grades explained</a> <a href="https://askmachinist.com/guides/how-to-choose-a-gage-block-set" rel="noopener">How to choose a gage block set</a> <a href="https://askmachinist.com/guides/how-to-build-a-gage-block-stack" rel="noopener">How to build a stack</a></nav>
+<h2>FAQ</h2>
+<details><summary>Does this page replace a calibration certificate?</summary><p>No. The figures are published length-limit values from comparison charts of ASME B89.1.9. The measured deviation of each block you have is on the calibration certificate, and that is what you use on a job.</p></details>
+<details><summary>Why is a 3 inch block not computed?</summary><p>The length table published on this site and on AskMachinist lists through 2 in, then over 3 in through 4 in. It does not list over 2 in through 3 in. A 3.000 in block sits in that gap, so this page will not invent a number for it.</p></details>
+<details><summary>What is the chart-limit envelope?</summary><p>It is the sum of the published plus-or-minus length limits for the blocks you entered, when every block falls in a listed row. It is not a measurement uncertainty, not a stack from the solver, and not a substitute for the certificate.</p></details>
+<script src="/js/shop-calcs.js"></script>
+<script>
+(function () {
+  var S = window.GBCShop;
+  if (!S) return;
+  var gradeEl = document.getElementById('grade');
+  var blocksEl = document.getElementById('blocks');
+  var tableEl = document.getElementById('resultTable');
+  var envEl = document.getElementById('envelopeOut');
+  var noteEl = document.getElementById('noteOut');
+  var linkEl = document.getElementById('linkOut');
+  function fmtIn(n) {
+    var s = String(n);
+    if (s.indexOf('e') >= 0 || s.indexOf('E') >= 0) return n.toFixed(6).replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+  function render() {
+    var parsed = S.parseBlockSizes(blocksEl.value);
+    tableEl.innerHTML = '';
+    envEl.textContent = '';
+    noteEl.textContent = '';
+    linkEl.innerHTML = '';
+    if (parsed.error) {
+      noteEl.textContent = 'Enter nominal block sizes in inches, separated by commas or plus signs.';
+      return;
+    }
+    if (!parsed.sizes.length) {
+      noteEl.textContent = 'Enter at least one block size in inches.';
+      return;
+    }
+    var result = S.stackChartEnvelope(parsed.sizes, gradeEl.value);
+    var rows = '';
+    var i;
+    for (i = 0; i < result.blocks.length; i++) {
+      var b = result.blocks[i];
+      if (b.listed) {
+        rows += '<tr><td>' + fmtIn(b.inches) + ' in</td><td>' + b.row + '</td><td>±' + b.plusMinusMicroinch + '</td></tr>';
+      } else {
+        rows += '<tr><td>' + fmtIn(b.inches) + ' in</td><td>Not listed on this page</td><td>—</td></tr>';
+      }
+    }
+    tableEl.innerHTML = '<table><thead><tr><th>Block</th><th>Published row</th><th>Limit (µin)</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    if (result.complete) {
+      envEl.textContent = 'Chart-limit envelope: ±' + result.sumMicroinch + ' millionths of an inch (±' + (result.sumMicroinch / 1e6).toFixed(6).replace(/0+$/, '0') + ' in).';
+      noteEl.textContent = 'This is the sum of the published length limits, not a calibration. Use the certificate deviations on a job.';
+      var sum = 0;
+      for (i = 0; i < parsed.sizes.length; i++) sum += parsed.sizes[i];
+      var href = S.stackHref(sum, 'inch-81');
+      if (href) {
+        var a = document.createElement('a');
+        a.className = 'cta';
+        a.href = href;
+        a.textContent = 'Open the ' + S.queryNumber(sum) + ' in nominal stack';
+        linkEl.appendChild(a);
+      }
+    } else {
+      envEl.textContent = 'No envelope: at least one size is outside the published rows.';
+      noteEl.textContent = 'Over 2 in through 3 in, and sizes over 4 in, are not listed on this page. This calculator will not invent a number for them.';
+    }
+  }
+  gradeEl.addEventListener('change', render);
+  blocksEl.addEventListener('input', render);
+  render();
+})();
+</script>
+</main>
+<footer><a href="/">Calculator</a> · <a href="/calculators/">All calculators</a> · <a href="/calculators/stacks/">Common sizes</a> · <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar</a> · <a href="/llms.txt">llms.txt</a> · <a href="/faq.html">FAQ</a><br>Free, no login. Always verify critical stacks against your set's calibration certificate.<p class="legal-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p><p class="seasonal-xlink no-print"><span aria-hidden="true">🎄</span> <a href="https://askmachinist.com/guides/machinist-christmas-gift-guide" rel="noopener">Machinist Christmas gift guide</a> · <a data-gbc-games="1" href="https://oppsgo.com/christmas-games" target="_blank" rel="noopener">Free Christmas Games</a></p><p class="nick-also no-print">More from Nick: <a href="https://oppsgo.com">OppsGo</a> free browser games · <a href="/arcade/">Break Room</a></p><p class="gbc-legal">© 2026 GageBlockCalc</p><div class="calc-version no-print"><span id="calcVersion" class="notranslate" translate="no"></span></div></footer>
+<script src="/seasonal.js" defer></script>
+<script src="/version.js" defer></script>
+</body></html>
