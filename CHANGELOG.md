@@ -1,3 +1,9 @@
+## 2026-11-30 — Sine bar angle stack recipes (v1.0.146)
+
+- Three new static stack recipe pages for common sine bar angles: `/calculators/stacks/1.2941-in-81.html` (5 in bar at 15°, 5 × sin(15°) = 1.29409523 in → 1.000 + 0.144 + 0.1001 + 0.050), `/calculators/stacks/1.7101-in-81.html` (5 in bar at 20°, 1.71010072 in → 1.000 + 0.500 + 0.110 + 0.1001), and `/calculators/stacks/25.882-mm-88.html` (100 mm bar at 15°, 25.88190451 mm → 20 + 3.5 + 1.38 + 1.002). Each stack comes from the existing solver and matches the sine bar angle table.
+- The sine bar page, the sine bar angle table, the 81-piece and 88-piece landing pages, the stacks index, llms.txt, and the sitemap link the new pages. The recipe cap in `build-stacks.js` and `test/stacks.test.js` moved from 48 to 56. Stack sitemap entries can now carry their own `lastmod`. `algorithm.js` is unchanged.
+- Version stamp is 1.0.146. Rollback is v1.0.145 at e3e0634.
+
 ## 2026-11-29 — Weekly tool-deals newsletter signup (v1.0.145)
 
 - Home and the FAQ page now have a muted "Weekly machinist tool deals" email signup. It is a plain HTML form that POSTs to the Buttondown embed-subscribe endpoint (field name `email`), plus the line "Free, weekly, unsubscribe anytime." and a Past issues link to the archive. No third-party script and no tracker.
