@@ -471,6 +471,7 @@ function llmsText(solvedAll) {
   lines.push('- Ceramic, steel, and carbide: https://gageblockcalc.com/guides/ceramic-vs-steel-vs-carbide-gage-blocks.html');
   lines.push('- Sine bar angle table: https://gageblockcalc.com/calculators/sine-bar-angle-table.html');
   lines.push('- Temperature correction: https://gageblockcalc.com/calculators/gage-block-temperature-correction.html');
+  lines.push('- Stack tolerance by grade: https://gageblockcalc.com/calculators/gage-block-stack-tolerance.html');
   lines.push('- Inch and millimetre conversion: https://gageblockcalc.com/calculators/inch-mm-gage-block-conversion.html');
   lines.push('');
   lines.push('## AskMachinist');

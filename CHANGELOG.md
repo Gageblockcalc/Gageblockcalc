@@ -1,3 +1,9 @@
+## 2026-11-30 — Stack tolerance by grade (v1.0.148)
+
+- New `/calculators/gage-block-stack-tolerance.html`. It looks up the published ASME B89.1.9 length limits already listed on the grades guide (through 1 in) and on AskMachinist's grades page (over 1 in through 2 in, and over 3 in through 4 in), then adds those figures for a stack when every block falls in a listed row. The default example is the 1.2941 in sine-bar stack (1.000 + 0.144 + 0.1001 + 0.050): AS-2 sums to ±84 millionths of an inch, grade 00 to ±13. The result is labeled a chart-limit envelope. The certificate governs. Over 2 in through 3 in, including 3.000 in, is unlisted and is not computed. Grade K and ISO 3650 metric grades are not in the table. No invented numbers. `algorithm.js` is unchanged.
+- The calculators index, the grades guide, the home related-guides list, sitemap, and `llms.txt` link the page. Lookup lives in `js/shop-calcs.js`.
+- Version stamp is 1.0.148. Rollback is v1.0.147 at 348d6b3.
+
 ## 2026-11-30 — More sine bar angle stack recipes (v1.0.147)
 
 - Five new static stack recipe pages that fill remaining rows on the sine bar angle table: `/calculators/stacks/0.4358-in-81.html` (5 in bar at 5°, 5 × sin(5°) = 0.43577871 in → 0.200 + 0.135 + 0.1008), `/calculators/stacks/1.7365-in-81.html` (10 in bar at 10°, 1.73648178 in → 1.000 + 0.500 + 0.136 + 0.1005), `/calculators/stacks/2.5882-in-81.html` (10 in bar at 15°, 2.58819045 in → 2.000 + 0.350 + 0.138 + 0.1002), `/calculators/stacks/8.716-mm-88.html` (100 mm bar at 5°, 8.71557427 mm → 6.5 + 1.21 + 1.006), and `/calculators/stacks/34.202-mm-88.html` (100 mm bar at 20°, 34.20201433 mm → 30 + 2 + 1.2 + 1.002). Each stack comes from the existing solver and matches the sine bar angle table.

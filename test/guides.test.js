@@ -22,6 +22,7 @@ const pages = [
   'guides/ceramic-vs-steel-vs-carbide-gage-blocks.html',
   'calculators/sine-bar-angle-table.html',
   'calculators/gage-block-temperature-correction.html',
+  'calculators/gage-block-stack-tolerance.html',
   'calculators/inch-mm-gage-block-conversion.html'
 ];
 
@@ -42,6 +43,7 @@ const allowedAsk = new Set([
   'https://askmachinist.com/tools/sine-bar-calculator',
   'https://askmachinist.com/guides/how-to-use-a-sine-bar-with-gage-blocks',
   'https://askmachinist.com/guides/gage-block-care-wear-blocks',
+  'https://askmachinist.com/guides/gage-block-grades-explained',
   'https://askmachinist.com/guides/machinist-christmas-gift-guide'
 ]);
 
