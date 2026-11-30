@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Angle Gage Block Combination Calculator | GageBlockCalc</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Combine angle gage blocks to a target angle. Enter the angles marked on your blocks. Addition, or subtraction when a block is wrung the other way. Plain arithmetic, not a certificate.">
+<link rel="canonical" href="https://gageblockcalc.com/calculators/angle-gage-block-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Angle Gage Block Combination Calculator"><meta property="og:description" content="Combine angle gage blocks to a target angle. Enter the angles marked on your blocks. Addition, or subtraction when a block is wrung the other way. Plain arithmetic, not a certificate.">
+<meta property="og:url" content="https://gageblockcalc.com/calculators/angle-gage-block-calculator.html"><meta property="og:image" content="https://gageblockcalc.com/icons/og-image.png?v=2026-10-27">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"HowTo","name":"How to combine angle gage blocks to a target","step":[{"@type":"HowToStep","name":"Read the angles on your blocks","text":"Enter the angles marked on the blocks you have, not a catalog list from this page."},{"@type":"HowToStep","name":"Enter the target angle","text":"Type the angle you need in decimal degrees or in degrees, minutes, and seconds."},{"@type":"HowToStep","name":"Add the blocks, or subtract one wrung the other way","text":"Wringing blocks face to face adds their angles. Wringing a block the other way subtracts its angle. This page does that arithmetic on the numbers you entered."},{"@type":"HowToStep","name":"Check the residual","text":"If the signed sum equals the target, the residual is 0°. If it does not, the page shows the closest combination it found and the leftover error. The marks on the blocks and the certificate still govern."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this page know the sizes in a commercial angle-block set?","acceptedAnswer":{"@type":"Answer","text":"No. Makers publish different set contents. This calculator does not invent a catalog. Type the angles engraved on your blocks."}},{"@type":"Question","name":"How can an angle block be subtracted?","acceptedAnswer":{"@type":"Answer","text":"If you wring a block so its taper faces the other way, its angle is taken off the stack instead of added. 30° minus 5° minus 3° plus 1° is still 23°, but this page prefers an all-additive combination when one exists."}},{"@type":"Question","name":"Is this the same as a sine-bar stack?","acceptedAnswer":{"@type":"Answer","text":"No. A sine bar uses length gage blocks under one roll: H = L × sin(angle). This page combines blocks that are themselves marked in degrees. Use the sine bar calculator when you are packing a sine bar or sine plate."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GageBlockCalc","item":"https://gageblockcalc.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://gageblockcalc.com/calculators/"},{"@type":"ListItem","position":3,"name":"Angle gage block combination","item":"https://gageblockcalc.com/calculators/angle-gage-block-calculator.html"}]}]</script>
+<style>html{box-sizing:border-box}*,*:before,*:after{box-sizing:inherit}body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;background:#f8fafc;color:#0f172a;line-height:1.6;overflow-wrap:anywhere}a{color:#0a58ca}h1{font-size:1.6rem;line-height:1.25}h2{margin-top:2rem;font-size:1.2rem;color:#0f172a}.card{background:#fff;border:1px solid #e2e8f0;border-radius:.6rem;padding:1rem 1.2rem;margin:1rem 0}.f{font-family:ui-monospace,monospace;background:#f1f5f9;padding:.6rem .8rem;border-radius:.4rem;display:block;overflow-x:auto;max-width:100%}.cta{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;background:#0a58ca;color:#fff;font-weight:700;padding:.6rem 1rem;border-radius:.45rem;text-decoration:none;margin:.25rem .5rem .25rem 0}.table-wrap{overflow-x:auto;max-width:100%;margin:.5rem 0 1rem}table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid #e2e8f0;padding:.4rem .45rem;text-align:left;vertical-align:top}details{margin:.6rem 0;padding:.7rem 1rem;background:#fff;border:1px solid #e2e8f0;border-radius:.5rem}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}nav.rel a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;margin-right:.35rem;max-width:100%}main p a:not(.cta){display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;max-width:100%}header.gbc-brand{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;row-gap:.4rem;padding:.25rem 0 1rem;margin-bottom:1rem;border-bottom:1px solid #e2e8f0}header.gbc-brand>a{min-height:44px;display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;font-weight:700;font-size:1.15rem}footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.9rem;color:#334155}footer a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;max-width:100%;padding:.15rem .45rem}.legal-nav{font-weight:700}.seasonal-xlink,.nick-also{margin:.75rem 0 0}.calc-version{margin-top:.4rem;font-size:12px;color:#595959}label.lbl{font-weight:600;font-size:.92rem;display:block;margin:.7rem 0 .25rem}input,select{width:100%;max-width:100%;font:inherit;padding:.45rem .55rem;border:1px solid #cbd5e1;border-radius:.4rem;background:#fff;color:#0f172a;min-height:44px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.65rem}.note{font-size:.92rem;color:#334155}.big{font-size:1.35rem;font-weight:700;margin:.2rem 0}ol.steps{padding-left:1.2rem}ol.steps li{margin:.35rem 0}label.check{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:.7rem 0;font-weight:600;font-size:.92rem}label.check input{width:auto;min-width:44px;max-width:44px;min-height:44px;margin:0;flex:0 0 auto}@media(max-width:420px){body{padding:1rem}h1{font-size:1.35rem}}@media print{.no-print,header,footer{display:none !important}body{background:#fff;max-width:none;color:#000}a{color:#000;text-decoration:none}}</style>
+<script>/* Sync seasonal strip. Inserted during parse so the line is in the first layout. Keep in step with seasonal.js. */
+(function(){
+  if(document.getElementById('gbc-season'))return;
+  var d=new Date(),m=d.getMonth(),day=d.getDate(),id='',spec=null;
+  if(m===10&&day>=18&&day<=26)id='thanksgiving';
+  else if(m===10&&day>=27)id='deals';
+  else if(m===11)id='christmas';
+  if(id==='thanksgiving')spec=['\uD83E\uDD83','Happy Thanksgiving from GageBlockCalc. The ','/','stack calculator',' is free, with no login.'];
+  else if(id==='deals')spec=['\uD83D\uDED2','Black Friday and Cyber Monday: see our ','/black-friday-machinist-tool-deals.html','machinist tool guide',''];
+  else if(id==='christmas')spec=['\uD83C\uDF84','Merry Christmas from GageBlockCalc. ','https://askmachinist.com/guides/machinist-christmas-gift-guide','Gift ideas for machinists',''];
+  if(!spec)return;
+  var s=document.currentScript;
+  if(!s||!s.parentNode)return;
+  var p=document.createElement('p');
+  p.id='gbc-season';
+  p.className='gbc-season no-print';
+  p.setAttribute('role','note');
+  p.setAttribute('data-gbc-season',id);
+  var home=s.parentNode.classList&&s.parentNode.classList.contains('container');
+  p.style.cssText='box-sizing:border-box;display:block;max-width:100%;min-height:2.25rem;margin:'+(home?'0':'.75rem 0 0')+';padding:.35rem .7rem;font-size:.875rem;line-height:1.4;text-align:left;background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;overflow-wrap:anywhere';
+  var em=document.createElement('span');
+  em.setAttribute('aria-hidden','true');
+  em.textContent=spec[0]+' ';
+  p.appendChild(em);
+  p.appendChild(document.createTextNode(spec[1]));
+  var a=document.createElement('a');
+  a.setAttribute('href',spec[2]);
+  a.textContent=spec[3];
+  a.style.cssText='color:#0a58ca;display:inline;min-height:0;text-decoration:underline;text-underline-offset:2px';
+  if(spec[2].indexOf('https:')===0)a.setAttribute('rel','noopener');
+  p.appendChild(a);
+  if(spec[4])p.appendChild(document.createTextNode(spec[4]));
+  s.parentNode.insertBefore(p,s.nextSibling);
+})();</script>
+</head>
+<body>
+<header class="gbc-brand"><a href="/"><img src="/icons/favicon.svg?v=2026-10-27" width="32" height="32" alt="GageBlockCalc logo">GageBlockCalc</a><span style="opacity:.7;font-size:.9rem">Free gage block stack calculator</span></header>
+<main>
+<h1>Angle Gage Block Combination Calculator</h1>
+<p>Angle gage blocks wring together so their marked angles add. If you wring a block the other way, that angle is subtracted. This page does that arithmetic on the numbers you type. It is not a certificate, and it does not invent the contents of a maker's set. Enter the angles engraved on the blocks you have.</p>
+
+<h2>Calculator</h2>
+<div class="card" id="angleCalc">
+<div class="fields">
+<div><label class="lbl" for="target">Target angle</label><input id="target" type="text" inputmode="decimal" value="23" spellcheck="false" autocomplete="off"></div>
+<div style="grid-column:1/-1"><label class="lbl" for="blocks">Angles marked on your blocks</label><input id="blocks" type="text" inputmode="decimal" value="1, 3, 5, 15, 30" spellcheck="false" autocomplete="off"></div>
+</div>
+<label class="check"><input id="allowSubtract" type="checkbox"> Allow subtraction (block wrung the other way)</label>
+<p class="note">Separate blocks with commas or plus signs. Decimal degrees, or degrees, minutes, and seconds (for example 15°30′0″ or 15:30:00). The default 1, 3, 5, 15, and 30 are the numbers used in the worked 23° sum below, not a published catalog set. Replace them with the angles on your blocks. At most 14 blocks.</p>
+<p id="comboOut" class="big"></p>
+<div class="table-wrap" id="resultTable"></div>
+<p id="noteOut" class="note"></p>
+</div>
+
+<h2>Worked example</h2>
+<p>Suppose the angles you enter are 1°, 3°, 5°, 15°, and 30°, and the target is 23°. Adding three of them gives:</p>
+<p class="f">15 + 5 + 3 = 23</p>
+<p>That combination uses three blocks and no subtraction, so it is the combination this page reports for those inputs. A subtracted stack can also equal 23°:</p>
+<p class="f">30 − 5 − 3 + 1 = 23</p>
+<p>That uses four blocks and two minus signs. When "Allow subtraction" is on, the page still prefers the all-additive 15 + 5 + 3 combination because it is exact, uses fewer blocks, and does not subtract. These integers are a worked arithmetic example, not a claim about any maker's set.</p>
+
+<h2>What this page does not do</h2>
+<p>It does not look up a sine-bar stack height. For a sine bar or sine plate, the height is <span class="f" style="display:inline">H = L × sin(angle)</span> and you pack that height with length gage blocks. Use the <a href="/calculators/sine-bar-gage-block-stack.html">sine bar stack calculator</a> or the <a href="/calculators/sine-bar-angle-table.html">sine bar angle table</a> for that.</p>
+<p>It also does not grade the blocks, convert inch and metric length sets, or invent a tolerance for the wrung angle. The marks on the blocks and the certificate govern.</p>
+
+<h2>FAQ</h2>
+<details><summary>Does this page know the sizes in a commercial angle-block set?</summary><p>No. Makers publish different set contents. This calculator does not invent a catalog. Type the angles engraved on your blocks.</p></details>
+<details><summary>How can an angle block be subtracted?</summary><p>If you wring a block so its taper faces the other way, its angle is taken off the stack instead of added. 30° minus 5° minus 3° plus 1° is still 23°, but this page prefers an all-additive combination when one exists.</p></details>
+<details><summary>Is this the same as a sine-bar stack?</summary><p>No. A sine bar uses length gage blocks under one roll: H = L × sin(angle). This page combines blocks that are themselves marked in degrees. Use the <a href="/calculators/sine-bar-gage-block-stack.html">sine bar calculator</a> when you are packing a sine bar or sine plate.</p></details>
+
+<h2>Related</h2>
+<nav class="rel"><a href="/calculators/">All calculators</a> <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar stack</a> <a href="/calculators/sine-bar-angle-table.html">Sine bar angle table</a> <a href="/calculators/inch-mm-gage-block-conversion.html">Inch–mm conversion</a> <a href="/calculators/gage-block-stack-tolerance.html">Stack tolerance by grade</a></nav>
+<script src="/js/shop-calcs.js"></script>
+<script>
+(function () {
+  var S = window.GBCShop;
+  if (!S) return;
+  var targetEl = document.getElementById('target');
+  var blocksEl = document.getElementById('blocks');
+  var subEl = document.getElementById('allowSubtract');
+  var comboEl = document.getElementById('comboOut');
+  var tableEl = document.getElementById('resultTable');
+  var noteEl = document.getElementById('noteOut');
+  function fmt(deg) {
+    return S.formatDMS(deg) + ' (' + (Math.round(deg * 1e8) / 1e8) + '°)';
+  }
+  function signLabel(sign) {
+    return sign < 0 ? 'Subtract' : 'Add';
+  }
+  function render() {
+    comboEl.textContent = '';
+    tableEl.innerHTML = '';
+    noteEl.textContent = '';
+    var tgt = S.parseAngle(targetEl.value);
+    if (tgt.error) {
+      noteEl.textContent = 'Enter a target angle in decimal degrees or in degrees, minutes, and seconds.';
+      return;
+    }
+    var parsed = S.parseAngleList(blocksEl.value);
+    if (parsed.error) {
+      noteEl.textContent = 'Enter the angles marked on your blocks, separated by commas or plus signs.';
+      return;
+    }
+    if (!parsed.angles.length) {
+      noteEl.textContent = 'Enter at least one block angle.';
+      return;
+    }
+    var result = S.combineAngleBlocks(parsed.angles, tgt.degrees, { allowSubtract: subEl.checked });
+    if (result.error === 'too-many') {
+      noteEl.textContent = 'This page will combine at most ' + S.ANGLE_BLOCK_MAX + ' blocks. Remove some and retry.';
+      return;
+    }
+    if (result.error) {
+      noteEl.textContent = 'Enter valid block angles greater than 0°.';
+      return;
+    }
+    if (!result.usedCount) {
+      noteEl.textContent = 'No combination of the entered blocks reaches that target. Check the numbers on the blocks, or turn on subtraction if a block can be wrung the other way.';
+      return;
+    }
+    var parts = [];
+    var i;
+    for (i = 0; i < result.terms.length; i++) {
+      var term = result.terms[i];
+      var piece = S.formatDMS(term.degrees);
+      parts.push(i === 0 ? (term.sign < 0 ? '−' + piece : piece) : (term.sign < 0 ? ' − ' + piece : ' + ' + piece));
+    }
+    if (result.exact) {
+      comboEl.textContent = parts.join('') + ' = ' + S.formatDMS(tgt.degrees);
+      noteEl.textContent = 'Exact signed sum of the angles you entered. The marks on the blocks and the certificate still govern.';
+    } else {
+      comboEl.textContent = parts.join('') + ' = ' + S.formatDMS(result.sum) + ', residual ' + S.formatDMS(result.residual);
+      noteEl.textContent = 'Closest combination found. Residual is the signed sum minus the target. The marks on the blocks and the certificate still govern.';
+    }
+    var rows = '';
+    for (i = 0; i < result.terms.length; i++) {
+      rows += '<tr><td>' + signLabel(result.terms[i].sign) + '</td><td>' + fmt(result.terms[i].degrees) + '</td></tr>';
+    }
+    tableEl.innerHTML = '<table><thead><tr><th>Face</th><th>Block</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+  targetEl.addEventListener('input', render);
+  blocksEl.addEventListener('input', render);
+  subEl.addEventListener('change', render);
+  render();
+})();
+</script>
+</main>
+<footer><a href="/">Calculator</a> · <a href="/calculators/">All calculators</a> · <a href="/calculators/stacks/">Common sizes</a> · <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar</a> · <a href="/llms.txt">llms.txt</a> · <a href="/faq.html">FAQ</a><br>Free, no login. Always verify critical stacks against your set's calibration certificate.<p class="legal-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p><p class="seasonal-xlink no-print"><span aria-hidden="true">🎄</span> <a href="https://askmachinist.com/guides/machinist-christmas-gift-guide" rel="noopener">Machinist Christmas gift guide</a> · <a data-gbc-games="1" href="https://oppsgo.com/christmas-games" target="_blank" rel="noopener">Free Christmas Games</a></p><p class="nick-also no-print">More from Nick: <a href="https://oppsgo.com">OppsGo</a> free browser games · <a href="/arcade/">Break Room</a></p><p class="gbc-legal">© 2026 GageBlockCalc</p><div class="calc-version no-print"><span id="calcVersion" class="notranslate" translate="no"></span></div></footer>
+<script src="/seasonal.js" defer></script>
+<script src="/version.js" defer></script>
+</body></html>

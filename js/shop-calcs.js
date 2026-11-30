@@ -134,6 +134,151 @@
     };
   }
 
+  var ANGLE_BLOCK_MAX = 14;
+  var ANGLE_EPS = 1e-10;
+
+  function dmsToDegrees(sign, d, m, sec) {
+    d = Number(d);
+    m = Number(m);
+    sec = Number(sec);
+    if (!isFinite(d) || !isFinite(m) || !isFinite(sec)) return { error: 'bad' };
+    if (m < 0 || m >= 60 || sec < 0 || sec >= 60) return { error: 'bad' };
+    return { degrees: sign * (d + m / 60 + sec / 3600) };
+  }
+
+  function parseAngle(text) {
+    var s = String(text || '').trim();
+    if (!s) return { error: 'empty' };
+    s = s.replace(/[−–]/g, '-');
+    var sign = 1;
+    if (s.charAt(0) === '-') {
+      sign = -1;
+      s = s.slice(1).trim();
+    } else if (s.charAt(0) === '+') {
+      s = s.slice(1).trim();
+    }
+    if (!s) return { error: 'empty' };
+    if (/^\d+(\.\d+)?$/.test(s)) {
+      var n = Number(s);
+      if (!isFinite(n)) return { error: 'bad' };
+      return { degrees: sign * n };
+    }
+    var colon = s.match(/^(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)(?::(\d+(?:\.\d+)?))?$/);
+    if (colon) return dmsToDegrees(sign, colon[1], colon[2], colon[3] || 0);
+    var sym = s.match(/^(\d+(?:\.\d+)?)\s*(?:°|deg)?(?:\s*(\d+(?:\.\d+)?)\s*(?:'|′|m|min))?(?:\s*(\d+(?:\.\d+)?)\s*(?:"|″|s|sec)?)?\s*$/i);
+    if (sym && /[°'′"″]|deg|min|sec/i.test(s)) {
+      return dmsToDegrees(sign, sym[1], sym[2] || 0, sym[3] || 0);
+    }
+    var ws = s.match(/^(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)(?:\s+(\d+(?:\.\d+)?))?$/);
+    if (ws) return dmsToDegrees(sign, ws[1], ws[2], ws[3] || 0);
+    return { error: 'bad' };
+  }
+
+  function parseAngleList(text) {
+    var raw = String(text || '').trim();
+    if (!raw) return { angles: [] };
+    var parts;
+    if (/[,+;]/.test(raw)) {
+      parts = raw.split(/[,+;]+/);
+    } else {
+      var whole = parseAngle(raw);
+      if (!whole.error) {
+        if (!(whole.degrees > 0)) return { error: 'bad', raw: raw };
+        return { angles: [whole.degrees] };
+      }
+      parts = raw.split(/\s+/);
+    }
+    var out = [];
+    var i;
+    for (i = 0; i < parts.length; i++) {
+      if (!String(parts[i]).trim()) continue;
+      var parsed = parseAngle(parts[i]);
+      if (parsed.error || !(parsed.degrees > 0)) return { error: 'bad', raw: parts[i] };
+      out.push(parsed.degrees);
+    }
+    return { angles: out };
+  }
+
+  function formatDMS(degrees) {
+    var x = Number(degrees);
+    if (!isFinite(x)) return '';
+    var sign = x < 0 ? '-' : '';
+    x = Math.abs(x);
+    var d = Math.floor(x + ANGLE_EPS);
+    var mFloat = (x - d) * 60;
+    var m = Math.floor(mFloat + ANGLE_EPS);
+    var s = Math.round((mFloat - m) * 60 * 1000) / 1000;
+    if (s >= 60 - 1e-12) {
+      s = 0;
+      m += 1;
+    }
+    if (m >= 60) {
+      m = 0;
+      d += 1;
+    }
+    var sec = s.toFixed(3).replace(/\.?0+$/, '');
+    return sign + d + '°' + m + '′' + sec + '″';
+  }
+
+  function combineAngleBlocks(blocks, target, opts) {
+    opts = opts || {};
+    var allowSubtract = !!opts.allowSubtract;
+    if (!Array.isArray(blocks) || !blocks.length) return { error: 'empty' };
+    var n = blocks.length;
+    if (n > ANGLE_BLOCK_MAX) return { error: 'too-many', max: ANGLE_BLOCK_MAX };
+    var i;
+    for (i = 0; i < n; i++) {
+      if (!(Number(blocks[i]) > 0) || !isFinite(Number(blocks[i]))) return { error: 'bad' };
+    }
+    var tgt = Number(target);
+    if (!isFinite(tgt)) return { error: 'target' };
+    var signs = allowSubtract ? [-1, 0, 1] : [0, 1];
+    var best = null;
+    function better(cand) {
+      if (!best) return true;
+      var ae = Math.abs(best.residual);
+      var be = Math.abs(cand.residual);
+      if (be + ANGLE_EPS < ae) return true;
+      if (ae + ANGLE_EPS < be) return false;
+      if (cand.usedCount !== best.usedCount) return cand.usedCount < best.usedCount;
+      if (cand.subtractCount !== best.subtractCount) return cand.subtractCount < best.subtractCount;
+      return false;
+    }
+    var assignment = new Array(n);
+    function rec(idx, sum, used, sub) {
+      if (idx === n) {
+        var cand = { residual: sum - tgt, usedCount: used, subtractCount: sub, assignment: assignment.slice(), sum: sum };
+        if (better(cand)) best = { residual: cand.residual, usedCount: cand.usedCount, subtractCount: cand.subtractCount, assignment: cand.assignment, sum: cand.sum };
+        return;
+      }
+      var si;
+      for (si = 0; si < signs.length; si++) {
+        var sign = signs[si];
+        assignment[idx] = sign;
+        rec(idx + 1, sum + sign * Number(blocks[idx]), used + (sign !== 0 ? 1 : 0), sub + (sign < 0 ? 1 : 0));
+      }
+    }
+    rec(0, 0, 0, 0);
+    var terms = [];
+    for (i = 0; i < n; i++) {
+      if (best.assignment[i] !== 0) {
+        terms.push({
+          degrees: Number(blocks[i]),
+          sign: best.assignment[i]
+        });
+      }
+    }
+    return {
+      sum: best.sum,
+      residual: best.residual,
+      exact: Math.abs(best.residual) <= ANGLE_EPS,
+      usedCount: best.usedCount,
+      subtractCount: best.subtractCount,
+      terms: terms,
+      assignment: best.assignment
+    };
+  }
+
   return {
     STEEL: STEEL,
     CARBIDE: CARBIDE,
@@ -149,6 +294,11 @@
     chartRowFor: chartRowFor,
     chartLimit: chartLimit,
     parseBlockSizes: parseBlockSizes,
-    stackChartEnvelope: stackChartEnvelope
+    stackChartEnvelope: stackChartEnvelope,
+    ANGLE_BLOCK_MAX: ANGLE_BLOCK_MAX,
+    parseAngle: parseAngle,
+    parseAngleList: parseAngleList,
+    formatDMS: formatDMS,
+    combineAngleBlocks: combineAngleBlocks
   };
 });

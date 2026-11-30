@@ -1119,6 +1119,7 @@ const cards = [
   ['/guides/sine-plate-setup.html', 'Sine Plate Setup', 'Same sine formula, using the hinge-to-roll distance. Worked 5 in plate at 10°.'],
   ['/calculators/gage-block-temperature-correction.html', 'Gage Block Temperature Correction', 'ΔL = L × α × ΔT from 20 °C. Steel, carbide, zirconia, and chrome carbide presets.'],
   ['/calculators/inch-mm-gage-block-conversion.html', 'Inch and Millimetre Conversion', '1 in = 25.4 mm exactly. Worked stacks for 0.500 in = 12.7 mm and 1.000 in = 25.4 mm.'],
+  ['/calculators/angle-gage-block-calculator.html', 'Angle Gage Block Combination Calculator', 'Combine the angles marked on your blocks to a target. Addition, or subtraction when a block is wrung the other way. Worked 15 + 5 + 3 = 23° example. Plain arithmetic, not a catalog or a certificate.'],
   ['/guides/gage-block-care-and-storage.html', 'Gage Block Care and Storage', 'Wipe, oil steel for the case, store blocks unwrung, and stone only a burr.'],
   ['/guides/ceramic-vs-steel-vs-carbide-gage-blocks.html', 'Ceramic vs Steel vs Carbide Gage Blocks', 'Expansion, rust, and wear. NIST coefficients. Do not mix materials in one stack.']
 ];
@@ -1243,7 +1244,8 @@ const smBody =
     ['https://gageblockcalc.com/calculators/sine-bar-angle-table.html', '0.8'],
     ['https://gageblockcalc.com/calculators/gage-block-temperature-correction.html', '0.8'],
     ['https://gageblockcalc.com/calculators/gage-block-stack-tolerance.html', '0.8'],
-    ['https://gageblockcalc.com/calculators/inch-mm-gage-block-conversion.html', '0.8']
+    ['https://gageblockcalc.com/calculators/inch-mm-gage-block-conversion.html', '0.8'],
+    ['https://gageblockcalc.com/calculators/angle-gage-block-calculator.html', '0.8']
   ]
     .map(
       (row) =>
@@ -1281,6 +1283,7 @@ const llmsBlock = `## Shop how-tos
 - Temperature correction: https://gageblockcalc.com/calculators/gage-block-temperature-correction.html
 - Stack tolerance by grade: https://gageblockcalc.com/calculators/gage-block-stack-tolerance.html
 - Inch and millimetre conversion: https://gageblockcalc.com/calculators/inch-mm-gage-block-conversion.html
+- Angle gage block combination: https://gageblockcalc.com/calculators/angle-gage-block-calculator.html
 `;
 if (llms.includes('## Shop how-tos')) {
   llms = llms.replace(/## Shop how-tos\n[\s\S]*?(?=\n## )/, llmsBlock.trimEnd() + '\n');
