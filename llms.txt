@@ -99,3 +99,9 @@ Free gage block stack calculator for inch 81-, 36-, and 28-piece sets and metric
 - 2.5882 in, 81-piece: https://gageblockcalc.com/calculators/stacks/2.5882-in-81.html
 - 8.716 mm, 88-piece: https://gageblockcalc.com/calculators/stacks/8.716-mm-88.html
 - 34.202 mm, 88-piece: https://gageblockcalc.com/calculators/stacks/34.202-mm-88.html
+- 0.8716 in, 81-piece: https://gageblockcalc.com/calculators/stacks/0.8716-in-81.html
+- 3.4202 in, 81-piece: https://gageblockcalc.com/calculators/stacks/3.4202-in-81.html
+- 5.000 in, 81-piece: https://gageblockcalc.com/calculators/stacks/5.0000-in-81.html
+- 7.0711 in, 81-piece: https://gageblockcalc.com/calculators/stacks/7.0711-in-81.html
+- 50 mm, 88-piece: https://gageblockcalc.com/calculators/stacks/50.00-mm-88.html
+- 70.711 mm, 88-piece: https://gageblockcalc.com/calculators/stacks/70.711-mm-88.html

@@ -66,7 +66,7 @@ const SET_HUB = {
   sine: { href: 'https://askmachinist.com/guides/how-to-use-a-sine-bar-with-gage-blocks', label: 'Sine bar with gage blocks on AskMachinist' },
 };
 
-const SINE_SLUGS = new Set(['0.8682-in-81', '2.5000-in-81', '3.5355-in-81', '1.2941-in-81', '1.7101-in-81', '17.365-mm-88', '25.882-mm-88', '0.4358-in-81', '1.7365-in-81', '2.5882-in-81', '8.716-mm-88', '34.202-mm-88']);
+const SINE_SLUGS = new Set(['0.8682-in-81', '2.5000-in-81', '3.5355-in-81', '1.2941-in-81', '1.7101-in-81', '17.365-mm-88', '25.882-mm-88', '0.4358-in-81', '1.7365-in-81', '2.5882-in-81', '8.716-mm-88', '34.202-mm-88', '0.8716-in-81', '3.4202-in-81', '5.0000-in-81', '7.0711-in-81', '50.00-mm-88', '70.711-mm-88']);
 const AFF_REL = 'sponsored nofollow noopener';
 
 const GROUP_ORDER = [
@@ -521,7 +521,7 @@ function replaceSpan(text, token, inner) {
 }
 
 function buildAll() {
-  if (recipes.length < 25 || recipes.length > 56) fail('recipe count ' + recipes.length + ' is outside 25–56');
+  if (recipes.length < 25 || recipes.length > 64) fail('recipe count ' + recipes.length + ' is outside 25–64');
   const seenSlug = new Set();
   const seenUse = new Set();
   const seenContext = new Set();
