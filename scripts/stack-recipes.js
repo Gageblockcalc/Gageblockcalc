@@ -217,6 +217,21 @@ module.exports = [
     context: '1.005 mm and 1.12 mm match the first two blocks of the 112-piece stack. The remainder, 39 mm, is not 25 + 14 on this set. It is 30 + 9: 30 mm is in the 10 mm series, and 9 mm is in the 0.5 mm series, which stops at 9.5 mm.',
   },
   {
+    slug: '1.2941-in-81', target: '1.2941', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 5 in sine bar at 15 degrees, after rounding to 0.0001 in. 5 × sin(15°) is 1.29409523 in, which is 0.00000477 in under 1.2941 in.',
+    context: '0.1001 in clears the fourth decimal. 0.144 in clears the thousandths that remain. 0.050 in and the 1 in block finish the size, four blocks in all. A 10 in bar at 15 degrees is a different height, 2.5882 in, so check which bar is on the plate.',
+  },
+  {
+    slug: '1.7101-in-81', target: '1.7101', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 5 in sine bar at 20 degrees, after rounding to 0.0001 in. 5 × sin(20°) is 1.71010072 in, which is 0.00000072 in above 1.7101 in.',
+    context: '0.1001 in clears the fourth decimal. 0.110 in clears the thousandths. 0.500 in and the 1 in block finish the size. 1.7101 in is close to the 10 in bar at 10 degrees, 1.7365 in, but it is not the same stack.',
+  },
+  {
+    slug: '25.882-mm-88', target: '25.882', set: 'metric-88', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 100 mm sine bar at 15 degrees, rounded to 0.001 mm. 100 × sin(15°) is 25.88190451 mm, which is 0.00009549 mm under 25.882 mm.',
+    context: '1.002 mm clears the thousandths. 1.38 mm clears the hundredths. 3.5 mm comes from the 0.5 mm series and 20 mm from the 10 mm series. Four blocks, three joints. The 88-piece set has no 25 mm block, so this height does not start from one.',
+  },
+  {
     slug: '17.365-mm-88', target: '17.365', set: 'metric-88', wear: false, landing: true,
     use: 'Stack height for a 100 mm sine bar at 10 degrees, rounded to 0.001 mm. 100 × sin(10°) is 17.36481777 mm, which is 0.00018223 mm under 17.365 mm.',
     context: '1.005 mm clears the thousandths. 1.36 mm clears the hundredths. 10 mm and 5 mm are in the 0.5 mm series and finish the size. The repeating step of this set is 0.001 mm. The single 1.0005 mm block is not a 0.0005 mm step for every height, so the sine height is rounded to 0.001 mm.',

@@ -628,9 +628,10 @@ ${sineTable(ROWS_100, 'mm')}
 </div>
 <div class="card">
 <p><b>100 mm at 15°.</b> H = 100 × sin(15°) = ${R100_15.exactStr} mm. Rounded to ${R100_15.roundStr} mm. Blocks: ${esc(R100_15.blocks)}.</p>
-<p><a class="cta" href="${R100_15.href}">Open ${R100_15.roundStr} mm</a></p>
+<p><a class="cta" href="${R100_15.href}">Open ${R100_15.roundStr} mm</a> <a href="/calculators/stacks/25.882-mm-88.html">25.882 mm recipe</a></p>
 </div>
 <p>A 5 in bar at 30° is ${esc(R5_30.blocks)}, and a 100 mm bar at 10° is ${esc(R100_10.blocks)}. Both are in the tables above.</p>
+<p>Recipe pages for the 5 in bar: <a href="/calculators/stacks/1.2941-in-81.html">15°, 1.2941 in</a> and <a href="/calculators/stacks/1.7101-in-81.html">20°, 1.7101 in</a>.</p>
 <h2>On this site</h2>
 ${rel([
   local('/calculators/sine-bar-gage-block-stack.html', 'Sine bar calculator'),

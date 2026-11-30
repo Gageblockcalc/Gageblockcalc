@@ -66,7 +66,7 @@ const SET_HUB = {
   sine: { href: 'https://askmachinist.com/guides/how-to-use-a-sine-bar-with-gage-blocks', label: 'Sine bar with gage blocks on AskMachinist' },
 };
 
-const SINE_SLUGS = new Set(['0.8682-in-81', '2.5000-in-81', '3.5355-in-81', '17.365-mm-88']);
+const SINE_SLUGS = new Set(['0.8682-in-81', '2.5000-in-81', '3.5355-in-81', '1.2941-in-81', '1.7101-in-81', '17.365-mm-88', '25.882-mm-88']);
 const AFF_REL = 'sponsored nofollow noopener';
 
 const GROUP_ORDER = [
@@ -490,11 +490,11 @@ function llmsText(solvedAll) {
 }
 
 function sitemapBlock(solvedAll) {
-  const urls = ['https://gageblockcalc.com/calculators/stacks/'].concat(
-    solvedAll.map((s) => 'https://gageblockcalc.com/calculators/stacks/' + s.recipe.slug + '.html')
+  const urls = [['https://gageblockcalc.com/calculators/stacks/', '2026-11-30']].concat(
+    solvedAll.map((s) => ['https://gageblockcalc.com/calculators/stacks/' + s.recipe.slug + '.html', s.recipe.lastmod || '2026-11-11'])
   );
-  return urls.map((loc) =>
-    '  <url>\n    <loc>' + loc + '</loc>\n    <lastmod>2026-11-11</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>'
+  return urls.map(([loc, lastmod]) =>
+    '  <url>\n    <loc>' + loc + '</loc>\n    <lastmod>' + lastmod + '</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>'
   ).join('\n');
 }
 
@@ -520,7 +520,7 @@ function replaceSpan(text, token, inner) {
 }
 
 function buildAll() {
-  if (recipes.length < 25 || recipes.length > 48) fail('recipe count ' + recipes.length + ' is outside 25–48');
+  if (recipes.length < 25 || recipes.length > 56) fail('recipe count ' + recipes.length + ' is outside 25–56');
   const seenSlug = new Set();
   const seenUse = new Set();
   const seenContext = new Set();
