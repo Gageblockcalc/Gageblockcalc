@@ -93,3 +93,8 @@ Free gage block stack calculator for inch 81-, 36-, and 28-piece sets and metric
 - 2.3456 in, 81-piece, wear blocks: https://gageblockcalc.com/calculators/stacks/2.3456-in-81-wear.html
 - 1.500 in, 81-piece, wear blocks: https://gageblockcalc.com/calculators/stacks/1.5000-in-81-wear.html
 - 0.750 in, 81-piece, wear blocks: https://gageblockcalc.com/calculators/stacks/0.7500-in-81-wear.html
+- 0.4358 in, 81-piece: https://gageblockcalc.com/calculators/stacks/0.4358-in-81.html
+- 1.7365 in, 81-piece: https://gageblockcalc.com/calculators/stacks/1.7365-in-81.html
+- 2.5882 in, 81-piece: https://gageblockcalc.com/calculators/stacks/2.5882-in-81.html
+- 8.716 mm, 88-piece: https://gageblockcalc.com/calculators/stacks/8.716-mm-88.html
+- 34.202 mm, 88-piece: https://gageblockcalc.com/calculators/stacks/34.202-mm-88.html
