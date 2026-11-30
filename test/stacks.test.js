@@ -21,7 +21,7 @@ const HUB = [
   ['metric-88', '99.995'], ['metric-88', '150.123'],
 ];
 
-if (recipes.length < 25 || recipes.length > 56) bad('recipe count ' + recipes.length);
+if (recipes.length < 25 || recipes.length > 64) bad('recipe count ' + recipes.length);
 const uses = new Set();
 recipes.forEach((recipe) => {
   const set = sets[recipe.set];

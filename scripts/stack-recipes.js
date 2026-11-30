@@ -286,4 +286,36 @@ module.exports = [
     use: 'Stack height for a 100 mm sine bar at 20 degrees, rounded to 0.001 mm. 100 × sin(20°) is 34.20201433 mm, which is 0.00001433 mm above 34.202 mm.',
     context: '1.002 mm clears the thousandths. 1.2 mm is in the 0.01 mm series, 1.01 mm through 1.49 mm. 2 mm is in the 0.5 mm series and 30 mm is in the 10 mm series. Four blocks. The 88-piece long steps are 10 mm, so 34 mm is not one block.',
   },
+
+  {
+    slug: '0.8716-in-81', target: '0.8716', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 10 in sine bar at 5 degrees, after rounding to 0.0001 in. 10 × sin(5°) is 0.87155743 in, which is 0.00004257 in under 0.8716 in.',
+    context: '0.1006 in clears the fourth decimal. 0.121 in clears the thousandths. 0.650 in finishes the size. Three blocks. 0.8716 in is close to the 5 in bar at 10 degrees, 0.8682 in, but it is not the same stack. A 5 in bar at 5 degrees is 0.4358 in, about half this height after rounding.'
+  },
+  {
+    slug: '3.4202-in-81', target: '3.4202', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 10 in sine bar at 20 degrees, after rounding to 0.0001 in. 10 × sin(20°) is 3.42020143 in, which is 0.00000143 in above 3.4202 in.',
+    context: '0.1002 in clears the fourth decimal. 0.120 in clears the thousandths. 0.200 in, from the 0.050 in series, and the 3 in block finish the size. Four blocks. A 5 in bar at 20 degrees is 1.7101 in, about half this height. A 100 mm bar at 20 degrees is the 34.202 mm recipe, not this stack.'
+  },
+  {
+    slug: '5.0000-in-81', target: '5.000', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    use: '5.000 in is two blocks, and it is also the exact stack height for a 10 in sine bar at 30 degrees, because sin(30°) is 1/2.',
+    context: 'Wring the 4 in block and the 1 in block. Both are single blocks in the set, so the stack has one joint. A 5 in bar at 30 degrees is the exact 2.500 in stack, half this height. Do not reach 5.000 in by wringing 2.000 + 2.000 + 1.000 while the 4 in block is in the set; that adds a joint this size does not need.'
+  },
+  {
+    slug: '7.0711-in-81', target: '7.0711', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 10 in sine bar at 45 degrees, after rounding to 0.0001 in. 10 × sin(45°) is 7.07106781 in, which is 0.00003219 in under 7.0711 in.',
+    context: '0.1001 in clears the fourth decimal. 0.121 in clears the thousandths. 0.850 in, from the 0.050 in series, plus the 2 in and 4 in blocks finish the size. Five blocks. A 5 in bar at 45 degrees is 3.5355 in, about half this height.'
+  },
+  {
+    slug: '50.00-mm-88', target: '50', set: 'metric-88', wear: false, landing: true, lastmod: '2026-11-30',
+    use: '50 mm is one block, and it is also the exact stack height for a 100 mm sine bar at 30 degrees, because sin(30°) is 1/2.',
+    context: 'The 88-piece set includes a 50 mm block in the 10 mm series. Do not build 50 mm as 40 + 10 while that block is in the set; that adds a joint. A 112-piece set also has a 50 mm block, with its own recipe page. A 5 in bar at 30 degrees is the exact 2.500 in stack, not this height.'
+  },
+  {
+    slug: '70.711-mm-88', target: '70.711', set: 'metric-88', wear: false, landing: true, lastmod: '2026-11-30',
+    use: 'Stack height for a 100 mm sine bar at 45 degrees, rounded to 0.001 mm. 100 × sin(45°) is 70.71067812 mm, which is 0.00032188 mm under 70.711 mm.',
+    context: '1.001 mm clears the thousandths. 1.21 mm clears the hundredths. 8.5 mm is in the 0.5 mm series, and 60 mm is in the 10 mm series. Four blocks. The repeating step of this set is 0.001 mm, so the sine height is rounded to 0.001 mm. A 10 in bar at 45 degrees is 7.0711 in, a different unit and a different stack.'
+  }
+
 ];
