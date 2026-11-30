@@ -34,6 +34,7 @@ Free gage block stack calculator for inch 81-, 36-, and 28-piece sets and metric
 - Temperature correction: https://gageblockcalc.com/calculators/gage-block-temperature-correction.html
 - Stack tolerance by grade: https://gageblockcalc.com/calculators/gage-block-stack-tolerance.html
 - Inch and millimetre conversion: https://gageblockcalc.com/calculators/inch-mm-gage-block-conversion.html
+- Angle gage block combination: https://gageblockcalc.com/calculators/angle-gage-block-calculator.html
 
 ## AskMachinist
 - How to wring gage blocks: https://askmachinist.com/guides/how-to-wring-gage-blocks
