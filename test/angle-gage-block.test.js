@@ -67,6 +67,9 @@ if (!page.includes('not a published catalog set') && !page.includes('not a publi
 if (!page.includes('certificate')) bad('missing certificate caveat');
 if (!page.includes('/calculators/sine-bar-gage-block-stack.html')) bad('missing sine bar link');
 if (!page.includes('/calculators/sine-bar-angle-table.html')) bad('missing sine table link');
+if (!page.includes('https://askmachinist.com/guides/how-to-use-a-sine-bar-with-gage-blocks')) bad('missing hub sine bar guide');
+if (!page.includes('https://askmachinist.com/tools/sine-bar-calculator')) bad('missing hub sine calculator');
+
 if (!page.includes('More from Nick: <a href="https://oppsgo.com">OppsGo</a> free browser games')) bad('footer lock');
 if (!page.includes('H = L × sin(angle)')) bad('missing sine formula distinction');
 if (page.includes('gageblockcalc-20') || /amzn\.to|amazon\.com/i.test(page)) bad('no affiliate links on this ship');
