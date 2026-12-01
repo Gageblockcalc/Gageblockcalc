@@ -233,7 +233,7 @@ function shopBlock(setId) {
   if (!/tag=gageblockcalc-20(?:&|$)/.test(url)) fail('shop url missing gageblockcalc-20 for ' + setId);
   return '<aside class="shop no-print" aria-label="Shop this gage block set">\n'
     + '<p><a href="' + esc(url) + '" target="_blank" rel="' + AFF_REL + '">Shop this gage block set</a></p>\n'
-    + '<p class="shop-more"><a href="/black-friday-machinist-tool-deals.html">Black Friday tool guide</a></p>\n'
+    + '<p class="shop-more"><a href="/machinist-holiday-gift-guide.html">Christmas gift guide for machinists</a></p>\n'
     + '<p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>\n'
     + '</aside>';
 }

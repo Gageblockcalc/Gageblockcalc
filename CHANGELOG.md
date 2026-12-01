@@ -1,3 +1,8 @@
+## 2026-12-01 — Christmas lead (v1.0.152)
+
+- The site-wide "Black Friday tool guide" links on the stack landing pages, and the home footer "Black Friday machinist tool guide" link, now point to the Christmas gift guide (`/machinist-holiday-gift-guide.html`). The seasonal strip was already date-gated to Christmas for December. `/black-friday-machinist-tool-deals.html` stays live as an archive (still in the sitemap and linked from the gift guide). `build-stacks.js` emits the new link. `test/deals.test.js` now checks the home gift-guide link. `algorithm.js` is unchanged.
+- Version stamp is 1.0.152. Rollback is v1.0.151 at de2744a.
+
 ## 2026-11-30 — Remaining sine bar angle stack recipes (v1.0.149)
 
 - Six new static stack recipe pages that fill the remaining rows on the sine bar angle table: `/calculators/stacks/0.8716-in-81.html` (10 in bar at 5°, 10 × sin(5°) = 0.87155743 in → 0.650 + 0.121 + 0.1006), `/calculators/stacks/3.4202-in-81.html` (10 in bar at 20°, 3.42020143 in → 3.000 + 0.200 + 0.120 + 0.1002), `/calculators/stacks/5.0000-in-81.html` (10 in bar at 30°, exact 5.000 in → 4.000 + 1.000), `/calculators/stacks/7.0711-in-81.html` (10 in bar at 45°, 7.07106781 in → 4.000 + 2.000 + 0.850 + 0.121 + 0.1001), `/calculators/stacks/50.00-mm-88.html` (100 mm bar at 30°, exact 50 mm → the 50 mm block), and `/calculators/stacks/70.711-mm-88.html` (100 mm bar at 45°, 70.71067812 mm → 60 + 8.5 + 1.21 + 1.001). Each stack comes from the existing solver and matches the sine bar angle table.
