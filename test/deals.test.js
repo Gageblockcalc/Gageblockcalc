@@ -36,7 +36,7 @@ if (!page.includes('Machinist Christmas gift guide')) bad('Christmas gift guide 
 if (!page.includes('id="calcVersion"')) bad('version footer missing');
 
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-if (!index.includes('href="/black-friday-machinist-tool-deals.html"')) bad('home link missing');
+if (!index.includes('href="/machinist-holiday-gift-guide.html"')) bad('home gift guide link missing'); // Dec 1 2026: BF footer link swapped to Christmas; BF page stays live as archive
 const calcIndex = fs.readFileSync(path.join(root, 'calculators/index.html'), 'utf8');
 if (!calcIndex.includes('href="/black-friday-machinist-tool-deals.html"')) bad('calculators index link missing');
 const inch = fs.readFileSync(path.join(root, 'calculators/inch-gage-block-stack.html'), 'utf8');
