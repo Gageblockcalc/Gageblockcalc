@@ -476,6 +476,8 @@ function llmsText(solvedAll) {
   lines.push('- Angle gage block combination: https://gageblockcalc.com/calculators/angle-gage-block-calculator.html');
   lines.push('- Taper per foot and angle: https://gageblockcalc.com/calculators/taper-calculator.html');
   lines.push('- Bolt circle hole coordinates: https://gageblockcalc.com/calculators/bolt-circle-calculator.html');
+  lines.push('- Thread measuring wire (three-wire): https://gageblockcalc.com/calculators/thread-wire-calculator.html');
+  lines.push('- Speeds and feeds RPM and feed: https://gageblockcalc.com/calculators/speeds-and-feeds-calculator.html');
   lines.push('');
   lines.push('## AskMachinist');
   lines.push('- How to wring gage blocks: https://askmachinist.com/guides/how-to-wring-gage-blocks');

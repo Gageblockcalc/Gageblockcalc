@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Thread Measuring Wire Calculator: 60° Three-Wire Method | GageBlockCalc</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Best wire size and measurement over wires for 60 degree Unified and metric threads: W = 0.57735 P, M = E - 0.866025 P + 3W. Worked 1/4-20 and M10 x 1.5 examples and FAQ. Plain arithmetic.">
+<link rel="canonical" href="https://gageblockcalc.com/calculators/thread-wire-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Thread Measuring Wire Calculator (60° Three-Wire Method)"><meta property="og:description" content="Best wire size and measurement over wires for 60 degree Unified and metric threads: W = 0.57735 P, M = E - 0.866025 P + 3W. Worked 1/4-20 and M10 x 1.5 examples and FAQ. Plain arithmetic.">
+<meta property="og:url" content="https://gageblockcalc.com/calculators/thread-wire-calculator.html"><meta property="og:image" content="https://gageblockcalc.com/icons/og-image.png?v=2026-10-27">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"HowTo","name":"How to use the three-wire method on a 60 degree thread","step":[{"@type":"HowToStep","name":"Enter the thread","text":"Major diameter and either threads per inch (inch) or pitch in mm (metric)."},{"@type":"HowToStep","name":"Find the wire","text":"Best wire W = 0.57735 × P, or enter the wire you actually have."},{"@type":"HowToStep","name":"Read M over the wires","text":"M = E − 0.866025 × P + 3W, using the basic pitch diameter or the class limit you enter."},{"@type":"HowToStep","name":"Check the micrometer","text":"Set or check the micrometer against a gage block stack near M. Your drawing and thread class govern."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best wire size for a 60° thread?","acceptedAnswer":{"@type":"Answer","text":"W = 0.57735 × pitch. The wire then touches the flanks at the pitch line. For 1/4-20 the pitch is 0.05 in, so the best wire is 0.02887 in."}},{"@type":"Question","name":"What is the three-wire measurement formula for a 60° thread?","acceptedAnswer":{"@type":"Answer","text":"M = E − 0.866025 × P + 3W, where E is the pitch diameter, P the pitch and W the wire diameter. Solve for the pitch diameter with E = M − 3W + 0.866025 × P."}},{"@type":"Question","name":"How do I find the basic pitch diameter?","acceptedAnswer":{"@type":"Answer","text":"E = D − 0.649519 × P for Unified (ASME B1.1) and ISO metric 60° threads. For a class limit such as 2A or 6g, enter that pitch diameter in the calculator instead."}},{"@type":"Question","name":"What range of wire sizes is usable?","acceptedAnswer":{"@type":"Answer","text":"From 0.505182 × P to 1.010363 × P. The best wire (0.57735 × P) minimises the effect of flank-angle error."}},{"@type":"Question","name":"Does this work for Acme or multi-start threads?","acceptedAnswer":{"@type":"Answer","text":"No. This is the simple 60° formula for single-start threads with a small lead angle. Acme, buttress and multi-start threads need their own formulas."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GageBlockCalc","item":"https://gageblockcalc.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://gageblockcalc.com/calculators/"},{"@type":"ListItem","position":3,"name":"Thread wire calculator","item":"https://gageblockcalc.com/calculators/thread-wire-calculator.html"}]}]</script>
+<style>html{box-sizing:border-box}*,*:before,*:after{box-sizing:inherit}body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;background:#f8fafc;color:#0f172a;line-height:1.6;overflow-wrap:anywhere}a{color:#0a58ca}h1{font-size:1.6rem;line-height:1.25}h2{margin-top:2rem;font-size:1.2rem;color:#0f172a}.card{background:#fff;border:1px solid #e2e8f0;border-radius:.6rem;padding:1rem 1.2rem;margin:1rem 0}.f{font-family:ui-monospace,monospace;background:#f1f5f9;padding:.6rem .8rem;border-radius:.4rem;display:block;overflow-x:auto;max-width:100%}.cta{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;background:#0a58ca;color:#fff;font-weight:700;padding:.6rem 1rem;border-radius:.45rem;text-decoration:none;margin:.25rem .5rem .25rem 0}.table-wrap{overflow-x:auto;max-width:100%;margin:.5rem 0 1rem}table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid #e2e8f0;padding:.4rem .45rem;text-align:left;vertical-align:top}details{margin:.6rem 0;padding:.7rem 1rem;background:#fff;border:1px solid #e2e8f0;border-radius:.5rem}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}nav.rel a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;margin-right:.35rem;max-width:100%}main p a:not(.cta){display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;max-width:100%}header.gbc-brand{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;row-gap:.4rem;padding:.25rem 0 1rem;margin-bottom:1rem;border-bottom:1px solid #e2e8f0}header.gbc-brand>a{min-height:44px;display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;font-weight:700;font-size:1.15rem}footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.9rem;color:#334155}footer a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;max-width:100%;padding:.15rem .45rem}.legal-nav{font-weight:700}.seasonal-xlink,.nick-also{margin:.75rem 0 0}.calc-version{margin-top:.4rem;font-size:12px;color:#595959}label.lbl{font-weight:600;font-size:.92rem;display:block;margin:.7rem 0 .25rem}input,select{width:100%;max-width:100%;font:inherit;padding:.45rem .55rem;border:1px solid #cbd5e1;border-radius:.4rem;background:#fff;color:#0f172a;min-height:44px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.65rem}.note{font-size:.92rem;color:#334155}.big{font-size:1.35rem;font-weight:700;margin:.2rem 0}ol.steps{padding-left:1.2rem}ol.steps li{margin:.35rem 0}label.check{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:.7rem 0;font-weight:600;font-size:.92rem}label.check input{width:auto;min-width:44px;max-width:44px;min-height:44px;margin:0;flex:0 0 auto}@media(max-width:420px){body{padding:1rem}h1{font-size:1.35rem}}@media print{.no-print,header,footer{display:none !important}body{background:#fff;max-width:none;color:#000}a{color:#000;text-decoration:none}}</style>
+<script>/* Sync seasonal strip. Inserted during parse so the line is in the first layout. Keep in step with seasonal.js. */
+(function(){
+  if(document.getElementById('gbc-season'))return;
+  var d=new Date(),m=d.getMonth(),day=d.getDate(),id='',spec=null;
+  if(m===10&&day>=18&&day<=26)id='thanksgiving';
+  else if(m===10&&day>=27)id='deals';
+  else if(m===11)id='christmas';
+  if(id==='thanksgiving')spec=['\uD83E\uDD83','Happy Thanksgiving from GageBlockCalc. The ','/','stack calculator',' is free, with no login.'];
+  else if(id==='deals')spec=['\uD83D\uDED2','Black Friday and Cyber Monday: see our ','/black-friday-machinist-tool-deals.html','machinist tool guide',''];
+  else if(id==='christmas')spec=['\uD83C\uDF84','Merry Christmas from GageBlockCalc. ','https://askmachinist.com/guides/machinist-christmas-gift-guide','Gift ideas for machinists',''];
+  if(!spec)return;
+  var s=document.currentScript;
+  if(!s||!s.parentNode)return;
+  var p=document.createElement('p');
+  p.id='gbc-season';
+  p.className='gbc-season no-print';
+  p.setAttribute('role','note');
+  p.setAttribute('data-gbc-season',id);
+  var home=s.parentNode.classList&&s.parentNode.classList.contains('container');
+  p.style.cssText='box-sizing:border-box;display:block;max-width:100%;min-height:2.25rem;margin:'+(home?'0':'.75rem 0 0')+';padding:.35rem .7rem;font-size:.875rem;line-height:1.4;text-align:left;background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;overflow-wrap:anywhere';
+  var em=document.createElement('span');
+  em.setAttribute('aria-hidden','true');
+  em.textContent=spec[0]+' ';
+  p.appendChild(em);
+  p.appendChild(document.createTextNode(spec[1]));
+  var a=document.createElement('a');
+  a.setAttribute('href',spec[2]);
+  a.textContent=spec[3];
+  a.style.cssText='color:#0a58ca;display:inline;min-height:0;text-decoration:underline;text-underline-offset:2px';
+  if(spec[2].indexOf('https:')===0)a.setAttribute('rel','noopener');
+  p.appendChild(a);
+  if(spec[4])p.appendChild(document.createTextNode(spec[4]));
+  s.parentNode.insertBefore(p,s.nextSibling);
+})();</script>
+</head>
+<body>
+<header class="gbc-brand"><a href="/"><img src="/icons/favicon.svg?v=2026-10-27" width="32" height="32" alt="GageBlockCalc logo">GageBlockCalc</a><span style="opacity:.7;font-size:.9rem">Free gage block stack calculator</span></header>
+<main>
+<h1>Thread Measuring Wire Calculator (60° Three-Wire Method)</h1>
+<p>The three-wire method checks a thread's pitch diameter with a micrometer over three precision wires. For 60° threads (Unified inch and ISO metric) the reading over the wires is <strong>M = E − 0.866025 P + 3W</strong>, where E is the pitch diameter, P the pitch and W the wire diameter. The best wire is <strong>W = 0.57735 P</strong>. This page does that arithmetic on the numbers you type. It is not a gage certificate, and your drawing and thread class govern.</p>
+<p class="note">Jump to: <a href="#calc">calculator</a> · <a href="#formulas">formulas</a> · <a href="#example">worked examples</a> · <a href="#faq">FAQ</a></p>
+
+<h2 id="calc">Calculator</h2>
+<div class="card" id="wireCalc">
+<div class="fields">
+<div><label class="lbl" for="twU">Units</label><select id="twU"><option value="in" selected>inch (threads per inch)</option><option value="mm">metric (pitch in mm)</option></select></div>
+<div><label class="lbl" for="twD">Major diameter D</label><input id="twD" type="text" inputmode="decimal" value="0.25" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="twP" id="twPL">Threads per inch</label><input id="twP" type="text" inputmode="decimal" value="20" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="twE">Pitch diameter E (optional)</label><input id="twE" type="text" inputmode="decimal" placeholder="basic" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="twW">Wire diameter W (optional)</label><input id="twW" type="text" inputmode="decimal" placeholder="best wire" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="twM">Measured M over wires (optional)</label><input id="twM" type="text" inputmode="decimal" placeholder="to find E" spellcheck="false" autocomplete="off"></div>
+</div>
+<p class="note">Use one unit for every length. Leave E blank for the basic pitch diameter, and W blank for the best wire. Enter a measured M to get the pitch diameter it implies. The defaults are the 1/4-20 UNC worked example below.</p>
+<p id="twOut" class="big"></p>
+<div class="table-wrap" id="twTable"></div>
+<p id="twNote" class="note"></p>
+</div>
+
+<h2 id="formulas">Formulas</h2>
+<p>Pitch P is 1 ÷ threads per inch, or the metric pitch in mm. For a 60° thread:</p>
+<p class="f">E (basic) = D − 0.649519 × P · W (best) = 0.57735 × P</p>
+<p class="f">M = E − 0.866025 × P + 3W · E = M − 3W + 0.866025 × P</p>
+<p>Usable wire sizes run from 0.505182 × P to 1.010363 × P. These are the same relations as AskMachinist's <a href="https://askmachinist.com/guides/how-to-measure-threads-with-three-wires" rel="noopener">three-wire guide</a> and <a href="https://askmachinist.com/tools/three-wire-thread-measurement" rel="noopener">three-wire calculator</a>. The simple formula ignores lead angle, so it suits single-start threads with a small lead angle.</p>
+
+<h2 id="example">Worked examples (basic pitch diameter, best wire)</h2>
+<table><thead><tr><th>Thread</th><th>Basic E</th><th>Best wire</th><th>M over wires</th></tr></thead><tbody>
+<tr><td>1/4-20 UNC</td><td>0.21752 in</td><td>0.02887 in</td><td>0.26083 in</td></tr>
+<tr><td>M10 × 1.5</td><td>9.0257 mm</td><td>0.8660 mm</td><td>10.3248 mm</td></tr>
+</tbody></table>
+<p>For 1/4-20: P = 0.05 in, E = 0.25 − 0.649519 × 0.05 = 0.21752 in, W = 0.57735 × 0.05 = 0.02887 in, and M = 0.21752 − 0.866025 × 0.05 + 3 × 0.02887 = 0.26083 in. To set the micrometer for that reading, build 0.2608 in on the <a href="/?target=0.2608&amp;set=inch-81">81-piece gage block set</a>.</p>
+
+<h2>What this page does not do</h2>
+<p>It does not apply a thread class tolerance, correct for lead angle, or cover Acme and multi-start threads. Enter the class pitch diameter from your drawing to get the matching M.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>What is the best wire size for a 60° thread?</summary><p>W = 0.57735 × pitch. The wire then touches the flanks at the pitch line. For 1/4-20 the pitch is 0.05 in, so the best wire is 0.02887 in.</p></details>
+<details><summary>What is the three-wire measurement formula for a 60° thread?</summary><p>M = E − 0.866025 × P + 3W, where E is the pitch diameter, P the pitch and W the wire diameter. Solve for the pitch diameter with E = M − 3W + 0.866025 × P.</p></details>
+<details><summary>How do I find the basic pitch diameter?</summary><p>E = D − 0.649519 × P for Unified (ASME B1.1) and ISO metric 60° threads. For a class limit such as 2A or 6g, enter that pitch diameter in the calculator instead.</p></details>
+<details><summary>What range of wire sizes is usable?</summary><p>From 0.505182 × P to 1.010363 × P. The best wire (0.57735 × P) minimises the effect of flank-angle error.</p></details>
+<details><summary>Does this work for Acme or multi-start threads?</summary><p>No. This is the simple 60° formula for single-start threads with a small lead angle. Acme, buttress and multi-start threads need their own formulas.</p></details>
+
+<h2>Related</h2>
+<nav class="rel"><a href="/calculators/">All calculators</a> <a href="/">Gage block calculator</a> <a href="/calculators/speeds-and-feeds-calculator.html">Speeds and feeds</a> <a href="/calculators/taper-calculator.html">Taper calculator</a> <a href="https://askmachinist.com/guides/how-to-measure-threads-with-three-wires" rel="noopener">How to measure threads with three wires</a> <a href="https://askmachinist.com/tools/three-wire-thread-measurement" rel="noopener">AskMachinist three-wire calculator</a></nav>
+<script src="/js/shop-calcs.js?v=1.0.157"></script>
+<script>
+(function () {
+  var S = window.GBCShop;
+  if (!S) return;
+  function el(id) { return document.getElementById(id); }
+  function num(v) { var s = String(v || '').trim(); if (s === '') return NaN; var n = Number(s); return isFinite(n) ? n : NaN; }
+  function blank(id) { return String(el(id).value).trim() === ''; }
+  function r(x, n) { return String(Math.round(x * Math.pow(10, n)) / Math.pow(10, n)); }
+  function row(a, b) { return '<tr><td>' + a + '</td><td>' + b + '</td></tr>'; }
+  function render() {
+    var out = el('twOut'), table = el('twTable'), note = el('twNote');
+    out.textContent = ''; table.innerHTML = ''; note.textContent = '';
+    var inch = el('twU').value === 'in', u = inch ? ' in' : ' mm', dp = inch ? 5 : 4;
+    el('twPL').textContent = inch ? 'Threads per inch' : 'Pitch (mm)';
+    var res = S.threadWire(el('twU').value, num(el('twD').value), num(el('twP').value), blank('twE') ? null : num(el('twE').value), blank('twW') ? null : num(el('twW').value));
+    if (res.error === 'major') { note.textContent = 'Enter a major diameter greater than 0.'; return; }
+    if (res.error) { note.textContent = 'Enter threads per inch (or the pitch in mm) as a positive number, with a pitch smaller than the diameter.'; return; }
+    out.textContent = 'M over wires ' + r(res.overWires, dp) + u;
+    var rows = row('Pitch P', r(res.pitch, dp) + u) + row('Basic pitch diameter', r(res.basicPitchDiameter, dp) + u);
+    if (!blank('twE') && !isNaN(num(el('twE').value))) rows += row('Pitch diameter used', r(res.pitchDiameter, dp) + u);
+    rows += row('Best wire (0.57735 P)', r(res.bestWire, dp) + u) + row('Wire used', r(res.wire, dp) + u);
+    rows += row('Usable wire range', r(res.wireMin, dp) + ' to ' + r(res.wireMax, dp) + u);
+    if (!res.wireInRange) rows += row('Wire check', 'Outside the usable range');
+    var m = num(el('twM').value);
+    if (!blank('twM') && m > 0) { var e = S.pitchDiameterFromOverWires(m, res.wire, res.pitch); if (!e.error) rows += row('Pitch diameter from measured M', r(e.pitchDiameter, dp) + u); }
+    table.innerHTML = '<table><thead><tr><th>Result</th><th>Value</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    note.textContent = 'Plain arithmetic on the numbers you typed. Your drawing and thread class govern.';
+  }
+  ['twD', 'twP', 'twE', 'twW', 'twM'].forEach(function (i) { el(i).addEventListener('input', render); });
+  el('twU').addEventListener('change', function () {
+    if (el('twU').value === 'mm') { el('twD').value = '10'; el('twP').value = '1.5'; } else { el('twD').value = '0.25'; el('twP').value = '20'; }
+    el('twE').value = ''; el('twW').value = ''; el('twM').value = ''; render();
+  });
+  render();
+})();
+</script>
+</main>
+<footer><a href="/">Calculator</a> · <a href="/calculators/">All calculators</a> · <a href="/calculators/stacks/">Common sizes</a> · <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar</a> · <a href="/llms.txt">llms.txt</a> · <a href="/faq.html">FAQ</a><br>Free, no login. Always verify critical stacks against your set's calibration certificate.<p class="legal-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p><p class="seasonal-xlink no-print"><span aria-hidden="true">🎄</span> <a href="https://askmachinist.com/guides/machinist-christmas-gift-guide" rel="noopener">Machinist Christmas gift guide</a> · <a data-gbc-games="1" href="https://oppsgo.com/christmas-games" target="_blank" rel="noopener">Free Christmas Games</a></p><p class="nick-also no-print">More from Nick: <a href="https://oppsgo.com">OppsGo</a> free browser games · <a href="/arcade/">Break Room</a></p><p class="gbc-legal">© 2026 GageBlockCalc</p><div class="calc-version no-print"><span id="calcVersion" class="notranslate" translate="no"></span></div></footer>
+<script src="/seasonal.js?v=1.0.157" defer></script>
+<script src="/version.js?v=1.0.157" defer></script>
+</body></html>
