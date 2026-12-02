@@ -1,5 +1,5 @@
-const CACHE = 'gbc-1.0.157';
-const PRE = ['/', '/offline.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/algorithm.js?v=1.0.157', '/affiliate-config.js?v=1.0.157', '/entry.js?v=1.0.157', '/measure.js?v=1.0.157', '/hub-config.js?v=1.0.157', '/hub.js?v=1.0.157', '/seasonal.js?v=1.0.157', '/version.js?v=1.0.157', '/explain.js?v=1.0.157', '/app.js?v=1.0.157', '/boot.js?v=1.0.157', '/worker.js?v=1.0.157'];
+const CACHE = 'gbc-1.0.158';
+const PRE = ['/', '/offline.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/algorithm.js?v=1.0.158', '/affiliate-config.js?v=1.0.158', '/entry.js?v=1.0.158', '/measure.js?v=1.0.158', '/hub-config.js?v=1.0.158', '/hub.js?v=1.0.158', '/seasonal.js?v=1.0.158', '/version.js?v=1.0.158', '/explain.js?v=1.0.158', '/app.js?v=1.0.158', '/boot.js?v=1.0.158', '/worker.js?v=1.0.158'];
 const HUB_RE = /nick-sites-hub\.tekjeep\.workers\.dev|\/api\/|railway\.app|firebaseio\.com|googleapis\.com|cloudflareinsights|buymeacoffee/i;
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRE.map((u) => new Request(u, { cache: 'reload' }))).catch(() => {})));
