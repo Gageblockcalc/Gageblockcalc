@@ -37,6 +37,8 @@ Free gage block stack calculator for inch 81-, 36-, and 28-piece sets and metric
 - Angle gage block combination: https://gageblockcalc.com/calculators/angle-gage-block-calculator.html
 - Taper per foot and angle: https://gageblockcalc.com/calculators/taper-calculator.html
 - Bolt circle hole coordinates: https://gageblockcalc.com/calculators/bolt-circle-calculator.html
+- Thread measuring wire (three-wire): https://gageblockcalc.com/calculators/thread-wire-calculator.html
+- Speeds and feeds RPM and feed: https://gageblockcalc.com/calculators/speeds-and-feeds-calculator.html
 
 ## AskMachinist
 - How to wring gage blocks: https://askmachinist.com/guides/how-to-wring-gage-blocks

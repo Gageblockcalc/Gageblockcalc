@@ -338,6 +338,57 @@
     return { radius: r, chord: d * Math.sin(Math.PI / n), holes: holes };
   }
 
+  /* Three-wire thread measurement, 60 degree threads (Unified and ISO metric).
+     Basic pitch diameter E = D - 0.649519 P, best wire W = 0.57735 P,
+     measurement over wires M = E - 0.866025 P + 3 W, so E = M - 3 W + 0.866025 P.
+     Usable wire range 0.505182 P to 1.010363 P. Same-unit lengths throughout. */
+  var WIRE_BEST = 0.57735027;
+  var WIRE_MIN = 0.505182;
+  var WIRE_MAX = 1.010363;
+  var K_PD = 0.649519;
+  var K_M = 0.866025;
+  function threadWire(units, major, pitchOrTpi, pdOpt, wireOpt) {
+    major = Number(major); var v = Number(pitchOrTpi);
+    if (!isFinite(major) || !(major > 0)) return { error: 'major' };
+    if (!isFinite(v) || !(v > 0)) return { error: 'pitch' };
+    var P = units === 'in' ? 1 / v : v;
+    if (!(P < major)) return { error: 'pitch' };
+    var E = (pdOpt === undefined || pdOpt === null || pdOpt === '' || !isFinite(Number(pdOpt)) || !(Number(pdOpt) > 0)) ? major - K_PD * P : Number(pdOpt);
+    var bestW = WIRE_BEST * P;
+    var W = (wireOpt === undefined || wireOpt === null || wireOpt === '' || !isFinite(Number(wireOpt)) || !(Number(wireOpt) > 0)) ? bestW : Number(wireOpt);
+    return {
+      pitch: P, pitchDiameter: E, basicPitchDiameter: major - K_PD * P, bestWire: bestW, wire: W,
+      wireMin: WIRE_MIN * P, wireMax: WIRE_MAX * P,
+      overWires: E - K_M * P + 3 * W,
+      wireInRange: W >= WIRE_MIN * P - 1e-12 && W <= WIRE_MAX * P + 1e-12
+    };
+  }
+  function pitchDiameterFromOverWires(measured, wire, pitch) {
+    measured = Number(measured); wire = Number(wire); pitch = Number(pitch);
+    if (!isFinite(measured) || !isFinite(wire) || !isFinite(pitch) || !(measured > 0) || !(wire > 0) || !(pitch > 0)) return { error: 'bad' };
+    return { pitchDiameter: measured - 3 * wire + K_M * pitch };
+  }
+
+  /* Speeds and feeds. User supplies cutting speed and chip load.
+     Inch: RPM = 12 x SFM / (pi x D). Metric: RPM = 1000 x Vc / (pi x D).
+     Feed = RPM x flutes x chip load per tooth. */
+  function speedsFeeds(units, diameter, speed, flutes, chipLoad) {
+    diameter = Number(diameter); speed = Number(speed); flutes = Number(flutes); chipLoad = Number(chipLoad);
+    if (!isFinite(diameter) || !(diameter > 0)) return { error: 'diameter' };
+    if (!isFinite(speed) || !(speed > 0)) return { error: 'speed' };
+    var k = units === 'in' ? 12 : 1000;
+    var rpm = k * speed / (Math.PI * diameter);
+    var out = { rpm: rpm };
+    if (isFinite(flutes) && flutes >= 1 && flutes === Math.floor(flutes) && isFinite(chipLoad) && chipLoad > 0) out.feed = rpm * flutes * chipLoad;
+    return out;
+  }
+  function surfaceSpeedFromRpm(units, diameter, rpm) {
+    diameter = Number(diameter); rpm = Number(rpm);
+    if (!isFinite(diameter) || !(diameter > 0) || !isFinite(rpm) || !(rpm > 0)) return { error: 'bad' };
+    var k = units === 'in' ? 12 : 1000;
+    return { speed: Math.PI * diameter * rpm / k };
+  }
+
   return {
     STEEL: STEEL,
     CARBIDE: CARBIDE,
@@ -364,6 +415,10 @@
     perFootFromHalfAngle: perFootFromHalfAngle,
     tailstockOffset: tailstockOffset,
     BOLT_CIRCLE_MAX: BOLT_CIRCLE_MAX,
-    boltCircle: boltCircle
+    boltCircle: boltCircle,
+    threadWire: threadWire,
+    pitchDiameterFromOverWires: pitchDiameterFromOverWires,
+    speedsFeeds: speedsFeeds,
+    surfaceSpeedFromRpm: surfaceSpeedFromRpm
   };
 });
