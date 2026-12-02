@@ -8,7 +8,8 @@ V = r'(?:\?v=[\w.\-]*)?'
 def sub(path, pattern, repl):
     s = open(path).read(); n = re.sub(pattern, repl, s, flags=re.M); open(path, 'w').write(n)
 # HTML: local <script src> and <link href> to js/css/manifest (skip http(s) and //)
-for h in glob.glob('*.html'):
+htmls = glob.glob('*.html') + glob.glob('calculators/*.html') + glob.glob('guides/*.html')
+for h in htmls:
     sub(h, r'((?:src|href)=")(?!https?:|//|#|mailto:)([^"?]+\.(?:js|css|webmanifest|json))' + V + '"', r'\g<1>\g<2>?v=' + v + '"')
 # Service worker registration stays at the plain '/sw.js': the shared hub embed also registers '/sw.js',
 # and two different script URLs would make the registration flip-flop on every page load.

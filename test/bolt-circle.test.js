@@ -39,6 +39,7 @@ const faq = ld.find(function (n) { return n['@type'] === 'FAQPage'; });
 if (faq.mainEntity.length < 4) bad('faq count');
 faq.mainEntity.forEach(function (q) { if (!page.includes('<summary>' + q.name + '</summary>')) bad('faq html missing ' + q.name); });
 if (!page.includes('<link rel="canonical" href="https://gageblockcalc.com/calculators/bolt-circle-calculator.html">')) bad('canonical');
+if (!/shop-calcs\.js\?v=/.test(page)) bad('shop-calcs.js must be cache-busted with ?v=');
 ['calculators/index.html', 'index.html', 'sitemap.xml', 'llms.txt'].forEach(function (f) {
   if (!fs.readFileSync(path.join(root, f), 'utf8').includes('/calculators/bolt-circle-calculator.html') && !fs.readFileSync(path.join(root, f), 'utf8').includes('https://gageblockcalc.com/calculators/bolt-circle-calculator.html')) bad(f + ' missing link');
 });
