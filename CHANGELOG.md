@@ -1,3 +1,8 @@
+## 2026-12-02 — Ceramic vs steel vs carbide CTR pass (v1.0.160)
+
+- The ceramic vs steel vs carbide guide title and meta now lead with the NIST Monograph 180 expansion chart (steel 11.5, zirconia 9.2, chrome carbide 8.4, tungsten carbide 4.5 × 10⁻⁶/°C at 20 °C). Jump links were added to the chart, the “do not mix materials” section, the bench-choice section, and the FAQ. Two FAQs were added from values already on the page: chrome carbide is listed separately from tungsten carbide, and a 100 mm tungsten carbide stack is 0.0035 mm (3.5 µm) short of a steel part at 5 °C above 20 °C. `algorithm.js` is unchanged.
+- Version stamp is 1.0.160. Rollback is v1.0.159 at 4a3c6e4.
+
 ## 2026-12-02 — Countersink depth calculator (v1.0.159)
 
 - New `/calculators/countersink-depth-calculator.html`. Countersink depth from the surface diameter C, included angle θ and an optional start diameter t (0 for a sharp point; the drilled hole or tool tip flat otherwise): depth = (C − t) ÷ 2 ÷ tan(θ ÷ 2). Also diameter from depth and drill point length (D ÷ 2 ÷ tan(point angle ÷ 2)). Worked examples: 0.500 in at 82° = 0.2876 in; 10 mm at 90° over a 5.5 mm hole = 2.250 mm; 0.250 in 118° drill point = 0.0751 in. HowTo, FAQPage and BreadcrumbList JSON-LD. No screw head sizes or other catalog numbers. `algorithm.js` is unchanged.
