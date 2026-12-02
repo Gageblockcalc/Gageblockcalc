@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Countersink Depth Calculator: Depth, Diameter and Drill Point Length | GageBlockCalc</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Countersink depth from diameter and angle (82°, 90°, 100°), diameter from depth, and drill point length (118°, 135°). Formulas, worked examples and FAQ. Plain geometry.">
+<link rel="canonical" href="https://gageblockcalc.com/calculators/countersink-depth-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Countersink Depth Calculator: Depth, Diameter and Drill Point Length"><meta property="og:description" content="Countersink depth from diameter and angle (82°, 90°, 100°), diameter from depth, and drill point length (118°, 135°). Formulas, worked examples and FAQ. Plain geometry.">
+<meta property="og:url" content="https://gageblockcalc.com/calculators/countersink-depth-calculator.html"><meta property="og:image" content="https://gageblockcalc.com/icons/og-image.png?v=2026-10-27">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"HowTo","name":"How to calculate countersink depth","step":[{"@type":"HowToStep","name":"Pick the diameter and angle","text":"Take the countersink diameter C at the surface and the included angle θ from the drawing or the fastener."},{"@type":"HowToStep","name":"Note the start diameter","text":"Use t = 0 for a sharp point. Use the tool tip flat or the drilled hole diameter when the cone starts there."},{"@type":"HowToStep","name":"Compute the depth","text":"Depth = (C − t) ÷ 2 ÷ tan(θ ÷ 2)."},{"@type":"HowToStep","name":"Test and check","text":"Cut a test piece and check the diameter with a countersink gage or the screw. The drawing governs."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How deep do I countersink for a given diameter?","acceptedAnswer":{"@type":"Answer","text":"Depth = (C − t) ÷ 2 ÷ tan(θ ÷ 2), where C is the countersink diameter at the surface, θ is the included angle and t is the start diameter (0 for a sharp point). A 0.500 in countersink at 82° from a sharp point is 0.25 ÷ tan 41° = 0.2876 in deep."}},{"@type":"Question","name":"What countersink angle do I need?","acceptedAnswer":{"@type":"Answer","text":"Match the screw or rivet. 82° is the usual included angle for inch flat head screws and 90° for metric flat head screws. 100° is common in aircraft work. Your drawing or fastener spec governs."}},{"@type":"Question","name":"How long is the point on a 118° drill?","acceptedAnswer":{"@type":"Answer","text":"Point length = D ÷ 2 ÷ tan(59°) ≈ 0.3004 × D. A 0.250 in drill has a 0.0751 in point; a 10 mm drill has a 3.004 mm point. A 135° point is about 0.2071 × D."}},{"@type":"Question","name":"Why is the depth smaller when there is already a hole?","acceptedAnswer":{"@type":"Answer","text":"The cone starts at the hole edge, not at a point. Subtract the hole diameter: a 10 mm countersink at 90° over a 5.5 mm hole is (10 − 5.5) ÷ 2 ÷ tan 45° = 2.25 mm below the surface, not 5 mm."}},{"@type":"Question","name":"Is this a certified result?","acceptedAnswer":{"@type":"Answer","text":"No. It is plain geometry on the numbers you type. Real tools have tip flats and runout, so make a test cut and check the diameter with a countersink gage or the screw itself."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GageBlockCalc","item":"https://gageblockcalc.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://gageblockcalc.com/calculators/"},{"@type":"ListItem","position":3,"name":"Countersink depth calculator","item":"https://gageblockcalc.com/calculators/countersink-depth-calculator.html"}]}]</script>
+<style>html{box-sizing:border-box}*,*:before,*:after{box-sizing:inherit}body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;background:#f8fafc;color:#0f172a;line-height:1.6;overflow-wrap:anywhere}a{color:#0a58ca}h1{font-size:1.6rem;line-height:1.25}h2{margin-top:2rem;font-size:1.2rem;color:#0f172a}.card{background:#fff;border:1px solid #e2e8f0;border-radius:.6rem;padding:1rem 1.2rem;margin:1rem 0}.f{font-family:ui-monospace,monospace;background:#f1f5f9;padding:.6rem .8rem;border-radius:.4rem;display:block;overflow-x:auto;max-width:100%}.cta{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;background:#0a58ca;color:#fff;font-weight:700;padding:.6rem 1rem;border-radius:.45rem;text-decoration:none;margin:.25rem .5rem .25rem 0}.table-wrap{overflow-x:auto;max-width:100%;margin:.5rem 0 1rem}table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid #e2e8f0;padding:.4rem .45rem;text-align:left;vertical-align:top}details{margin:.6rem 0;padding:.7rem 1rem;background:#fff;border:1px solid #e2e8f0;border-radius:.5rem}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}nav.rel a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;margin-right:.35rem;max-width:100%}main p a:not(.cta){display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;max-width:100%}header.gbc-brand{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;row-gap:.4rem;padding:.25rem 0 1rem;margin-bottom:1rem;border-bottom:1px solid #e2e8f0}header.gbc-brand>a{min-height:44px;display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;font-weight:700;font-size:1.15rem}footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.9rem;color:#334155}footer a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;max-width:100%;padding:.15rem .45rem}.legal-nav{font-weight:700}.seasonal-xlink,.nick-also{margin:.75rem 0 0}.calc-version{margin-top:.4rem;font-size:12px;color:#595959}label.lbl{font-weight:600;font-size:.92rem;display:block;margin:.7rem 0 .25rem}input,select{width:100%;max-width:100%;font:inherit;padding:.45rem .55rem;border:1px solid #cbd5e1;border-radius:.4rem;background:#fff;color:#0f172a;min-height:44px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.65rem}.note{font-size:.92rem;color:#334155}.big{font-size:1.35rem;font-weight:700;margin:.2rem 0}ol.steps{padding-left:1.2rem}ol.steps li{margin:.35rem 0}label.check{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:.7rem 0;font-weight:600;font-size:.92rem}label.check input{width:auto;min-width:44px;max-width:44px;min-height:44px;margin:0;flex:0 0 auto}@media(max-width:420px){body{padding:1rem}h1{font-size:1.35rem}}@media print{.no-print,header,footer{display:none !important}body{background:#fff;max-width:none;color:#000}a{color:#000;text-decoration:none}}</style>
+<script>/* Sync seasonal strip. Inserted during parse so the line is in the first layout. Keep in step with seasonal.js. */
+(function(){
+  if(document.getElementById('gbc-season'))return;
+  var d=new Date(),m=d.getMonth(),day=d.getDate(),id='',spec=null;
+  if(m===10&&day>=18&&day<=26)id='thanksgiving';
+  else if(m===10&&day>=27)id='deals';
+  else if(m===11)id='christmas';
+  if(id==='thanksgiving')spec=['\uD83E\uDD83','Happy Thanksgiving from GageBlockCalc. The ','/','stack calculator',' is free, with no login.'];
+  else if(id==='deals')spec=['\uD83D\uDED2','Black Friday and Cyber Monday: see our ','/black-friday-machinist-tool-deals.html','machinist tool guide',''];
+  else if(id==='christmas')spec=['\uD83C\uDF84','Merry Christmas from GageBlockCalc. ','https://askmachinist.com/guides/machinist-christmas-gift-guide','Gift ideas for machinists',''];
+  if(!spec)return;
+  var s=document.currentScript;
+  if(!s||!s.parentNode)return;
+  var p=document.createElement('p');
+  p.id='gbc-season';
+  p.className='gbc-season no-print';
+  p.setAttribute('role','note');
+  p.setAttribute('data-gbc-season',id);
+  var home=s.parentNode.classList&&s.parentNode.classList.contains('container');
+  p.style.cssText='box-sizing:border-box;display:block;max-width:100%;min-height:2.25rem;margin:'+(home?'0':'.75rem 0 0')+';padding:.35rem .7rem;font-size:.875rem;line-height:1.4;text-align:left;background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;overflow-wrap:anywhere';
+  var em=document.createElement('span');
+  em.setAttribute('aria-hidden','true');
+  em.textContent=spec[0]+' ';
+  p.appendChild(em);
+  p.appendChild(document.createTextNode(spec[1]));
+  var a=document.createElement('a');
+  a.setAttribute('href',spec[2]);
+  a.textContent=spec[3];
+  a.style.cssText='color:#0a58ca;display:inline;min-height:0;text-decoration:underline;text-underline-offset:2px';
+  if(spec[2].indexOf('https:')===0)a.setAttribute('rel','noopener');
+  p.appendChild(a);
+  if(spec[4])p.appendChild(document.createTextNode(spec[4]));
+  s.parentNode.insertBefore(p,s.nextSibling);
+})();</script>
+</head>
+<body>
+<header class="gbc-brand"><a href="/"><img src="/icons/favicon.svg?v=2026-10-27" width="32" height="32" alt="GageBlockCalc logo">GageBlockCalc</a><span style="opacity:.7;font-size:.9rem">Free gage block stack calculator</span></header>
+<main>
+<h1>Countersink Depth Calculator: Depth, Diameter and Drill Point Length</h1>
+<p>A drawing calls out a countersink by its diameter at the surface and its included angle. The machine needs a depth. This page turns diameter and angle into depth, depth back into diameter, and a drill size into the length of its point. It is plain cone geometry on the numbers you type, and your drawing governs.</p>
+<p class="note">Jump to: <a href="#calc">countersink</a> · <a href="#drill">drill point</a> · <a href="#formulas">formulas</a> · <a href="#example">worked examples</a> · <a href="#faq">FAQ</a></p>
+
+<h2 id="calc">Countersink depth from diameter</h2>
+<div class="card" id="cskCalc">
+<div class="fields">
+<div><label class="lbl" for="cskDia">Countersink diameter C</label><input id="cskDia" type="text" inputmode="decimal" value="0.500" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="cskAng">Included angle θ (degrees)</label><input id="cskAng" type="text" inputmode="decimal" value="82" spellcheck="false" autocomplete="off" list="cskAngles"></div>
+<div><label class="lbl" for="cskStart">Start diameter t (0 = sharp point)</label><input id="cskStart" type="text" inputmode="decimal" value="0" spellcheck="false" autocomplete="off"></div>
+</div>
+<datalist id="cskAngles"><option value="60"><option value="82"><option value="90"><option value="100"><option value="120"></datalist>
+<p class="note">Use one unit for every length, inch or millimetre. For t, use the drilled hole diameter to get the cone depth below the surface, or the tool's tip flat diameter to get the tool travel from the tip. The values above are the first worked example.</p>
+<p id="cskOut" class="big"></p>
+<p id="cskNote" class="note"></p>
+</div>
+
+<h2>Countersink diameter from depth</h2>
+<div class="card" id="cskBack">
+<div class="fields">
+<div><label class="lbl" for="backDepth">Depth</label><input id="backDepth" type="text" inputmode="decimal" value="0.2876" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="backAng">Included angle θ (degrees)</label><input id="backAng" type="text" inputmode="decimal" value="82" spellcheck="false" autocomplete="off" list="cskAngles"></div>
+<div><label class="lbl" for="backStart">Start diameter t (0 = sharp point)</label><input id="backStart" type="text" inputmode="decimal" value="0" spellcheck="false" autocomplete="off"></div>
+</div>
+<p id="backOut" class="big"></p>
+</div>
+
+<h2 id="drill">Drill point length</h2>
+<div class="card" id="drillCalc">
+<div class="fields">
+<div><label class="lbl" for="drillDia">Drill diameter D</label><input id="drillDia" type="text" inputmode="decimal" value="0.250" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="drillAng">Point angle (degrees)</label><input id="drillAng" type="text" inputmode="decimal" value="118" spellcheck="false" autocomplete="off" list="drillAngles"></div>
+<div><label class="lbl" for="drillFull">Full-diameter depth (optional)</label><input id="drillFull" type="text" inputmode="decimal" value="" spellcheck="false" autocomplete="off"></div>
+</div>
+<datalist id="drillAngles"><option value="118"><option value="135"><option value="140"></datalist>
+<p id="drillOut" class="big"></p>
+<p id="drillNote" class="note"></p>
+</div>
+
+<h2 id="formulas">Formulas</h2>
+<p>A countersink is a cone. Each side sits at half the included angle θ from the axis, so for a cone that starts at diameter t and opens to diameter C:</p>
+<p class="f">depth = (C − t) ÷ 2 ÷ tan(θ ÷ 2)</p>
+<p>Turned around, a depth gives the diameter it opens to:</p>
+<p class="f">C = t + 2 × depth × tan(θ ÷ 2)</p>
+<p>A drill point is the same cone, starting from a point and opening to the drill diameter D:</p>
+<p class="f">point length = D ÷ 2 ÷ tan(point angle ÷ 2)</p>
+<div class="table-wrap"><table><thead><tr><th>Included angle</th><th>Depth per unit of diameter, 0.5 ÷ tan(θ ÷ 2)</th><th>Common use</th></tr></thead><tbody>
+<tr><td>60°</td><td>0.8660</td><td>Center drill and lathe center</td></tr>
+<tr><td>82°</td><td>0.5752</td><td>Inch flat head screws</td></tr>
+<tr><td>90°</td><td>0.5000</td><td>Metric flat head screws</td></tr>
+<tr><td>100°</td><td>0.4195</td><td>Aircraft rivets and screws</td></tr>
+<tr><td>118°</td><td>0.3004</td><td>General twist drill point</td></tr>
+<tr><td>135°</td><td>0.2071</td><td>Split point drills (often)</td></tr>
+</tbody></table></div>
+<p>Multiply the factor by the diameter for a sharp point. With a start diameter, multiply it by C − t instead.</p>
+
+<h2 id="example">Worked examples</h2>
+<p>An 82° countersink 0.500 in across, cut with a sharp-pointed tool:</p>
+<p class="f">depth = 0.500 ÷ 2 ÷ tan 41° = 0.25 ÷ 0.86929 = 0.2876 in</p>
+<p>A 90° countersink 10 mm across over a 5.5 mm drilled hole. From a sharp point it would be 5.000 mm deep, but the cone starts at the hole edge:</p>
+<p class="f">depth below the surface = (10 − 5.5) ÷ 2 ÷ tan 45° = 2.250 mm</p>
+<p>A 0.250 in drill with a 118° point: 0.125 ÷ tan 59° = 0.0751 in of point. To drill full diameter 0.500 in deep, the tip goes to 0.5751 in. A 10 mm drill with a 118° point has a 3.004 mm point, or 2.071 mm with a 135° point.</p>
+<p>Touching off a tool on a known block before cutting? Build the setting height with the <a href="/">gage block stack calculator</a>.</p>
+
+<h2>What this page does not do</h2>
+<p>It does not look up screw head diameters, rivet sizes or a tolerance. Take the countersink diameter from your drawing or fastener spec. Real countersinks have a small tip flat and real drills have a chisel edge, so a test cut is the final check.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>How deep do I countersink for a given diameter?</summary><p>Depth = (C − t) ÷ 2 ÷ tan(θ ÷ 2), where C is the countersink diameter at the surface, θ is the included angle and t is the start diameter (0 for a sharp point). A 0.500 in countersink at 82° from a sharp point is 0.25 ÷ tan 41° = 0.2876 in deep.</p></details>
+<details><summary>What countersink angle do I need?</summary><p>Match the screw or rivet. 82° is the usual included angle for inch flat head screws and 90° for metric flat head screws. 100° is common in aircraft work. Your drawing or fastener spec governs.</p></details>
+<details><summary>How long is the point on a 118° drill?</summary><p>Point length = D ÷ 2 ÷ tan(59°) ≈ 0.3004 × D. A 0.250 in drill has a 0.0751 in point; a 10 mm drill has a 3.004 mm point. A 135° point is about 0.2071 × D.</p></details>
+<details><summary>Why is the depth smaller when there is already a hole?</summary><p>The cone starts at the hole edge, not at a point. Subtract the hole diameter: a 10 mm countersink at 90° over a 5.5 mm hole is (10 − 5.5) ÷ 2 ÷ tan 45° = 2.25 mm below the surface, not 5 mm.</p></details>
+<details><summary>Is this a certified result?</summary><p>No. It is plain geometry on the numbers you type. Real tools have tip flats and runout, so make a test cut and check the diameter with a countersink gage or the screw itself.</p></details>
+
+<h2>Related</h2>
+<nav class="rel"><a href="/calculators/">All calculators</a> <a href="/">Gage block calculator</a> <a href="/calculators/speeds-and-feeds-calculator.html">Speeds and feeds</a> <a href="/calculators/bolt-circle-calculator.html">Bolt circle</a> <a href="/calculators/taper-calculator.html">Taper calculator</a> <a href="/calculators/thread-wire-calculator.html">Thread wire calculator</a> <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar stack</a></nav>
+<script src="/js/shop-calcs.js?v=1.0.158"></script>
+<script>
+(function () {
+  var S = window.GBCShop;
+  if (!S) return;
+  function el(id) { return document.getElementById(id); }
+  function num(v) { var s = String(v || '').trim(); return /^\d+(\.\d+)?$|^\.\d+$/.test(s) ? Number(s) : NaN; }
+  function opt(v) { var s = String(v || '').trim(); return s === '' ? 0 : num(s); }
+  function r(x, n) { var k = Math.pow(10, n); return String(Math.round(x * k) / k); }
+  function renderA() {
+    var out = el('cskOut'), note = el('cskNote');
+    out.textContent = ''; note.textContent = '';
+    var res = S.countersinkDepth(num(el('cskDia').value), num(el('cskAng').value), opt(el('cskStart').value));
+    if (res.error === 'angle') { note.textContent = 'Enter an included angle between 0 and 180 degrees.'; return; }
+    if (res.error === 'order') { note.textContent = 'The start diameter t must be smaller than the countersink diameter C.'; return; }
+    if (res.error) { note.textContent = 'Enter C as a positive number and t as 0 or more.'; return; }
+    out.textContent = 'Depth ' + r(res.depth, 4);
+    note.textContent = (res.depth !== res.sharpDepth ? 'From a sharp point it would be ' + r(res.sharpDepth, 4) + '. ' : '') + 'Plain geometry on the numbers you typed. Your drawing governs.';
+  }
+  function renderB() {
+    var o = el('backOut'); o.textContent = '';
+    var res = S.countersinkDiameter(num(el('backDepth').value), num(el('backAng').value), opt(el('backStart').value));
+    if (res.error === 'angle') { o.textContent = 'Enter an included angle between 0 and 180 degrees.'; return; }
+    if (res.error) { o.textContent = 'Enter a positive depth and t as 0 or more.'; return; }
+    o.textContent = 'Diameter ' + r(res.diameter, 4);
+  }
+  function renderC() {
+    var o = el('drillOut'), note = el('drillNote'); o.textContent = ''; note.textContent = '';
+    var res = S.drillPointLength(num(el('drillDia').value), num(el('drillAng').value));
+    if (res.error === 'angle') { o.textContent = 'Enter a point angle between 0 and 180 degrees.'; return; }
+    if (res.error) { o.textContent = 'Enter a positive drill diameter.'; return; }
+    o.textContent = 'Point length ' + r(res.length, 4);
+    var full = num(el('drillFull').value);
+    note.textContent = 'Point length = ' + r(res.factor, 4) + ' × D.' + (full > 0 ? ' Tip depth for that full-diameter depth: ' + r(full + res.length, 4) + '.' : '');
+  }
+  ['cskDia', 'cskAng', 'cskStart'].forEach(function (i) { el(i).addEventListener('input', renderA); });
+  ['backDepth', 'backAng', 'backStart'].forEach(function (i) { el(i).addEventListener('input', renderB); });
+  ['drillDia', 'drillAng', 'drillFull'].forEach(function (i) { el(i).addEventListener('input', renderC); });
+  renderA(); renderB(); renderC();
+})();
+</script>
+</main>
+<footer><a href="/">Calculator</a> · <a href="/calculators/">All calculators</a> · <a href="/calculators/stacks/">Common sizes</a> · <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar</a> · <a href="/llms.txt">llms.txt</a> · <a href="/faq.html">FAQ</a><br>Free, no login. Always verify critical stacks against your set's calibration certificate.<p class="legal-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p><p class="seasonal-xlink no-print"><span aria-hidden="true">🎄</span> <a href="https://askmachinist.com/guides/machinist-christmas-gift-guide" rel="noopener">Machinist Christmas gift guide</a> · <a data-gbc-games="1" href="https://oppsgo.com/christmas-games" target="_blank" rel="noopener">Free Christmas Games</a></p><p class="nick-also no-print">More from Nick: <a href="https://oppsgo.com">OppsGo</a> free browser games · <a href="/arcade/">Break Room</a></p><p class="gbc-legal">© 2026 GageBlockCalc</p><div class="calc-version no-print"><span id="calcVersion" class="notranslate" translate="no"></span></div></footer>
+<script src="/seasonal.js?v=1.0.158" defer></script>
+<script src="/version.js?v=1.0.158" defer></script>
+</body></html>

@@ -1,3 +1,9 @@
+## 2026-12-02 — Countersink depth calculator (v1.0.159)
+
+- New `/calculators/countersink-depth-calculator.html`. Countersink depth from the surface diameter C, included angle θ and an optional start diameter t (0 for a sharp point; the drilled hole or tool tip flat otherwise): depth = (C − t) ÷ 2 ÷ tan(θ ÷ 2). Also diameter from depth and drill point length (D ÷ 2 ÷ tan(point angle ÷ 2)). Worked examples: 0.500 in at 82° = 0.2876 in; 10 mm at 90° over a 5.5 mm hole = 2.250 mm; 0.250 in 118° drill point = 0.0751 in. HowTo, FAQPage and BreadcrumbList JSON-LD. No screw head sizes or other catalog numbers. `algorithm.js` is unchanged.
+- The calculators index, home footer, speeds and feeds page, sitemap and `llms.txt` link the page; the generator lists in `build-shop-guides.js` and `build-stacks.js` carry it. Math lives in `js/shop-calcs.js`; `test/countersink.test.js` covers it.
+- Version stamp is 1.0.159. Rollback is v1.0.158 at 484d79b.
+
 ## 2026-12-01 — Christmas lead (v1.0.152)
 
 - The site-wide "Black Friday tool guide" links on the stack landing pages, and the home footer "Black Friday machinist tool guide" link, now point to the Christmas gift guide (`/machinist-holiday-gift-guide.html`). The seasonal strip was already date-gated to Christmas for December. `/black-friday-machinist-tool-deals.html` stays live as an archive (still in the sitemap and linked from the gift guide). `build-stacks.js` emits the new link. `test/deals.test.js` now checks the home gift-guide link. `algorithm.js` is unchanged.
