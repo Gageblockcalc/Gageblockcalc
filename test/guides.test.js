@@ -68,7 +68,7 @@ pages.forEach(function (rel) {
   if (!html.includes('js/season-boot.js') && !html.includes("if(document.getElementById('gbc-season'))return;")) bad(rel + ' missing seasonal boot');
   if (!html.includes('src="/seasonal.js"') && !/src="\/seasonal\.js\?/.test(html)) bad(rel + ' missing seasonal.js');
   if (rel !== 'about.html' && rel !== 'contact.html') {
-    if (!html.includes('<h2>FAQ</h2>')) bad(rel + ' missing FAQ');
+    if (!/<h2[^>]*>FAQ<\/h2>/.test(html)) bad(rel + ' missing FAQ');
     if ((html.match(/<details>/g) || []).length < 3) bad(rel + ' fewer than 3 FAQ items');
   }
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
