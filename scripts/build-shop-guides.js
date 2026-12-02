@@ -1121,6 +1121,7 @@ const cards = [
   ['/calculators/inch-mm-gage-block-conversion.html', 'Inch and Millimetre Conversion', '1 in = 25.4 mm exactly. Worked stacks for 0.500 in = 12.7 mm and 1.000 in = 25.4 mm.'],
   ['/calculators/angle-gage-block-calculator.html', 'Angle Gage Block Combination Calculator', 'Combine the angles marked on your blocks to a target. Addition, or subtraction when a block is wrung the other way. Worked 15 + 5 + 3 = 23° example. Plain arithmetic, not a catalog or a certificate.'],
   ['/calculators/taper-calculator.html', 'Taper Calculator: Taper per Foot, Angle and Tailstock Offset', 'Two diameters and a length to taper per foot, half-angle, included angle and tailstock offset. Worked 0.600 in/ft example. Plain arithmetic, check your drawing.'],
+  ['/calculators/bolt-circle-calculator.html', 'Bolt Circle Calculator: Hole X/Y Coordinates', 'Evenly spaced holes on a bolt circle: X/Y, start angle, center offset and hole-to-hole chord. Worked 100 mm six-hole example. Plain trigonometry, check your drawing.'],
   ['/guides/gage-block-care-and-storage.html', 'Gage Block Care and Storage', 'Wipe, oil steel for the case, store blocks unwrung, and stone only a burr.'],
   ['/guides/ceramic-vs-steel-vs-carbide-gage-blocks.html', 'Ceramic vs Steel vs Carbide Gage Blocks', 'Expansion, rust, and wear. NIST coefficients. Do not mix materials in one stack.']
 ];
@@ -1247,7 +1248,8 @@ const smBody =
     ['https://gageblockcalc.com/calculators/gage-block-stack-tolerance.html', '0.8'],
     ['https://gageblockcalc.com/calculators/inch-mm-gage-block-conversion.html', '0.8'],
     ['https://gageblockcalc.com/calculators/angle-gage-block-calculator.html', '0.8'],
-    ['https://gageblockcalc.com/calculators/taper-calculator.html', '0.8']
+    ['https://gageblockcalc.com/calculators/taper-calculator.html', '0.8'],
+    ['https://gageblockcalc.com/calculators/bolt-circle-calculator.html', '0.8']
   ]
     .map(
       (row) =>
@@ -1287,6 +1289,7 @@ const llmsBlock = `## Shop how-tos
 - Inch and millimetre conversion: https://gageblockcalc.com/calculators/inch-mm-gage-block-conversion.html
 - Angle gage block combination: https://gageblockcalc.com/calculators/angle-gage-block-calculator.html
 - Taper per foot and angle: https://gageblockcalc.com/calculators/taper-calculator.html
+- Bolt circle hole coordinates: https://gageblockcalc.com/calculators/bolt-circle-calculator.html
 `;
 if (llms.includes('## Shop how-tos')) {
   llms = llms.replace(/## Shop how-tos\n[\s\S]*?(?=\n## )/, llmsBlock.trimEnd() + '\n');

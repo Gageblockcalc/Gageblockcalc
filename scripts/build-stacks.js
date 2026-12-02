@@ -475,6 +475,7 @@ function llmsText(solvedAll) {
   lines.push('- Inch and millimetre conversion: https://gageblockcalc.com/calculators/inch-mm-gage-block-conversion.html');
   lines.push('- Angle gage block combination: https://gageblockcalc.com/calculators/angle-gage-block-calculator.html');
   lines.push('- Taper per foot and angle: https://gageblockcalc.com/calculators/taper-calculator.html');
+  lines.push('- Bolt circle hole coordinates: https://gageblockcalc.com/calculators/bolt-circle-calculator.html');
   lines.push('');
   lines.push('## AskMachinist');
   lines.push('- How to wring gage blocks: https://askmachinist.com/guides/how-to-wring-gage-blocks');

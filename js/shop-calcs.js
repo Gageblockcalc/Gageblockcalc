@@ -314,6 +314,30 @@
     return { offset: tpf * overallLength / 24 };
   }
 
+  /* Evenly spaced holes on a bolt circle. Angles run counter-clockwise from
+     the +X axis. Hole k (1-based) sits at start + (k-1) * 360/n degrees.
+     X = cx + r * cos(a), Y = cy + r * sin(a). Chord = D * sin(180/n). */
+  var BOLT_CIRCLE_MAX = 36;
+  function boltCircle(d, n, startDeg, cx, cy) {
+    d = Number(d); n = Number(n); startDeg = Number(startDeg);
+    if (cx === undefined || cx === '') cx = 0;
+    if (cy === undefined || cy === '') cy = 0;
+    cx = Number(cx); cy = Number(cy);
+    if (!isFinite(d) || !(d > 0)) return { error: 'diameter' };
+    if (!isFinite(n) || n < 2 || n !== Math.floor(n)) return { error: 'count' };
+    if (n > BOLT_CIRCLE_MAX) return { error: 'too-many', max: BOLT_CIRCLE_MAX };
+    if (!isFinite(startDeg) || !isFinite(cx) || !isFinite(cy)) return { error: 'bad' };
+    var r = d / 2;
+    var holes = [];
+    var k;
+    for (k = 0; k < n; k++) {
+      var a = startDeg + k * 360 / n;
+      var rad = a * Math.PI / 180;
+      holes.push({ hole: k + 1, angle: a, x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) });
+    }
+    return { radius: r, chord: d * Math.sin(Math.PI / n), holes: holes };
+  }
+
   return {
     STEEL: STEEL,
     CARBIDE: CARBIDE,
@@ -338,6 +362,8 @@
     taperFromDiameters: taperFromDiameters,
     taperFromPerFoot: taperFromPerFoot,
     perFootFromHalfAngle: perFootFromHalfAngle,
-    tailstockOffset: tailstockOffset
+    tailstockOffset: tailstockOffset,
+    BOLT_CIRCLE_MAX: BOLT_CIRCLE_MAX,
+    boltCircle: boltCircle
   };
 });
