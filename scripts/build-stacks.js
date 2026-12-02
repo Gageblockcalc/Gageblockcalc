@@ -478,6 +478,7 @@ function llmsText(solvedAll) {
   lines.push('- Bolt circle hole coordinates: https://gageblockcalc.com/calculators/bolt-circle-calculator.html');
   lines.push('- Thread measuring wire (three-wire): https://gageblockcalc.com/calculators/thread-wire-calculator.html');
   lines.push('- Speeds and feeds RPM and feed: https://gageblockcalc.com/calculators/speeds-and-feeds-calculator.html');
+  lines.push('- Countersink depth and drill point length: https://gageblockcalc.com/calculators/countersink-depth-calculator.html');
   lines.push('- Gage block stack cheat sheet (printable, PDF): https://gageblockcalc.com/cheat-sheet.html');
   lines.push('');
   lines.push('## AskMachinist');

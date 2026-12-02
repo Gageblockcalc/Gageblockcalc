@@ -1124,6 +1124,7 @@ const cards = [
   ['/calculators/bolt-circle-calculator.html', 'Bolt Circle Calculator: Hole X/Y Coordinates', 'Evenly spaced holes on a bolt circle: X/Y, start angle, center offset and hole-to-hole chord. Worked 100 mm six-hole example. Plain trigonometry, check your drawing.'],
   ['/calculators/thread-wire-calculator.html', 'Thread Measuring Wire Calculator (60° Three-Wire Method)', 'Best wire W = 0.57735 P and measurement over wires M = E − 0.866025 P + 3W for 60° threads. Worked 1/4-20 and M10 × 1.5 examples. Plain arithmetic.'],
   ['/calculators/speeds-and-feeds-calculator.html', 'Speeds and Feeds Calculator: RPM and Feed Rate', 'Spindle RPM and table feed from the cutting speed and chip load you enter. Worked 1/2 in and 10 mm examples. No material table.'],
+  ['/calculators/countersink-depth-calculator.html', 'Countersink Depth Calculator: Depth, Diameter and Drill Point Length', 'Countersink depth from diameter and included angle, diameter from depth, and drill point length. Worked 82° and 90° examples. Plain geometry, check your drawing.'],
   ['/guides/gage-block-care-and-storage.html', 'Gage Block Care and Storage', 'Wipe, oil steel for the case, store blocks unwrung, and stone only a burr.'],
   ['/guides/ceramic-vs-steel-vs-carbide-gage-blocks.html', 'Ceramic vs Steel vs Carbide Gage Blocks', 'Expansion, rust, and wear. NIST coefficients. Do not mix materials in one stack.']
 ];
@@ -1253,7 +1254,8 @@ const smBody =
     ['https://gageblockcalc.com/calculators/taper-calculator.html', '0.8'],
     ['https://gageblockcalc.com/calculators/bolt-circle-calculator.html', '0.8'],
     ['https://gageblockcalc.com/calculators/thread-wire-calculator.html', '0.8'],
-    ['https://gageblockcalc.com/calculators/speeds-and-feeds-calculator.html', '0.8']
+    ['https://gageblockcalc.com/calculators/speeds-and-feeds-calculator.html', '0.8'],
+    ['https://gageblockcalc.com/calculators/countersink-depth-calculator.html', '0.8']
   ]
     .map(
       (row) =>
@@ -1296,6 +1298,7 @@ const llmsBlock = `## Shop how-tos
 - Bolt circle hole coordinates: https://gageblockcalc.com/calculators/bolt-circle-calculator.html
 - Thread measuring wire (three-wire): https://gageblockcalc.com/calculators/thread-wire-calculator.html
 - Speeds and feeds RPM and feed: https://gageblockcalc.com/calculators/speeds-and-feeds-calculator.html
+- Countersink depth and drill point length: https://gageblockcalc.com/calculators/countersink-depth-calculator.html
 `;
 if (llms.includes('## Shop how-tos')) {
   llms = llms.replace(/## Shop how-tos\n[\s\S]*?(?=\n## )/, llmsBlock.trimEnd() + '\n');

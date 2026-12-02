@@ -389,6 +389,34 @@
     return { speed: Math.PI * diameter * rpm / k };
   }
 
+  /* Countersink and drill point geometry. theta is the included angle in degrees.
+     Depth from the start diameter t to diameter C: (C - t) / 2 / tan(theta / 2).
+     t = 0 for a sharp point; t = the hole or tool tip flat diameter otherwise.
+     Drill point length = D / 2 / tan(theta / 2). */
+  function halfTan(angle) { return Math.tan(angle * Math.PI / 360); }
+  function goodAngle(a) { return isFinite(a) && a > 0 && a < 180; }
+  function countersinkDepth(C, angle, t) {
+    C = Number(C); angle = Number(angle);
+    t = (t === undefined || t === '') ? 0 : Number(t);
+    if (!isFinite(C) || !(C > 0) || !isFinite(t) || !(t >= 0)) return { error: 'bad' };
+    if (!goodAngle(angle)) return { error: 'angle' };
+    if (t >= C) return { error: 'order' };
+    return { depth: (C - t) / 2 / halfTan(angle), sharpDepth: C / 2 / halfTan(angle) };
+  }
+  function countersinkDiameter(depth, angle, t) {
+    depth = Number(depth); angle = Number(angle);
+    t = (t === undefined || t === '') ? 0 : Number(t);
+    if (!isFinite(depth) || !(depth > 0) || !isFinite(t) || !(t >= 0)) return { error: 'bad' };
+    if (!goodAngle(angle)) return { error: 'angle' };
+    return { diameter: t + 2 * depth * halfTan(angle) };
+  }
+  function drillPointLength(D, angle) {
+    D = Number(D); angle = Number(angle);
+    if (!isFinite(D) || !(D > 0)) return { error: 'bad' };
+    if (!goodAngle(angle)) return { error: 'angle' };
+    return { length: D / 2 / halfTan(angle), factor: 0.5 / halfTan(angle) };
+  }
+
   return {
     STEEL: STEEL,
     CARBIDE: CARBIDE,
@@ -419,6 +447,9 @@
     threadWire: threadWire,
     pitchDiameterFromOverWires: pitchDiameterFromOverWires,
     speedsFeeds: speedsFeeds,
-    surfaceSpeedFromRpm: surfaceSpeedFromRpm
+    surfaceSpeedFromRpm: surfaceSpeedFromRpm,
+    countersinkDepth: countersinkDepth,
+    countersinkDiameter: countersinkDiameter,
+    drillPointLength: drillPointLength
   };
 });
