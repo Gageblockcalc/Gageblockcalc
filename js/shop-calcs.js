@@ -279,6 +279,41 @@
     };
   }
 
+  function toDeg(rad) { return rad * 180 / Math.PI; }
+
+  /* Taper arithmetic. Same length unit for D, d and L. Taper per foot is the
+     change in diameter over 12 in, so TPF = (D - d) x 12 / L when L is in inches.
+     Half-angle = atan(TPF / 24); included angle = 2 x half-angle. */
+  function taperFromDiameters(D, d, L) {
+    D = Number(D); d = Number(d); L = Number(L);
+    if (!isFinite(D) || !isFinite(d) || !isFinite(L)) return { error: 'bad' };
+    if (!(D > 0) || !(d >= 0) || !(L > 0)) return { error: 'bad' };
+    if (D <= d) return { error: 'order' };
+    var ratio = (D - d) / L;
+    var half = toDeg(Math.atan(ratio / 2));
+    return { ratio: ratio, perInch: ratio, perFoot: ratio * 12, halfAngle: half, includedAngle: 2 * half };
+  }
+
+  function taperFromPerFoot(tpf) {
+    tpf = Number(tpf);
+    if (!isFinite(tpf) || !(tpf > 0)) return { error: 'bad' };
+    var half = toDeg(Math.atan(tpf / 24));
+    return { perFoot: tpf, perInch: tpf / 12, ratio: tpf / 12, halfAngle: half, includedAngle: 2 * half };
+  }
+
+  function perFootFromHalfAngle(deg) {
+    deg = Number(deg);
+    if (!isFinite(deg) || !(deg > 0) || !(deg < 90)) return { error: 'bad' };
+    return { perFoot: 24 * Math.tan(deg * Math.PI / 180) };
+  }
+
+  /* Tailstock offset = TPF x L / 24 for overall work length L between centers. */
+  function tailstockOffset(tpf, overallLength) {
+    tpf = Number(tpf); overallLength = Number(overallLength);
+    if (!isFinite(tpf) || !isFinite(overallLength) || !(tpf > 0) || !(overallLength > 0)) return { error: 'bad' };
+    return { offset: tpf * overallLength / 24 };
+  }
+
   return {
     STEEL: STEEL,
     CARBIDE: CARBIDE,
@@ -299,6 +334,10 @@
     parseAngle: parseAngle,
     parseAngleList: parseAngleList,
     formatDMS: formatDMS,
-    combineAngleBlocks: combineAngleBlocks
+    combineAngleBlocks: combineAngleBlocks,
+    taperFromDiameters: taperFromDiameters,
+    taperFromPerFoot: taperFromPerFoot,
+    perFootFromHalfAngle: perFootFromHalfAngle,
+    tailstockOffset: tailstockOffset
   };
 });

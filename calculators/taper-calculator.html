@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Taper Calculator: Taper per Foot, Angle and Tailstock Offset | GageBlockCalc</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Taper per foot, half-angle, included angle and tailstock offset from two diameters and a length. Formulas, worked examples and FAQ. Plain arithmetic, check your drawing.">
+<link rel="canonical" href="https://gageblockcalc.com/calculators/taper-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Taper Calculator: Taper per Foot, Angle and Tailstock Offset"><meta property="og:description" content="Taper per foot, half-angle, included angle and tailstock offset from two diameters and a length. Formulas, worked examples and FAQ. Plain arithmetic, check your drawing.">
+<meta property="og:url" content="https://gageblockcalc.com/calculators/taper-calculator.html"><meta property="og:image" content="https://gageblockcalc.com/icons/og-image.png?v=2026-10-27">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"HowTo","name":"How to calculate taper per foot and taper angle","step":[{"@type":"HowToStep","name":"Measure two diameters and the length between them","text":"Use the large diameter D, the small diameter d and the length L between the two measurements."},{"@type":"HowToStep","name":"Find taper per foot","text":"TPF = (D − d) × 12 ÷ L with L in inches."},{"@type":"HowToStep","name":"Find the angles","text":"Half-angle = atan(TPF ÷ 24). Included angle = 2 × half-angle."},{"@type":"HowToStep","name":"Check the setup","text":"Verify with a sine bar, taper gage or by measuring two diameters. The drawing governs."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert taper per foot to degrees?","acceptedAnswer":{"@type":"Answer","text":"Half-angle = atan(TPF ÷ 24). The included angle is twice the half-angle. For 0.600 in/ft, atan(0.025) is 1.432° half-angle and 2.864° included."}},{"@type":"Question","name":"Why divide by 24 and not 12?","acceptedAnswer":{"@type":"Answer","text":"Taper per foot is the change in diameter over 12 in. Each side of the part moves half of that, so the angle to the centerline uses TPF ÷ 24."}},{"@type":"Question","name":"How do I find taper per foot from two diameters?","acceptedAnswer":{"@type":"Answer","text":"TPF = (D − d) × 12 ÷ L with L in inches. A part that is 1.000 in at one end and 0.875 in at the other over 2.500 in gives (0.125 × 12) ÷ 2.500 = 0.600 in/ft."}},{"@type":"Question","name":"How much tailstock offset does a taper need?","acceptedAnswer":{"@type":"Answer","text":"Offset = TPF × L ÷ 24, where L is the overall length of the work between centers. A 0.600 in/ft taper on 6.000 in between centers needs 0.150 in, and 0.300 in on a 12.000 in part. Tailstock offset only suits shallow tapers."}},{"@type":"Question","name":"Is this a certified result?","acceptedAnswer":{"@type":"Answer","text":"No. It is plain arithmetic on the numbers you type. Follow your drawing, your taper gage and your quality system."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GageBlockCalc","item":"https://gageblockcalc.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://gageblockcalc.com/calculators/"},{"@type":"ListItem","position":3,"name":"Taper calculator","item":"https://gageblockcalc.com/calculators/taper-calculator.html"}]}]</script>
+<style>html{box-sizing:border-box}*,*:before,*:after{box-sizing:inherit}body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;background:#f8fafc;color:#0f172a;line-height:1.6;overflow-wrap:anywhere}a{color:#0a58ca}h1{font-size:1.6rem;line-height:1.25}h2{margin-top:2rem;font-size:1.2rem;color:#0f172a}.card{background:#fff;border:1px solid #e2e8f0;border-radius:.6rem;padding:1rem 1.2rem;margin:1rem 0}.f{font-family:ui-monospace,monospace;background:#f1f5f9;padding:.6rem .8rem;border-radius:.4rem;display:block;overflow-x:auto;max-width:100%}.cta{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;background:#0a58ca;color:#fff;font-weight:700;padding:.6rem 1rem;border-radius:.45rem;text-decoration:none;margin:.25rem .5rem .25rem 0}.table-wrap{overflow-x:auto;max-width:100%;margin:.5rem 0 1rem}table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid #e2e8f0;padding:.4rem .45rem;text-align:left;vertical-align:top}details{margin:.6rem 0;padding:.7rem 1rem;background:#fff;border:1px solid #e2e8f0;border-radius:.5rem}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}nav.rel a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;margin-right:.35rem;max-width:100%}main p a:not(.cta){display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;max-width:100%}header.gbc-brand{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;row-gap:.4rem;padding:.25rem 0 1rem;margin-bottom:1rem;border-bottom:1px solid #e2e8f0}header.gbc-brand>a{min-height:44px;display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;font-weight:700;font-size:1.15rem}footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.9rem;color:#334155}footer a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;max-width:100%;padding:.15rem .45rem}.legal-nav{font-weight:700}.seasonal-xlink,.nick-also{margin:.75rem 0 0}.calc-version{margin-top:.4rem;font-size:12px;color:#595959}label.lbl{font-weight:600;font-size:.92rem;display:block;margin:.7rem 0 .25rem}input,select{width:100%;max-width:100%;font:inherit;padding:.45rem .55rem;border:1px solid #cbd5e1;border-radius:.4rem;background:#fff;color:#0f172a;min-height:44px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.65rem}.note{font-size:.92rem;color:#334155}.big{font-size:1.35rem;font-weight:700;margin:.2rem 0}ol.steps{padding-left:1.2rem}ol.steps li{margin:.35rem 0}label.check{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:.7rem 0;font-weight:600;font-size:.92rem}label.check input{width:auto;min-width:44px;max-width:44px;min-height:44px;margin:0;flex:0 0 auto}@media(max-width:420px){body{padding:1rem}h1{font-size:1.35rem}}@media print{.no-print,header,footer{display:none !important}body{background:#fff;max-width:none;color:#000}a{color:#000;text-decoration:none}}</style>
+<script>/* Sync seasonal strip. Inserted during parse so the line is in the first layout. Keep in step with seasonal.js. */
+(function(){
+  if(document.getElementById('gbc-season'))return;
+  var d=new Date(),m=d.getMonth(),day=d.getDate(),id='',spec=null;
+  if(m===10&&day>=18&&day<=26)id='thanksgiving';
+  else if(m===10&&day>=27)id='deals';
+  else if(m===11)id='christmas';
+  if(id==='thanksgiving')spec=['\uD83E\uDD83','Happy Thanksgiving from GageBlockCalc. The ','/','stack calculator',' is free, with no login.'];
+  else if(id==='deals')spec=['\uD83D\uDED2','Black Friday and Cyber Monday: see our ','/black-friday-machinist-tool-deals.html','machinist tool guide',''];
+  else if(id==='christmas')spec=['\uD83C\uDF84','Merry Christmas from GageBlockCalc. ','https://askmachinist.com/guides/machinist-christmas-gift-guide','Gift ideas for machinists',''];
+  if(!spec)return;
+  var s=document.currentScript;
+  if(!s||!s.parentNode)return;
+  var p=document.createElement('p');
+  p.id='gbc-season';
+  p.className='gbc-season no-print';
+  p.setAttribute('role','note');
+  p.setAttribute('data-gbc-season',id);
+  var home=s.parentNode.classList&&s.parentNode.classList.contains('container');
+  p.style.cssText='box-sizing:border-box;display:block;max-width:100%;min-height:2.25rem;margin:'+(home?'0':'.75rem 0 0')+';padding:.35rem .7rem;font-size:.875rem;line-height:1.4;text-align:left;background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;overflow-wrap:anywhere';
+  var em=document.createElement('span');
+  em.setAttribute('aria-hidden','true');
+  em.textContent=spec[0]+' ';
+  p.appendChild(em);
+  p.appendChild(document.createTextNode(spec[1]));
+  var a=document.createElement('a');
+  a.setAttribute('href',spec[2]);
+  a.textContent=spec[3];
+  a.style.cssText='color:#0a58ca;display:inline;min-height:0;text-decoration:underline;text-underline-offset:2px';
+  if(spec[2].indexOf('https:')===0)a.setAttribute('rel','noopener');
+  p.appendChild(a);
+  if(spec[4])p.appendChild(document.createTextNode(spec[4]));
+  s.parentNode.insertBefore(p,s.nextSibling);
+})();</script>
+</head>
+<body>
+<header class="gbc-brand"><a href="/"><img src="/icons/favicon.svg?v=2026-10-27" width="32" height="32" alt="GageBlockCalc logo">GageBlockCalc</a><span style="opacity:.7;font-size:.9rem">Free gage block stack calculator</span></header>
+<main>
+<h1>Taper Calculator: Taper per Foot, Angle and Tailstock Offset</h1>
+<p>A taper is usually drawn as taper per foot (TPF): the change in diameter over 12 in of length. A lathe compound or sine bar needs an angle instead. This page turns two diameters and a length into taper per foot, half-angle, included angle and tailstock offset. It is plain arithmetic on the numbers you type, not a taper gage reading, and your drawing governs.</p>
+<p class="note">Jump to: <a href="#calc">calculator</a> · <a href="#formulas">formulas</a> · <a href="#example">worked example</a> · <a href="#faq">FAQ</a></p>
+
+<h2 id="calc">Calculator</h2>
+<div class="card" id="taperCalc">
+<div class="fields">
+<div><label class="lbl" for="bigD">Large diameter D</label><input id="bigD" type="text" inputmode="decimal" value="1.000" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="smallD">Small diameter d</label><input id="smallD" type="text" inputmode="decimal" value="0.875" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="len">Length L between them</label><input id="len" type="text" inputmode="decimal" value="2.500" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="overall">Overall length between centers (optional)</label><input id="overall" type="text" inputmode="decimal" value="6.000" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="unit">Units</label><select id="unit"><option value="in" selected>inch</option><option value="mm">millimetre</option></select></div>
+</div>
+<p class="note">Use the same unit for every length. Taper per foot is only shown in inch mode. The values above are the worked example below.</p>
+<p id="tpfOut" class="big"></p>
+<div class="table-wrap" id="taperTable"></div>
+<p id="taperNote" class="note"></p>
+</div>
+
+<h2>From a known taper per foot</h2>
+<div class="card" id="tpfCalc">
+<div class="fields">
+<div><label class="lbl" for="tpfIn">Taper per foot (in/ft)</label><input id="tpfIn" type="text" inputmode="decimal" value="0.750" spellcheck="false" autocomplete="off"></div>
+</div>
+<p id="tpfAngles" class="big"></p>
+</div>
+
+<h2 id="formulas">Formulas</h2>
+<p>Taper per foot from two diameters (L in inches):</p>
+<p class="f">TPF = (D − d) × 12 ÷ L</p>
+<p>Because TPF is a change in diameter, each side moves half as much, so the half-angle (angle to the centerline) uses 24:</p>
+<p class="f">half-angle = atan(TPF ÷ 24) · included angle = 2 × half-angle</p>
+<p>Back from a half-angle to taper per foot, and tailstock offset for work of overall length L between centers:</p>
+<p class="f">TPF = 24 × tan(half-angle) · offset = TPF × L ÷ 24</p>
+<p>These are the same relations as AskMachinist's <a href="https://askmachinist.com/guides/taper-per-foot-to-angle" rel="noopener">taper per foot to angle guide</a>. Tailstock offset only suits shallow tapers.</p>
+
+<h2 id="example">Worked example</h2>
+<p>A part measures 1.000 in at one end and 0.875 in at the other, 2.500 in apart:</p>
+<p class="f">TPF = (1.000 − 0.875) × 12 ÷ 2.500 = 0.600 in/ft</p>
+<p>The half-angle is atan(0.600 ÷ 24) = atan(0.025) = 1.432°, so the included angle is 2.864°. Turned between centers with 6.000 in overall, the tailstock offset is 0.600 × 6.000 ÷ 24 = 0.150 in (0.300 in on a 12.000 in part).</p>
+<table><thead><tr><th>Taper per foot</th><th>Half-angle</th><th>Included angle</th></tr></thead><tbody>
+<tr><td>0.500 in/ft</td><td>1.193°</td><td>2.387°</td></tr>
+<tr><td>0.600 in/ft</td><td>1.432°</td><td>2.864°</td></tr>
+<tr><td>0.750 in/ft (1:16 on diameter, NPT style)</td><td>1.790°</td><td>3.580°</td></tr>
+<tr><td>1.500 in/ft</td><td>3.576°</td><td>7.153°</td></tr>
+</tbody></table>
+<p>To check the half-angle on a 5 in sine bar, the stack height is 5 × sin 1.432° ≈ 0.1250 in. Build it with the <a href="/calculators/sine-bar-gage-block-stack.html">sine bar stack calculator</a>.</p>
+
+<h2>What this page does not do</h2>
+<p>It does not look up a named taper series, grade a taper gage, or apply a tolerance. Measure diameters at the stated length apart, and set the compound to the half-angle, not the included angle.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>How do I convert taper per foot to degrees?</summary><p>Half-angle = atan(TPF ÷ 24). The included angle is twice the half-angle. For 0.600 in/ft, atan(0.025) is 1.432° half-angle and 2.864° included.</p></details>
+<details><summary>Why divide by 24 and not 12?</summary><p>Taper per foot is the change in diameter over 12 in. Each side of the part moves half of that, so the angle to the centerline uses TPF ÷ 24.</p></details>
+<details><summary>How do I find taper per foot from two diameters?</summary><p>TPF = (D − d) × 12 ÷ L with L in inches. A part that is 1.000 in at one end and 0.875 in at the other over 2.500 in gives (0.125 × 12) ÷ 2.500 = 0.600 in/ft.</p></details>
+<details><summary>How much tailstock offset does a taper need?</summary><p>Offset = TPF × L ÷ 24, where L is the overall length of the work between centers. A 0.600 in/ft taper on 6.000 in between centers needs 0.150 in, and 0.300 in on a 12.000 in part. Tailstock offset only suits shallow tapers.</p></details>
+<details><summary>Is this a certified result?</summary><p>No. It is plain arithmetic on the numbers you type. Follow your drawing, your taper gage and your quality system.</p></details>
+
+<h2>Related</h2>
+<nav class="rel"><a href="/calculators/">All calculators</a> <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar stack</a> <a href="/calculators/sine-bar-angle-table.html">Sine bar angle table</a> <a href="/calculators/angle-gage-block-calculator.html">Angle gage blocks</a> <a href="https://askmachinist.com/guides/taper-per-foot-to-angle" rel="noopener">Taper per foot to angle (guide)</a> <a href="https://askmachinist.com/guides/how-to-use-a-sine-bar-with-gage-blocks" rel="noopener">Sine bar with gage blocks</a></nav>
+<script src="/js/shop-calcs.js"></script>
+<script>
+(function () {
+  var S = window.GBCShop;
+  if (!S) return;
+  function el(id) { return document.getElementById(id); }
+  function num(v) { var s = String(v || '').trim(); return /^\d+(\.\d+)?$|^\.\d+$/.test(s) ? Number(s) : NaN; }
+  function r(x, n) { var k = Math.pow(10, n); return String(Math.round(x * k) / k); }
+  function row(a, b) { return '<tr><td>' + a + '</td><td>' + b + '</td></tr>'; }
+  function renderA() {
+    var out = el('tpfOut'), table = el('taperTable'), note = el('taperNote');
+    out.textContent = ''; table.innerHTML = ''; note.textContent = '';
+    var inch = el('unit').value === 'in';
+    var res = S.taperFromDiameters(num(el('bigD').value), num(el('smallD').value), num(el('len').value));
+    if (res.error === 'order') { note.textContent = 'The large diameter D must be bigger than the small diameter d.'; return; }
+    if (res.error) { note.textContent = 'Enter D, d and L as positive numbers.'; return; }
+    var rows = '';
+    if (inch) { out.textContent = r(res.perFoot, 4) + ' in/ft'; rows += row('Taper per foot', r(res.perFoot, 4) + ' in/ft'); }
+    else { out.textContent = r(res.ratio, 6) + ' per unit length'; }
+    rows += row('Taper per unit length', r(res.perInch, 6));
+    rows += row('Taper ratio', '1 : ' + r(1 / res.ratio, 3));
+    rows += row('Half-angle', S.formatDMS(res.halfAngle) + ' (' + r(res.halfAngle, 4) + '°)');
+    rows += row('Included angle', S.formatDMS(res.includedAngle) + ' (' + r(res.includedAngle, 4) + '°)');
+    var ov = num(el('overall').value);
+    if (ov > 0) {
+      var off = S.tailstockOffset(res.perFoot, ov);
+      if (!off.error) rows += row('Tailstock offset', r(off.offset, 4) + (inch ? ' in' : ' mm'));
+    }
+    table.innerHTML = '<table><thead><tr><th>Result</th><th>Value</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    note.textContent = 'Plain arithmetic on the numbers you typed. Your drawing and taper gage govern.';
+  }
+  function renderB() {
+    var o = el('tpfAngles'); o.textContent = '';
+    var res = S.taperFromPerFoot(num(el('tpfIn').value));
+    if (res.error) { o.textContent = 'Enter a positive taper per foot.'; return; }
+    o.textContent = 'Half-angle ' + r(res.halfAngle, 4) + '° · included ' + r(res.includedAngle, 4) + '°';
+  }
+  ['bigD', 'smallD', 'len', 'overall'].forEach(function (i) { el(i).addEventListener('input', renderA); });
+  el('unit').addEventListener('change', renderA);
+  el('tpfIn').addEventListener('input', renderB);
+  renderA(); renderB();
+})();
+</script>
+</main>
+<footer><a href="/">Calculator</a> · <a href="/calculators/">All calculators</a> · <a href="/calculators/stacks/">Common sizes</a> · <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar</a> · <a href="/llms.txt">llms.txt</a> · <a href="/faq.html">FAQ</a><br>Free, no login. Always verify critical stacks against your set's calibration certificate.<p class="legal-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p><p class="seasonal-xlink no-print"><span aria-hidden="true">🎄</span> <a href="https://askmachinist.com/guides/machinist-christmas-gift-guide" rel="noopener">Machinist Christmas gift guide</a> · <a data-gbc-games="1" href="https://oppsgo.com/christmas-games" target="_blank" rel="noopener">Free Christmas Games</a></p><p class="nick-also no-print">More from Nick: <a href="https://oppsgo.com">OppsGo</a> free browser games · <a href="/arcade/">Break Room</a></p><p class="gbc-legal">© 2026 GageBlockCalc</p><div class="calc-version no-print"><span id="calcVersion" class="notranslate" translate="no"></span></div></footer>
+<script src="/seasonal.js" defer></script>
+<script src="/version.js" defer></script>
+</body></html>
