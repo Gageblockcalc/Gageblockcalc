@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tap Drill Calculator: Percent of Thread for Inch and Metric Taps | GageBlockCalc</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tap drill size for any percent of thread, and percent of thread from a drill, for UNC/UNF and metric 60° threads. Tap makers’ formula, worked 1/4-20 and M6 examples, FAQ.">
+<link rel="canonical" href="https://gageblockcalc.com/calculators/tap-drill-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Tap Drill Calculator: Percent of Thread for Inch and Metric Taps"><meta property="og:description" content="Tap drill size for any percent of thread, and percent of thread from a drill, for UNC/UNF and metric 60° threads. Tap makers’ formula, worked 1/4-20 and M6 examples, FAQ.">
+<meta property="og:url" content="https://gageblockcalc.com/calculators/tap-drill-calculator.html"><meta property="og:image" content="https://gageblockcalc.com/icons/og-image.png?v=2026-10-27">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"HowTo","name":"How to calculate tap drill size for a percent of thread","step":[{"@type":"HowToStep","name":"Read the thread","text":"Take the major diameter D and the pitch P (or threads per inch) from the thread callout, for example 1/4-20 or M6 × 1."},{"@type":"HowToStep","name":"Pick a percent of thread","text":"Choose the percent of thread for the material and hole depth, often about 65% to 75% for cut taps."},{"@type":"HowToStep","name":"Compute the drill","text":"Drill = D − 1.299 × P × % ÷ 100. In inches with TPI: drill = D − 0.01299 × % ÷ TPI."},{"@type":"HowToStep","name":"Pick a real drill and check","text":"Choose the nearest drill you have, then enter its size to see the percent of thread it gives. The drawing and thread class govern."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the formula for tap drill size?","acceptedAnswer":{"@type":"Answer","text":"Drill = D − 0.01299 × % ÷ TPI for inch threads, or drill = D − 1.299 × P × % ÷ 100 in millimetres, where D is the major diameter, P the pitch and % the percent of thread you want. For 1/4-20 at 75%: 0.250 − 0.01299 × 75 ÷ 20 = 0.2013 in."}},{"@type":"Question","name":"How do I find the percent of thread a drill gives?","acceptedAnswer":{"@type":"Answer","text":"% = TPI × (D − drill) ÷ 0.01299 for inch threads, or % = 76.98 × (D − drill) ÷ P in millimetres. A 0.201 in drill in a 1/4-20 hole gives 20 × 0.049 ÷ 0.01299 = 75.4%."}},{"@type":"Question","name":"Why does major diameter minus pitch give about 77% thread?","acceptedAnswer":{"@type":"Answer","text":"Put drill = D − P into the formula and the pitch cancels: 100 ÷ 1.299 = 76.98%. So M6 × 1 with a 5.0 mm drill and M10 × 1.5 with an 8.5 mm drill both come out at 76.98%."}},{"@type":"Question","name":"Where does the 0.01299 constant come from?","acceptedAnswer":{"@type":"Answer","text":"A 60° thread is drawn on a triangle of height H = 0.866025 × P. The formula calls 1.5 H = 1.299038 × P of diametral depth 100%, three quarters of H on each side. Divide by 100 for percent and by TPI for pitch and you get 0.01299."}},{"@type":"Question","name":"What percent of thread should I use?","acceptedAnswer":{"@type":"Answer","text":"Tap makers’ guides commonly suggest roughly 55% to 75% for most work: lower for deep holes and tough materials, higher for thin sheet. A full 100% thread is hard to tap and adds little strength. Check the minor diameter limits for your thread class on the drawing."}},{"@type":"Question","name":"Does this work for form (roll) taps?","acceptedAnswer":{"@type":"Answer","text":"No. A forming tap pushes metal instead of cutting it and needs a larger hole from the tap maker’s chart. This page is the cut-tap formula only."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GageBlockCalc","item":"https://gageblockcalc.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://gageblockcalc.com/calculators/"},{"@type":"ListItem","position":3,"name":"Tap drill calculator","item":"https://gageblockcalc.com/calculators/tap-drill-calculator.html"}]}]</script>
+<style>html{box-sizing:border-box}*,*:before,*:after{box-sizing:inherit}body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;background:#f8fafc;color:#0f172a;line-height:1.6;overflow-wrap:anywhere}a{color:#0a58ca}h1{font-size:1.6rem;line-height:1.25}h2{margin-top:2rem;font-size:1.2rem;color:#0f172a}.card{background:#fff;border:1px solid #e2e8f0;border-radius:.6rem;padding:1rem 1.2rem;margin:1rem 0}.f{font-family:ui-monospace,monospace;background:#f1f5f9;padding:.6rem .8rem;border-radius:.4rem;display:block;overflow-x:auto;max-width:100%}.cta{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;background:#0a58ca;color:#fff;font-weight:700;padding:.6rem 1rem;border-radius:.45rem;text-decoration:none;margin:.25rem .5rem .25rem 0}.table-wrap{overflow-x:auto;max-width:100%;margin:.5rem 0 1rem}table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid #e2e8f0;padding:.4rem .45rem;text-align:left;vertical-align:top}details{margin:.6rem 0;padding:.7rem 1rem;background:#fff;border:1px solid #e2e8f0;border-radius:.5rem}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}nav.rel a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;margin-right:.35rem;max-width:100%}main p a:not(.cta){display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;max-width:100%}header.gbc-brand{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;row-gap:.4rem;padding:.25rem 0 1rem;margin-bottom:1rem;border-bottom:1px solid #e2e8f0}header.gbc-brand>a{min-height:44px;display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;font-weight:700;font-size:1.15rem}footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.9rem;color:#334155}footer a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;max-width:100%;padding:.15rem .45rem}.legal-nav{font-weight:700}.seasonal-xlink,.nick-also{margin:.75rem 0 0}.calc-version{margin-top:.4rem;font-size:12px;color:#595959}label.lbl{font-weight:600;font-size:.92rem;display:block;margin:.7rem 0 .25rem}input,select{width:100%;max-width:100%;font:inherit;padding:.45rem .55rem;border:1px solid #cbd5e1;border-radius:.4rem;background:#fff;color:#0f172a;min-height:44px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.65rem}.note{font-size:.92rem;color:#334155}.big{font-size:1.35rem;font-weight:700;margin:.2rem 0}ol.steps{padding-left:1.2rem}ol.steps li{margin:.35rem 0}label.check{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:.7rem 0;font-weight:600;font-size:.92rem}label.check input{width:auto;min-width:44px;max-width:44px;min-height:44px;margin:0;flex:0 0 auto}@media(max-width:420px){body{padding:1rem}h1{font-size:1.35rem}}@media print{.no-print,header,footer{display:none !important}body{background:#fff;max-width:none;color:#000}a{color:#000;text-decoration:none}}</style>
+<script>/* Sync seasonal strip. Inserted during parse so the line is in the first layout. Keep in step with seasonal.js. */
+(function(){
+  if(document.getElementById('gbc-season'))return;
+  var d=new Date(),m=d.getMonth(),day=d.getDate(),id='',spec=null;
+  if(m===10&&day>=18&&day<=26)id='thanksgiving';
+  else if(m===10&&day>=27)id='deals';
+  else if(m===11)id='christmas';
+  if(id==='thanksgiving')spec=['\uD83E\uDD83','Happy Thanksgiving from GageBlockCalc. The ','/','stack calculator',' is free, with no login.'];
+  else if(id==='deals')spec=['\uD83D\uDED2','Black Friday and Cyber Monday: see our ','/black-friday-machinist-tool-deals.html','machinist tool guide',''];
+  else if(id==='christmas')spec=['\uD83C\uDF84','Merry Christmas from GageBlockCalc. ','https://askmachinist.com/guides/machinist-christmas-gift-guide','Gift ideas for machinists',''];
+  if(!spec)return;
+  var s=document.currentScript;
+  if(!s||!s.parentNode)return;
+  var p=document.createElement('p');
+  p.id='gbc-season';
+  p.className='gbc-season no-print';
+  p.setAttribute('role','note');
+  p.setAttribute('data-gbc-season',id);
+  var home=s.parentNode.classList&&s.parentNode.classList.contains('container');
+  p.style.cssText='box-sizing:border-box;display:block;max-width:100%;min-height:2.25rem;margin:'+(home?'0':'.75rem 0 0')+';padding:.35rem .7rem;font-size:.875rem;line-height:1.4;text-align:left;background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;overflow-wrap:anywhere';
+  var em=document.createElement('span');
+  em.setAttribute('aria-hidden','true');
+  em.textContent=spec[0]+' ';
+  p.appendChild(em);
+  p.appendChild(document.createTextNode(spec[1]));
+  var a=document.createElement('a');
+  a.setAttribute('href',spec[2]);
+  a.textContent=spec[3];
+  a.style.cssText='color:#0a58ca;display:inline;min-height:0;text-decoration:underline;text-underline-offset:2px';
+  if(spec[2].indexOf('https:')===0)a.setAttribute('rel','noopener');
+  p.appendChild(a);
+  if(spec[4])p.appendChild(document.createTextNode(spec[4]));
+  s.parentNode.insertBefore(p,s.nextSibling);
+})();</script>
+</head>
+<body>
+<header class="gbc-brand"><a href="/"><img src="/icons/favicon.svg?v=2026-10-27" width="32" height="32" alt="GageBlockCalc logo">GageBlockCalc</a><span style="opacity:.7;font-size:.9rem">Free gage block stack calculator</span></header>
+<main>
+<h1>Tap Drill Calculator: Percent of Thread for Inch and Metric Taps</h1>
+<p>A tap needs a drilled hole a little larger than the thread's minor diameter. The drill you pick sets how deep the thread is, called the percent of thread. This page turns a thread and a target percent into a drill size, and a drill you have into the percent it gives. It uses the tap makers' formula for 60° Unified inch and ISO metric threads with cut taps. Your drawing and thread class govern.</p>
+<p class="note">Jump to: <a href="#calc">calculator</a> · <a href="#formulas">formulas</a> · <a href="#example">worked examples</a> · <a href="#faq">FAQ</a></p>
+
+<h2 id="calc">Tap drill and percent of thread</h2>
+<div class="card" id="tapCalc">
+<div class="fields">
+<div><label class="lbl" for="tapUnits">Units</label><select id="tapUnits"><option value="in" selected>Inch (TPI)</option><option value="mm">Metric (mm)</option></select></div>
+<div><label class="lbl" for="tapMajor">Major diameter D</label><input id="tapMajor" type="text" inputmode="decimal" value="0.250" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="tapPitch" id="tapPitchLbl">Threads per inch</label><input id="tapPitch" type="text" inputmode="decimal" value="20" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="tapPct">Percent of thread</label><input id="tapPct" type="text" inputmode="decimal" value="75" spellcheck="false" autocomplete="off" list="tapPcts"></div>
+</div>
+<datalist id="tapPcts"><option value="55"><option value="60"><option value="65"><option value="70"><option value="75"></datalist>
+<p class="note">Start values are the 1/4-20 worked example. For metric, enter the pitch in mm (M6 × 1: D = 6, pitch = 1).</p>
+<p id="tapOut" class="big"></p>
+<p id="tapNote" class="note"></p>
+<label class="lbl" for="tapDrillIn">Drill you have (optional): percent of thread it gives</label><input id="tapDrillIn" type="text" inputmode="decimal" value="0.201" spellcheck="false" autocomplete="off">
+<p id="pctOut" class="big"></p>
+</div>
+
+<h2 id="formulas">Formulas</h2>
+<p>D is the major diameter, P the pitch (P = 1 ÷ TPI for inch threads) and % the percent of thread. All lengths in one unit.</p>
+<p class="f">drill = D − 1.299 × P × % ÷ 100</p>
+<p>In inches with threads per inch, as tap makers print it:</p>
+<p class="f">drill = D − 0.01299 × % ÷ TPI</p>
+<p>Turned around, a drill gives a percent of thread:</p>
+<p class="f">% = TPI × (D − drill) ÷ 0.01299 = 76.98 × (D − drill) ÷ P</p>
+<p>The constant 1.299038 is 3√3 ÷ 4, one and a half times the height H = 0.866025 × P of the 60° thread triangle. The basic minor diameter of the internal thread is D1 = D − 1.082532 × P, which this formula calls 83.33%.</p>
+
+<h2 id="example">Worked examples</h2>
+<p>1/4-20 UNC at 75% thread:</p>
+<p class="f">drill = 0.250 − 0.01299 × 75 ÷ 20 = 0.250 − 0.0487 = 0.2013 in</p>
+<p>A 0.201 in (#7) drill is the nearest common size. Worked back: 20 × (0.250 − 0.201) ÷ 0.01299 = 75.4%.</p>
+<p>A 2 in-12 thread at 70%: 0.01299 × 70 ÷ 12 = 0.0758 in off the major, so the drill is 1.9242 in.</p>
+<p>M6 × 1 at 75%: 6 − 1.299 × 1 × 0.75 = 5.026 mm. The shop rule drill = D − P gives a 5.0 mm drill, which is 76.98% thread, and so does 8.5 mm in M10 × 1.5.</p>
+<p>Checking the tapped thread over wires? Use the <a href="/calculators/thread-wire-calculator.html">thread wire calculator</a>, then build the measurement with the <a href="/">gage block stack calculator</a>.</p>
+
+<h2>What this page does not do</h2>
+<p>It does not list drill sizes, thread class tolerances or form tap holes. Real drills cut a little oversize, so the real thread is usually a little shallower than calculated. Check the minor diameter limits for your thread class, and make a test hole.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>What is the formula for tap drill size?</summary><p>Drill = D − 0.01299 × % ÷ TPI for inch threads, or drill = D − 1.299 × P × % ÷ 100 in millimetres, where D is the major diameter, P the pitch and % the percent of thread you want. For 1/4-20 at 75%: 0.250 − 0.01299 × 75 ÷ 20 = 0.2013 in.</p></details>
+<details><summary>How do I find the percent of thread a drill gives?</summary><p>% = TPI × (D − drill) ÷ 0.01299 for inch threads, or % = 76.98 × (D − drill) ÷ P in millimetres. A 0.201 in drill in a 1/4-20 hole gives 20 × 0.049 ÷ 0.01299 = 75.4%.</p></details>
+<details><summary>Why does major diameter minus pitch give about 77% thread?</summary><p>Put drill = D − P into the formula and the pitch cancels: 100 ÷ 1.299 = 76.98%. So M6 × 1 with a 5.0 mm drill and M10 × 1.5 with an 8.5 mm drill both come out at 76.98%.</p></details>
+<details><summary>Where does the 0.01299 constant come from?</summary><p>A 60° thread is drawn on a triangle of height H = 0.866025 × P. The formula calls 1.5 H = 1.299038 × P of diametral depth 100%, three quarters of H on each side. Divide by 100 for percent and by TPI for pitch and you get 0.01299.</p></details>
+<details><summary>What percent of thread should I use?</summary><p>Tap makers’ guides commonly suggest roughly 55% to 75% for most work: lower for deep holes and tough materials, higher for thin sheet. A full 100% thread is hard to tap and adds little strength. Check the minor diameter limits for your thread class on the drawing.</p></details>
+<details><summary>Does this work for form (roll) taps?</summary><p>No. A forming tap pushes metal instead of cutting it and needs a larger hole from the tap maker’s chart. This page is the cut-tap formula only.</p></details>
+
+<h2>Related</h2>
+<nav class="rel"><a href="/calculators/">All calculators</a> <a href="/">Gage block calculator</a> <a href="/calculators/thread-wire-calculator.html">Thread wire calculator</a> <a href="/calculators/countersink-depth-calculator.html">Countersink depth</a> <a href="/calculators/speeds-and-feeds-calculator.html">Speeds and feeds</a> <a href="https://askmachinist.com/guides/percent-of-thread-and-form-tap-drill-size" rel="noopener">Percent of thread and form tap drills (guide)</a> <a href="https://askmachinist.com/guides/tap-drill-chart-explained" rel="noopener">Tap drill chart explained</a> <a href="https://askmachinist.com/guides/unc-unf-thread-size-chart" rel="noopener">UNC/UNF chart</a></nav>
+<script src="/js/shop-calcs.js?v=1.0.160"></script>
+<script>
+(function () {
+  var S = window.GBCShop;
+  if (!S) return;
+  function el(id) { return document.getElementById(id); }
+  function num(v) { var s = String(v || '').trim(); return /^\d+(\.\d+)?$|^\.\d+$/.test(s) ? Number(s) : NaN; }
+  function r(x, n) { var k = Math.pow(10, n); return (Math.round(x * k) / k).toFixed(n); }
+  function render() {
+    var u = el('tapUnits').value, unit = u === 'in' ? ' in' : ' mm', dp = u === 'in' ? 4 : 3;
+    el('tapPitchLbl').textContent = u === 'in' ? 'Threads per inch' : 'Pitch P (mm)';
+    var out = el('tapOut'), note = el('tapNote'), po = el('pctOut');
+    out.textContent = ''; note.textContent = ''; po.textContent = '';
+    var D = num(el('tapMajor').value), v = num(el('tapPitch').value);
+    var res = S.tapDrill(u, D, v, num(el('tapPct').value));
+    if (res.error === 'major') { note.textContent = 'Enter the major diameter as a positive number.'; return; }
+    if (res.error === 'pitch') { note.textContent = u === 'in' ? 'Enter threads per inch as a positive number that fits the diameter.' : 'Enter the pitch in mm as a positive number that fits the diameter.'; return; }
+    if (res.error) { note.textContent = 'Enter a percent of thread above 0 and up to 100.'; }
+    else {
+      out.textContent = 'Tap drill ' + r(res.drill, dp) + unit;
+      note.textContent = 'Basic minor diameter D1 = ' + r(res.basicMinor, dp) + unit + ' (83.33%). Pick the nearest drill you have and check it below. Cut taps only; your drawing governs.';
+    }
+    var dIn = String(el('tapDrillIn').value || '').trim();
+    if (dIn === '') return;
+    var p = S.threadPercent(u, D, v, num(dIn));
+    if (p.error === 'order') { po.textContent = 'The drill must be smaller than the major diameter.'; return; }
+    if (p.error) { po.textContent = 'Enter the drill diameter as a positive number.'; return; }
+    po.textContent = r(p.percent, 1) + '% thread' + (p.percent > 100 ? ' (drill is smaller than the formula’s 100% hole)' : '');
+  }
+  ['tapMajor', 'tapPitch', 'tapPct', 'tapDrillIn'].forEach(function (i) { el(i).addEventListener('input', render); });
+  el('tapUnits').addEventListener('change', render);
+  render();
+})();
+</script>
+</main>
+<footer><a href="/">Calculator</a> · <a href="/calculators/">All calculators</a> · <a href="/calculators/stacks/">Common sizes</a> · <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar</a> · <a href="/llms.txt">llms.txt</a> · <a href="/faq.html">FAQ</a><br>Free, no login. Always verify critical stacks against your set's calibration certificate.<p class="legal-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p><p class="seasonal-xlink no-print"><span aria-hidden="true">🎄</span> <a href="https://askmachinist.com/guides/machinist-christmas-gift-guide" rel="noopener">Machinist Christmas gift guide</a> · <a data-gbc-games="1" href="https://oppsgo.com/christmas-games" target="_blank" rel="noopener">Free Christmas Games</a></p><p class="nick-also no-print">More from Nick: <a href="https://oppsgo.com">OppsGo</a> free browser games · <a href="/arcade/">Break Room</a></p><p class="gbc-legal">© 2026 GageBlockCalc</p><div class="calc-version no-print"><span id="calcVersion" class="notranslate" translate="no"></span></div></footer>
+<script src="/seasonal.js?v=1.0.160" defer></script>
+<script src="/version.js?v=1.0.160" defer></script>
+</body></html>

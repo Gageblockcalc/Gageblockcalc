@@ -417,6 +417,34 @@
     return { length: D / 2 / halfTan(angle), factor: 0.5 / halfTan(angle) };
   }
 
+  /* Tap drill and percent of thread for 60 degree threads (Unified inch and ISO metric), cut taps.
+     Tap makers' formula: drill = D - 1.299038 x P x % / 100 (inch: D - 0.01299 x % / TPI).
+     % = 100 x (D - drill) / (1.299038 x P). 1.299038 = 3 x sqrt(3) / 4 = 1.5 H.
+     Basic minor diameter D1 = D - 1.082532 x P (= 83.33%). */
+  var K_TAP = 3 * Math.sqrt(3) / 4;
+  var K_D1 = 1.082532;
+  function tapPitch(units, major, pitchOrTpi) {
+    major = Number(major); var v = Number(pitchOrTpi);
+    if (!isFinite(major) || !(major > 0)) return { error: 'major' };
+    if (!isFinite(v) || !(v > 0)) return { error: 'pitch' };
+    var P = units === 'in' ? 1 / v : v;
+    if (!(K_TAP * P < major)) return { error: 'pitch' };
+    return { major: major, P: P };
+  }
+  function tapDrill(units, major, pitchOrTpi, percent) {
+    var t = tapPitch(units, major, pitchOrTpi); if (t.error) return t;
+    percent = Number(percent);
+    if (!isFinite(percent) || !(percent > 0) || percent > 100) return { error: 'percent' };
+    return { pitch: t.P, drill: t.major - K_TAP * t.P * percent / 100, basicMinor: t.major - K_D1 * t.P, fullDepth: K_TAP * t.P };
+  }
+  function threadPercent(units, major, pitchOrTpi, drill) {
+    var t = tapPitch(units, major, pitchOrTpi); if (t.error) return t;
+    drill = Number(drill);
+    if (!isFinite(drill) || !(drill > 0)) return { error: 'drill' };
+    if (!(drill < t.major)) return { error: 'order' };
+    return { pitch: t.P, percent: 100 * (t.major - drill) / (K_TAP * t.P), basicMinor: t.major - K_D1 * t.P };
+  }
+
   return {
     STEEL: STEEL,
     CARBIDE: CARBIDE,
@@ -450,6 +478,9 @@
     surfaceSpeedFromRpm: surfaceSpeedFromRpm,
     countersinkDepth: countersinkDepth,
     countersinkDiameter: countersinkDiameter,
-    drillPointLength: drillPointLength
+    drillPointLength: drillPointLength,
+    K_TAP: K_TAP,
+    tapDrill: tapDrill,
+    threadPercent: threadPercent
   };
 });
