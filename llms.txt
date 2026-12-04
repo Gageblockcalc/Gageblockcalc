@@ -40,6 +40,7 @@ Free gage block stack calculator for inch 81-, 36-, and 28-piece sets and metric
 - Thread measuring wire (three-wire): https://gageblockcalc.com/calculators/thread-wire-calculator.html
 - Speeds and feeds RPM and feed: https://gageblockcalc.com/calculators/speeds-and-feeds-calculator.html
 - Countersink depth and drill point length: https://gageblockcalc.com/calculators/countersink-depth-calculator.html
+- Tap drill and percent of thread: https://gageblockcalc.com/calculators/tap-drill-calculator.html
 - Gage block stack cheat sheet (printable, PDF): https://gageblockcalc.com/cheat-sheet.html
 
 ## AskMachinist

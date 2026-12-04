@@ -1,3 +1,9 @@
+## 2026-12-04 — Tap drill calculator (v1.0.161)
+
+- New `/calculators/tap-drill-calculator.html`. Tap drill size for a percent of thread and percent of thread from a drill, for 60° Unified inch and ISO metric cut taps, with the tap makers' formula: drill = D − 1.299 × P × % ÷ 100 (inch: D − 0.01299 × % ÷ TPI); % = 76.98 × (D − drill) ÷ P. Shows the basic minor diameter D1 = D − 1.082532 × P (83.33%). Worked examples: 1/4-20 at 75% = 0.2013 in, #7 (0.201 in) = 75.4%, 2 in-12 at 70% = 1.9242 in (the tap maker's printed example), M6 × 1 at 75% = 5.026 mm, D − P = 76.98%. HowTo, FAQPage and BreadcrumbList JSON-LD. No drill size tables, thread class limits or form tap holes. `algorithm.js` is unchanged.
+- The calculators index, home footer, thread wire and countersink pages, sitemap and `llms.txt` link the page; `build-shop-guides.js` and `build-stacks.js` carry it. Math lives in `js/shop-calcs.js`; `test/tap-drill.test.js` covers it.
+- Version stamp is 1.0.161. Rollback is v1.0.160 at ab35e59.
+
 ## 2026-12-02 — Ceramic vs steel vs carbide CTR pass (v1.0.160)
 
 - The ceramic vs steel vs carbide guide title and meta now lead with the NIST Monograph 180 expansion chart (steel 11.5, zirconia 9.2, chrome carbide 8.4, tungsten carbide 4.5 × 10⁻⁶/°C at 20 °C). Jump links were added to the chart, the “do not mix materials” section, the bench-choice section, and the FAQ. Two FAQs were added from values already on the page: chrome carbide is listed separately from tungsten carbide, and a 100 mm tungsten carbide stack is 0.0035 mm (3.5 µm) short of a steel part at 5 °C above 20 °C. `algorithm.js` is unchanged.
