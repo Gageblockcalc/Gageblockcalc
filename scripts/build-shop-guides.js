@@ -1126,6 +1126,7 @@ const cards = [
   ['/calculators/speeds-and-feeds-calculator.html', 'Speeds and Feeds Calculator: RPM and Feed Rate', 'Spindle RPM and table feed from the cutting speed and chip load you enter. Worked 1/2 in and 10 mm examples. No material table.'],
   ['/calculators/countersink-depth-calculator.html', 'Countersink Depth Calculator: Depth, Diameter and Drill Point Length', 'Countersink depth from diameter and included angle, diameter from depth, and drill point length. Worked 82° and 90° examples. Plain geometry, check your drawing.'],
   ['/calculators/tap-drill-calculator.html', 'Tap Drill Calculator: Percent of Thread for Inch and Metric Taps', 'Tap drill size for a percent of thread, and percent of thread from a drill, for 60° inch and metric cut taps. Worked 1/4-20 and M6 × 1 examples. Plain arithmetic.'],
+  ['/calculators/dovetail-calculator.html', 'Dovetail Calculator: Measurement Over Pins', 'Male over pins and female between pins for 60°, 55° or any angle: X = a + D(1 + cot(α/2)). Top width and pin size check. Worked 2.1830 in example. Plain geometry.'],
   ['/guides/gage-block-care-and-storage.html', 'Gage Block Care and Storage', 'Wipe, oil steel for the case, store blocks unwrung, and stone only a burr.'],
   ['/guides/ceramic-vs-steel-vs-carbide-gage-blocks.html', 'Ceramic vs Steel vs Carbide Gage Blocks', 'Expansion, rust, and wear. NIST coefficients. Do not mix materials in one stack.']
 ];
@@ -1257,7 +1258,8 @@ const smBody =
     ['https://gageblockcalc.com/calculators/thread-wire-calculator.html', '0.8'],
     ['https://gageblockcalc.com/calculators/speeds-and-feeds-calculator.html', '0.8'],
     ['https://gageblockcalc.com/calculators/countersink-depth-calculator.html', '0.8'],
-    ['https://gageblockcalc.com/calculators/tap-drill-calculator.html', '0.8']
+    ['https://gageblockcalc.com/calculators/tap-drill-calculator.html', '0.8'],
+    ['https://gageblockcalc.com/calculators/dovetail-calculator.html', '0.8']
   ]
     .map(
       (row) =>
@@ -1302,6 +1304,7 @@ const llmsBlock = `## Shop how-tos
 - Speeds and feeds RPM and feed: https://gageblockcalc.com/calculators/speeds-and-feeds-calculator.html
 - Countersink depth and drill point length: https://gageblockcalc.com/calculators/countersink-depth-calculator.html
 - Tap drill and percent of thread: https://gageblockcalc.com/calculators/tap-drill-calculator.html
+- Dovetail measurement over pins: https://gageblockcalc.com/calculators/dovetail-calculator.html
 `;
 if (llms.includes('## Shop how-tos')) {
   llms = llms.replace(/## Shop how-tos\n[\s\S]*?(?=\n## )/, llmsBlock.trimEnd() + '\n');

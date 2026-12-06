@@ -445,6 +445,32 @@
     return { pitch: t.P, percent: 100 * (t.major - drill) / (K_TAP * t.P), basicMinor: t.major - K_D1 * t.P };
   }
 
+  /* Dovetail measurement over pins (male) or between pins (female).
+     Machinery's Handbook, "Measuring Dovetail Slides": x = a + D(1 + cot(alpha/2)), y = b - D(1 + cot(alpha/2)).
+     alpha is the angle between the flank and the base the pins rest on; a / b is the width between the sharp
+     base corners. Width at height h changes by 2 h cot(alpha). The pin touches the flank (D/2)(1 + cos alpha)
+     above the base, so the pin must stay under 2H / (1 + cos alpha) for a dovetail H tall. */
+  function dovetailPins(kind, angle, pin, width, height) {
+    angle = Number(angle); pin = Number(pin); width = Number(width);
+    if (kind !== 'male' && kind !== 'female') return { error: 'kind' };
+    if (!isFinite(angle) || !(angle > 0) || !(angle < 90)) return { error: 'angle' };
+    if (!isFinite(pin) || !(pin > 0)) return { error: 'pin' };
+    if (!isFinite(width) || !(width > 0)) return { error: 'width' };
+    var rad = angle * Math.PI / 180;
+    var c = pin * (1 + 1 / halfTan(angle));
+    var m = kind === 'male' ? width + c : width - c;
+    if (!(m > 0)) return { error: 'fit' };
+    var out = { constant: c, measurement: m, contactHeight: pin / 2 * (1 + Math.cos(rad)), cornerToContact: pin / 2 / halfTan(angle) };
+    if (height !== undefined && height !== null && String(height).trim() !== '') {
+      var H = Number(height);
+      if (!isFinite(H) || !(H > 0)) return { error: 'height' };
+      var top = kind === 'male' ? width + 2 * H / Math.tan(rad) : width - 2 * H / Math.tan(rad);
+      if (!(top > 0)) return { error: 'height' };
+      out.height = H; out.topWidth = top; out.maxPin = 2 * H / (1 + Math.cos(rad)); out.pinFits = out.contactHeight < H;
+    }
+    return out;
+  }
+
   return {
     STEEL: STEEL,
     CARBIDE: CARBIDE,
@@ -481,6 +507,7 @@
     drillPointLength: drillPointLength,
     K_TAP: K_TAP,
     tapDrill: tapDrill,
-    threadPercent: threadPercent
+    threadPercent: threadPercent,
+    dovetailPins: dovetailPins
   };
 });

@@ -1,3 +1,9 @@
+## 2026-12-06 — Dovetail over pins calculator (v1.0.162)
+
+- New `/calculators/dovetail-calculator.html`. Measurement over pins for a male dovetail, X = a + D × (1 + cot(α ÷ 2)), and between pins for a female slot, Y = b − D × (1 + cot(α ÷ 2)), from the Machinery’s Handbook rule for measuring dovetail slides (checked against Engineers Edge's copy of that rule). Optional height H gives the top width (± 2H × cot α), the pin contact height (D ÷ 2) × (1 + cos α) and the largest pin that still seats on the flank, 2H ÷ (1 + cos α). Worked examples: 60° male, 1.500 in base, 0.250 in pins = 2.1830 in (stack 2.000 + 0.133 + 0.050); mating 1.938 in female = 1.2550 in (1.000 + 0.150 + 0.105); 50 mm male with 10 mm pins = 77.321 mm (70 + 5 + 1.32 + 1.001 on the 88-piece set). The result links to the solver with the reading. HowTo, FAQPage and BreadcrumbList JSON-LD. No standard dovetail sizes or gib clearances. `algorithm.js` is unchanged.
+- The calculators index, home footer, taper and sine bar pages, sitemap and `llms.txt` link the page; `build-shop-guides.js` and `build-stacks.js` carry it. Math lives in `js/shop-calcs.js` (`dovetailPins`); `test/dovetail.test.js` covers it.
+- Version stamp is 1.0.162. Rollback is v1.0.161 at 51cb8b3.
+
 ## 2026-12-04 — Tap drill calculator (v1.0.161)
 
 - New `/calculators/tap-drill-calculator.html`. Tap drill size for a percent of thread and percent of thread from a drill, for 60° Unified inch and ISO metric cut taps, with the tap makers' formula: drill = D − 1.299 × P × % ÷ 100 (inch: D − 0.01299 × % ÷ TPI); % = 76.98 × (D − drill) ÷ P. Shows the basic minor diameter D1 = D − 1.082532 × P (83.33%). Worked examples: 1/4-20 at 75% = 0.2013 in, #7 (0.201 in) = 75.4%, 2 in-12 at 70% = 1.9242 in (the tap maker's printed example), M6 × 1 at 75% = 5.026 mm, D − P = 76.98%. HowTo, FAQPage and BreadcrumbList JSON-LD. No drill size tables, thread class limits or form tap holes. `algorithm.js` is unchanged.

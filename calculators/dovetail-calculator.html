@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Dovetail Calculator: Measurement Over Pins for Male and Female Dovetails | GageBlockCalc</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free dovetail measurement over pins calculator. Male over pins and female between pins for 60°, 55° or any angle, with top width and pin size check. Machinery’s Handbook formula, worked 2.1830 in example, FAQ.">
+<link rel="canonical" href="https://gageblockcalc.com/calculators/dovetail-calculator.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Dovetail Calculator: Measurement Over Pins for Male and Female Dovetails"><meta property="og:description" content="Free dovetail measurement over pins calculator. Male over pins and female between pins for 60°, 55° or any angle, with top width and pin size check. Machinery’s Handbook formula, worked 2.1830 in example, FAQ.">
+<meta property="og:url" content="https://gageblockcalc.com/calculators/dovetail-calculator.html"><meta property="og:image" content="https://gageblockcalc.com/icons/og-image.png?v=2026-10-27">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f172a">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"HowTo","name":"How to measure a dovetail over pins","step":[{"@type":"HowToStep","name":"Read the dovetail","text":"Take the dovetail angle α (flank to base, often 60° or 55°) and the width between the sharp base corners from the drawing: the narrow base width a for a male dovetail or the wide bottom width b for a female slot."},{"@type":"HowToStep","name":"Pick two equal pins","text":"Choose two pins of the same diameter D, small enough to touch the flank below the top edge: D < 2H ÷ (1 + cos α). Measure each pin with a micrometer."},{"@type":"HowToStep","name":"Compute the reading","text":"Pin constant = D × (1 + cot(α ÷ 2)). Male over pins X = a + constant. Female between pins Y = b − constant."},{"@type":"HowToStep","name":"Measure and adjust","text":"Measure over or between the pins. Each flank moves half the difference between the reading and the target. The drawing governs."}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the formula for measuring a dovetail over pins?","acceptedAnswer":{"@type":"Answer","text":"Male (tongue) over pins: X = a + D × (1 + cot(α ÷ 2)). Female (slot) between pins: Y = b − D × (1 + cot(α ÷ 2)). D is the pin diameter, α the angle between the flank and the base, a the narrow width at the male base corners and b the wide width at the bottom of the female slot. This is the Machinery’s Handbook rule for measuring dovetail slides."}},{"@type":"Question","name":"What is the pin constant for a 60° dovetail?","acceptedAnswer":{"@type":"Answer","text":"For α = 60°, cot(30°) = 1.7321, so the constant is D × 2.7321. With 0.250 in pins that is 0.6830 in; with 10 mm pins it is 27.321 mm. Add it to the base width for a male dovetail and subtract it for a female slot."}},{"@type":"Question","name":"What size pin should I use?","acceptedAnswer":{"@type":"Answer","text":"The pin has to touch the flank below the top edge. It touches (D ÷ 2) × (1 + cos α) above the base, so the pin must be smaller than 2H ÷ (1 + cos α) for a dovetail H tall. At 60° that is 1.333 × H. A 0.375 in deep 60° dovetail takes pins under 0.500 in; a 0.250 in pin touches at 0.1875 in."}},{"@type":"Question","name":"Does a corner relief or radius change the reading?","acceptedAnswer":{"@type":"Answer","text":"No, as long as both pins sit on flat surface past it. The formula uses the sharp corner where the flank and base lines would meet. The pin touches the base (D ÷ 2) × cot(α ÷ 2) from that corner, 0.2165 in for a 0.250 in pin at 60°."}},{"@type":"Question","name":"How do I get the base width from the top width?","acceptedAnswer":{"@type":"Answer","text":"Each flank leans cot(α) per unit of height. For a male dovetail H tall, a = W − 2H × cot(α); for a female slot, b = W + 2H × cot(α), where W is the width at the top edge. At 60°, cot(60°) = 0.5774."}},{"@type":"Question","name":"Can I measure over pins with gage blocks?","acceptedAnswer":{"@type":"Answer","text":"Yes. Build the over-pins number as a gage block stack and compare with a test indicator, or use the stack to set a micrometer. 2.1830 in on an 81-piece set is 2.000 + 0.133 + 0.050."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"GageBlockCalc","item":"https://gageblockcalc.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://gageblockcalc.com/calculators/"},{"@type":"ListItem","position":3,"name":"Dovetail calculator","item":"https://gageblockcalc.com/calculators/dovetail-calculator.html"}]}]</script>
+<style>html{box-sizing:border-box}*,*:before,*:after{box-sizing:inherit}body{font-family:system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;background:#f8fafc;color:#0f172a;line-height:1.6;overflow-wrap:anywhere}a{color:#0a58ca}h1{font-size:1.6rem;line-height:1.25}h2{margin-top:2rem;font-size:1.2rem;color:#0f172a}.card{background:#fff;border:1px solid #e2e8f0;border-radius:.6rem;padding:1rem 1.2rem;margin:1rem 0}.f{font-family:ui-monospace,monospace;background:#f1f5f9;padding:.6rem .8rem;border-radius:.4rem;display:block;overflow-x:auto;max-width:100%}.cta{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;background:#0a58ca;color:#fff;font-weight:700;padding:.6rem 1rem;border-radius:.45rem;text-decoration:none;margin:.25rem .5rem .25rem 0}.table-wrap{overflow-x:auto;max-width:100%;margin:.5rem 0 1rem}table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid #e2e8f0;padding:.4rem .45rem;text-align:left;vertical-align:top}details{margin:.6rem 0;padding:.7rem 1rem;background:#fff;border:1px solid #e2e8f0;border-radius:.5rem}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}nav.rel a{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;margin-right:.35rem;max-width:100%}main p a:not(.cta){display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;max-width:100%}header.gbc-brand{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;row-gap:.4rem;padding:.25rem 0 1rem;margin-bottom:1rem;border-bottom:1px solid #e2e8f0}header.gbc-brand>a{min-height:44px;display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:inherit;font-weight:700;font-size:1.15rem}footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #e2e8f0;font-size:.9rem;color:#334155}footer a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;max-width:100%;padding:.15rem .45rem}.legal-nav{font-weight:700}.seasonal-xlink,.nick-also{margin:.75rem 0 0}.calc-version{margin-top:.4rem;font-size:12px;color:#595959}label.lbl{font-weight:600;font-size:.92rem;display:block;margin:.7rem 0 .25rem}input,select{width:100%;max-width:100%;font:inherit;padding:.45rem .55rem;border:1px solid #cbd5e1;border-radius:.4rem;background:#fff;color:#0f172a;min-height:44px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.65rem}.note{font-size:.92rem;color:#334155}.big{font-size:1.35rem;font-weight:700;margin:.2rem 0}ol.steps{padding-left:1.2rem}ol.steps li{margin:.35rem 0}label.check{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:.7rem 0;font-weight:600;font-size:.92rem}label.check input{width:auto;min-width:44px;max-width:44px;min-height:44px;margin:0;flex:0 0 auto}@media(max-width:420px){body{padding:1rem}h1{font-size:1.35rem}}@media print{.no-print,header,footer{display:none !important}body{background:#fff;max-width:none;color:#000}a{color:#000;text-decoration:none}}</style>
+<script>/* Sync seasonal strip. Inserted during parse so the line is in the first layout. Keep in step with seasonal.js. */
+(function(){
+  if(document.getElementById('gbc-season'))return;
+  var d=new Date(),m=d.getMonth(),day=d.getDate(),id='',spec=null;
+  if(m===10&&day>=18&&day<=26)id='thanksgiving';
+  else if(m===10&&day>=27)id='deals';
+  else if(m===11)id='christmas';
+  if(id==='thanksgiving')spec=['\uD83E\uDD83','Happy Thanksgiving from GageBlockCalc. The ','/','stack calculator',' is free, with no login.'];
+  else if(id==='deals')spec=['\uD83D\uDED2','Black Friday and Cyber Monday: see our ','/black-friday-machinist-tool-deals.html','machinist tool guide',''];
+  else if(id==='christmas')spec=['\uD83C\uDF84','Merry Christmas from GageBlockCalc. ','https://askmachinist.com/guides/machinist-christmas-gift-guide','Gift ideas for machinists',''];
+  if(!spec)return;
+  var s=document.currentScript;
+  if(!s||!s.parentNode)return;
+  var p=document.createElement('p');
+  p.id='gbc-season';
+  p.className='gbc-season no-print';
+  p.setAttribute('role','note');
+  p.setAttribute('data-gbc-season',id);
+  var home=s.parentNode.classList&&s.parentNode.classList.contains('container');
+  p.style.cssText='box-sizing:border-box;display:block;max-width:100%;min-height:2.25rem;margin:'+(home?'0':'.75rem 0 0')+';padding:.35rem .7rem;font-size:.875rem;line-height:1.4;text-align:left;background:#f8fafc;color:#1e293b;border:1px solid #e2e8f0;border-radius:8px;overflow-wrap:anywhere';
+  var em=document.createElement('span');
+  em.setAttribute('aria-hidden','true');
+  em.textContent=spec[0]+' ';
+  p.appendChild(em);
+  p.appendChild(document.createTextNode(spec[1]));
+  var a=document.createElement('a');
+  a.setAttribute('href',spec[2]);
+  a.textContent=spec[3];
+  a.style.cssText='color:#0a58ca;display:inline;min-height:0;text-decoration:underline;text-underline-offset:2px';
+  if(spec[2].indexOf('https:')===0)a.setAttribute('rel','noopener');
+  p.appendChild(a);
+  if(spec[4])p.appendChild(document.createTextNode(spec[4]));
+  s.parentNode.insertBefore(p,s.nextSibling);
+})();</script>
+</head>
+<body>
+<header class="gbc-brand"><a href="/"><img src="/icons/favicon.svg?v=2026-10-27" width="32" height="32" alt="GageBlockCalc logo">GageBlockCalc</a><span style="opacity:.7;font-size:.9rem">Free gage block stack calculator</span></header>
+<main>
+<h1>Dovetail Calculator: Measurement Over Pins</h1>
+<p>A dovetail's sharp corners can't be measured directly, so machinists set two equal pins (gage pins or drill rod) in the corners and measure across them. This page turns the dovetail angle, pin size and base width into the reading over pins for a male dovetail or between pins for a female slot. It also gives the top width and checks that the pin touches the flank. It uses the Machinery’s Handbook rule for measuring dovetail slides. Your drawing governs.</p>
+<p class="note">Jump to: <a href="#calc">calculator</a> · <a href="#formulas">formulas</a> · <a href="#example">worked examples</a> · <a href="#faq">FAQ</a></p>
+
+<h2 id="calc">Dovetail over pins</h2>
+<div class="card" id="dtCalc">
+<div class="fields">
+<div><label class="lbl" for="dtKind">Dovetail</label><select id="dtKind"><option value="male" selected>Male, over pins</option><option value="female">Female, between pins</option></select></div>
+<div><label class="lbl" for="dtUnits">Units</label><select id="dtUnits"><option value="in" selected>Inch</option><option value="mm">Metric (mm)</option></select></div>
+<div><label class="lbl" for="dtAngle">Dovetail angle α (°)</label><input id="dtAngle" type="text" inputmode="decimal" value="60" spellcheck="false" autocomplete="off" list="dtAngles"></div>
+<div><label class="lbl" for="dtPin">Pin diameter D</label><input id="dtPin" type="text" inputmode="decimal" value="0.250" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="dtWidth" id="dtWidthLbl">Base width a</label><input id="dtWidth" type="text" inputmode="decimal" value="1.500" spellcheck="false" autocomplete="off"></div>
+<div><label class="lbl" for="dtHeight">Height H (optional)</label><input id="dtHeight" type="text" inputmode="decimal" value="0.375" spellcheck="false" autocomplete="off"></div>
+</div>
+<datalist id="dtAngles"><option value="45"><option value="55"><option value="60"></datalist>
+<p class="note">α is the angle between the flank and the base the pins rest on. The width is between the sharp base corners: the narrow base of a male dovetail or the wide bottom of a female slot. Start values are the 60° male worked example.</p>
+<p id="dtOut" class="big"></p>
+<p id="dtNote" class="note"></p>
+<p id="dtStack"></p>
+</div>
+
+<h2 id="formulas">Formulas</h2>
+<p>D is the pin diameter, α the dovetail angle (flank to base), a the narrow width between the base corners of a male dovetail and b the wide width at the bottom of a female slot. All lengths in one unit.</p>
+<p class="f">pin constant = D × (1 + cot(α ÷ 2))</p>
+<p class="f">male over pins: X = a + D × (1 + cot(α ÷ 2))</p>
+<p class="f">female between pins: Y = b − D × (1 + cot(α ÷ 2))</p>
+<p>Why: a pin touching the base and the flank has its center on the line that halves the corner angle, D ÷ 2 above the base, so its center is (D ÷ 2) × cot(α ÷ 2) from the sharp corner and its far side another D ÷ 2 beyond. Two corners give the full constant.</p>
+<p>Width at a height H: a male dovetail gets wider going up and a female slot narrower, by 2H × cot(α). The pin touches the flank (D ÷ 2) × (1 + cos α) above the base, so it must be smaller than 2H ÷ (1 + cos α).</p>
+
+<h2 id="example">Worked examples</h2>
+<p>60° male dovetail, 1.500 in at the base corners, 0.375 in tall, two 0.250 in pins:</p>
+<p class="f">constant = 0.250 × (1 + cot 30°) = 0.250 × 2.7321 = 0.6830 in<br>X = 1.5000 + 0.6830 = 2.1830 in</p>
+<p>Top width = 1.500 + 2 × 0.375 × 0.5774 = 1.933 in. The pin touches the flank 0.125 × 1.5 = 0.1875 in up, under the 0.375 in height, so it seats on the flank. Gage block stack for 2.1830 in on an 81-piece set: <a href="/?target=2.1830&amp;set=inch-81&amp;wear=0">2.000 + 0.133 + 0.050</a>.</p>
+<p>Mating 60° female slot, 1.938 in wide at the bottom, same 0.250 in pins:</p>
+<p class="f">Y = 1.9380 − 0.6830 = 1.2550 in</p>
+<p>Stack for 1.2550 in on an 81-piece set: <a href="/?target=1.2550&amp;set=inch-81&amp;wear=0">1.000 + 0.150 + 0.105</a>.</p>
+<p>Metric 60° male dovetail, 50 mm at the base corners, 10 mm pins:</p>
+<p class="f">X = 50 + 10 × 2.7321 = 77.321 mm</p>
+<p>Stack for 77.321 mm on an 88-piece set: <a href="/?target=77.321&amp;set=metric-88&amp;wear=0">70 + 5 + 1.32 + 1.001</a>.</p>
+<p>Need the full machining steps? AskMachinist's <a href="https://askmachinist.com/guides/how-to-cut-a-dovetail" rel="noopener">how to cut a dovetail guide</a> covers the cutter, passes and dialing in the last pass.</p>
+
+<h2>What this page does not do</h2>
+<p>It does not give standard dovetail sizes, gib clearances or pin tolerances. Mike both pins, deburr the flanks and base, and check the drawing for the width and angle that govern.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>What is the formula for measuring a dovetail over pins?</summary><p>Male (tongue) over pins: X = a + D × (1 + cot(α ÷ 2)). Female (slot) between pins: Y = b − D × (1 + cot(α ÷ 2)). D is the pin diameter, α the angle between the flank and the base, a the narrow width at the male base corners and b the wide width at the bottom of the female slot. This is the Machinery’s Handbook rule for measuring dovetail slides.</p></details>
+<details><summary>What is the pin constant for a 60° dovetail?</summary><p>For α = 60°, cot(30°) = 1.7321, so the constant is D × 2.7321. With 0.250 in pins that is 0.6830 in; with 10 mm pins it is 27.321 mm. Add it to the base width for a male dovetail and subtract it for a female slot.</p></details>
+<details><summary>What size pin should I use?</summary><p>The pin has to touch the flank below the top edge. It touches (D ÷ 2) × (1 + cos α) above the base, so the pin must be smaller than 2H ÷ (1 + cos α) for a dovetail H tall. At 60° that is 1.333 × H. A 0.375 in deep 60° dovetail takes pins under 0.500 in; a 0.250 in pin touches at 0.1875 in.</p></details>
+<details><summary>Does a corner relief or radius change the reading?</summary><p>No, as long as both pins sit on flat surface past it. The formula uses the sharp corner where the flank and base lines would meet. The pin touches the base (D ÷ 2) × cot(α ÷ 2) from that corner, 0.2165 in for a 0.250 in pin at 60°.</p></details>
+<details><summary>How do I get the base width from the top width?</summary><p>Each flank leans cot(α) per unit of height. For a male dovetail H tall, a = W − 2H × cot(α); for a female slot, b = W + 2H × cot(α), where W is the width at the top edge. At 60°, cot(60°) = 0.5774.</p></details>
+<details><summary>Can I measure over pins with gage blocks?</summary><p>Yes. Build the over-pins number as a gage block stack and compare with a test indicator, or use the stack to set a micrometer. 2.1830 in on an 81-piece set is 2.000 + 0.133 + 0.050.</p></details>
+
+<h2>Related</h2>
+<nav class="rel"><a href="/calculators/">All calculators</a> <a href="/">Gage block calculator</a> <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar stack</a> <a href="/calculators/thread-wire-calculator.html">Thread wire calculator</a> <a href="/calculators/taper-calculator.html">Taper calculator</a> <a href="/calculators/countersink-depth-calculator.html">Countersink depth</a> <a href="https://askmachinist.com/guides/how-to-cut-a-dovetail" rel="noopener">How to cut a dovetail (guide)</a></nav>
+<script src="/js/shop-calcs.js?v=1.0.162"></script>
+<script>
+(function () {
+  var S = window.GBCShop;
+  if (!S) return;
+  function el(id) { return document.getElementById(id); }
+  function num(v) { var s = String(v || '').trim(); return /^\d+(\.\d+)?$|^\.\d+$/.test(s) ? Number(s) : NaN; }
+  function r(x, n) { var k = Math.pow(10, n); return (Math.round(x * k) / k).toFixed(n); }
+  function render() {
+    var kind = el('dtKind').value, u = el('dtUnits').value, unit = u === 'in' ? ' in' : ' mm', dp = u === 'in' ? 4 : 3;
+    el('dtWidthLbl').textContent = kind === 'male' ? 'Base width a' : 'Bottom width b';
+    var out = el('dtOut'), note = el('dtNote'), st = el('dtStack');
+    out.textContent = ''; note.textContent = ''; st.textContent = '';
+    var hv = String(el('dtHeight').value || '').trim();
+    var res = S.dovetailPins(kind, num(el('dtAngle').value), num(el('dtPin').value), num(el('dtWidth').value), hv === '' ? null : num(hv));
+    if (res.error === 'angle') { note.textContent = 'Enter the dovetail angle in degrees, above 0 and under 90.'; return; }
+    if (res.error === 'pin') { note.textContent = 'Enter the pin diameter as a positive number.'; return; }
+    if (res.error === 'width') { note.textContent = 'Enter the width at the base corners as a positive number.'; return; }
+    if (res.error === 'fit') { note.textContent = 'These pins are too big for this slot: the reading between them would be zero or less.'; return; }
+    if (res.error === 'height') { note.textContent = 'Enter the height as a positive number that fits the width, or leave it blank.'; return; }
+    if (res.error) return;
+    out.textContent = (kind === 'male' ? 'Over pins X = ' : 'Between pins Y = ') + r(res.measurement, dp) + unit;
+    var msg = 'Pin constant ' + r(res.constant, dp) + unit + '. Pin touches the flank ' + r(res.contactHeight, dp) + unit + ' above the base.';
+    if (res.topWidth !== undefined) {
+      msg += ' Top width ' + r(res.topWidth, dp) + unit + '. Largest pin that seats on the flank: under ' + r(res.maxPin, dp) + unit + '.';
+      if (!res.pinFits) msg += ' This pin rides on the top edge, so use a smaller pin.';
+    }
+    note.textContent = msg + ' Your drawing governs.';
+    var q = r(res.measurement, dp);
+    var href = S.stackHref(Number(q), u === 'in' ? 'inch-81' : 'metric-88');
+    if (href) { var a = document.createElement('a'); a.href = href; a.textContent = 'Build ' + q + unit + ' as a gage block stack'; a.className = 'cta'; st.appendChild(a); }
+  }
+  ['dtAngle', 'dtPin', 'dtWidth', 'dtHeight'].forEach(function (i) { el(i).addEventListener('input', render); });
+  ['dtKind', 'dtUnits'].forEach(function (i) { el(i).addEventListener('change', render); });
+  render();
+})();
+</script>
+</main>
+<footer><a href="/">Calculator</a> · <a href="/calculators/">All calculators</a> · <a href="/calculators/stacks/">Common sizes</a> · <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar</a> · <a href="/llms.txt">llms.txt</a> · <a href="/faq.html">FAQ</a><br>Free, no login. Always verify critical stacks against your set's calibration certificate.<p class="legal-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p><p class="seasonal-xlink no-print"><span aria-hidden="true">🎄</span> <a href="https://askmachinist.com/guides/machinist-christmas-gift-guide" rel="noopener">Machinist Christmas gift guide</a> · <a data-gbc-games="1" href="https://oppsgo.com/christmas-games" target="_blank" rel="noopener">Free Christmas Games</a></p><p class="nick-also no-print">More from Nick: <a href="https://oppsgo.com">OppsGo</a> free browser games · <a href="/arcade/">Break Room</a></p><p class="gbc-legal">© 2026 GageBlockCalc</p><div class="calc-version no-print"><span id="calcVersion" class="notranslate" translate="no"></span></div></footer>
+<script src="/seasonal.js?v=1.0.162" defer></script>
+<script src="/version.js?v=1.0.162" defer></script>
+</body></html>
