@@ -539,7 +539,7 @@
     if (workerBroken) return null;
     if (solverWorker) return solverWorker;
     try {
-      solverWorker = new Worker('worker.js?v=1.0.161');
+      solverWorker = new Worker('worker.js?v=1.0.162');
       solverWorker.onmessage = (e) => {
         const d = e.data || {};
         const p = pending.get(d.id);
