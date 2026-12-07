@@ -80,6 +80,11 @@ if (!index.includes('>Free Christmas Games</a>')) bad('christmas games label mis
 if (!index.includes('href="https://oppsgo.com/"')) bad('evergreen games link missing');
 if ((index.match(/Free Online Games/g) || []).length !== 1) bad('games link duplicated or missing');
 if (!faq.includes('data-measure="affiliate"')) bad('faq shop link not marked');
+if (!index.includes("Gage block sets we'd buy") || !faq.includes("Gage block sets we'd buy")) bad('sets we would buy box missing');
+if (!index.includes('id="setsWedBuy"') || !faq.includes('id="setsWedBuyFaq"')) bad('sets box id missing');
+if (faq.includes('Tools for this work')) bad('old FAQ tools line still present');
+if (!index.includes('https://www.amazon.com/dp/B0C4GDDX4W?tag=gageblockcalc-20')) bad('home missing 36-pc listing');
+if (!index.includes('https://www.amazon.com/dp/B003U9W3B2?tag=gageblockcalc-20')) bad('home missing 112-pc listing');
 if (index.includes('data-measure="affiliate"') && /id="affDealerLink"[^>]*data-measure="affiliate"/.test(index)) bad('dealer marked affiliate');
 if (index.includes('data-measure="affiliate"') && /id="affGiftLink"[^>]*data-measure="affiliate"/.test(index)) bad('gift guide marked affiliate');
 
