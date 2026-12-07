@@ -1,3 +1,8 @@
+## 2026-12-07 — Sets we'd buy affiliate box (v1.0.163)
+
+- A short, muted "Gage block sets we'd buy" box now sits under the calculator result on the home page and replaces the FAQ "Tools for this work" line. It links the inch 81-piece Amazon search, the inch 36-piece listing (B0C4GDDX4W), and the metric 112-piece listing (B003U9W3B2) already used on the shop panel and set pages, each tagged `gageblockcalc-20`, with the Amazon Associate disclosure. No new ASINs, prices, or ratings. `algorithm.js` is unchanged.
+- Version stamp is 1.0.163. Rollback is v1.0.162 at abe8d8c.
+
 ## 2026-12-06 — Dovetail over pins calculator (v1.0.162)
 
 - New `/calculators/dovetail-calculator.html`. Measurement over pins for a male dovetail, X = a + D × (1 + cot(α ÷ 2)), and between pins for a female slot, Y = b − D × (1 + cot(α ÷ 2)), from the Machinery’s Handbook rule for measuring dovetail slides (checked against Engineers Edge's copy of that rule). Optional height H gives the top width (± 2H × cot α), the pin contact height (D ÷ 2) × (1 + cos α) and the largest pin that still seats on the flank, 2H ÷ (1 + cos α). Worked examples: 60° male, 1.500 in base, 0.250 in pins = 2.1830 in (stack 2.000 + 0.133 + 0.050); mating 1.938 in female = 1.2550 in (1.000 + 0.150 + 0.105); 50 mm male with 10 mm pins = 77.321 mm (70 + 5 + 1.32 + 1.001 on the 88-piece set). The result links to the solver with the reading. HowTo, FAQPage and BreadcrumbList JSON-LD. No standard dovetail sizes or gib clearances. `algorithm.js` is unchanged.

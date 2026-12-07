@@ -695,6 +695,43 @@
 
     .result-shop-cta a:hover { text-decoration: underline; color: var(--primary-hover); }
 
+    .sets-wed-buy {
+      font-size: 0.85rem;
+      color: #475569;
+      margin: 0.75rem 0;
+      line-height: 1.45;
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .sets-wed-buy-title {
+      margin: 0 0 0.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .sets-wed-buy-links {
+      margin: 0;
+    }
+
+    .sets-wed-buy a {
+      color: inherit;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .sets-wed-buy a:hover { color: var(--primary-hover); }
+
+    .sets-wed-buy-note {
+      margin: 0.35rem 0 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
     .affiliate-note {
       margin: 8px 0 0;
       font-size: 0.75rem;
@@ -1014,7 +1051,8 @@
       .affiliate-panel,
       .holiday-card,
       .tool-card,
-      .result-shop-cta {
+      .result-shop-cta,
+      .sets-wed-buy {
         display: none !important;
       }
 
@@ -1177,6 +1215,18 @@
     <div class="block-selection" id="blockSelection"></div>
 
     <div class="results" id="results" aria-live="polite"></div>
+
+    <aside class="sets-wed-buy no-print" id="setsWedBuy" aria-label="Gage block sets we'd buy">
+      <p class="sets-wed-buy-title">Gage block sets we'd buy</p>
+      <p class="sets-wed-buy-links">
+        <a data-measure="affiliate" data-affiliate-placement="result_cta" data-affiliate-category="gage_block_set" href="https://www.amazon.com/s?k=Mitutoyo+81+piece+rectangular+gage+block+set&amp;tag=gageblockcalc-20" target="_blank" rel="sponsored nofollow noopener">Inch 81-piece set</a>
+        <span aria-hidden="true"> · </span>
+        <a data-measure="affiliate" data-affiliate-placement="result_cta" data-affiliate-category="gage_block_set" href="https://www.amazon.com/dp/B0C4GDDX4W?tag=gageblockcalc-20" target="_blank" rel="sponsored nofollow noopener">Inch 36-piece set</a>
+        <span aria-hidden="true"> · </span>
+        <a data-measure="affiliate" data-affiliate-placement="result_cta" data-affiliate-category="gage_block_set" href="https://www.amazon.com/dp/B003U9W3B2?tag=gageblockcalc-20" target="_blank" rel="sponsored nofollow noopener">Metric 112-piece set</a>
+      </p>
+      <p class="sets-wed-buy-note">As an Amazon Associate I earn from qualifying purchases. Calculator stays free.</p>
+    </aside>
 
     <aside class="affiliate-panel no-print" id="affiliatePanel" aria-label="Shop gage blocks">
       <h2 id="affiliatePanelTitle">Shop gage blocks for this set</h2>
