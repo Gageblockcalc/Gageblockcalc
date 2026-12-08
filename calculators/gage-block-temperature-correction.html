@@ -95,7 +95,7 @@
 <details><summary>What temperature is a gage block length stated at?</summary><p>20 °C, which is 68 °F. ASME B89.1.9 uses that reference temperature. A nominal size is the length at 20 °C, not the length at shop temperature.</p></details>
 <details><summary>What coefficient should I use for steel blocks?</summary><p>The nominal value for steel gage blocks is 11.5 × 10⁻⁶ per °C. NIST Monograph 180 lists 11.5 for a steel gage block under 25 mm, and 10.6 for a 500 mm steel block. ISO 3650 specifies (11.5 ± 1.0) × 10⁻⁶ per K for steel. Use the certificate value when you have one.</p></details>
 <details><summary>Does this correction matter if the part is steel too?</summary><p>The block grows, and a steel part with the same coefficient grows by about the same amount. The difference between them can be near zero even though each one changed. The calculator on this page reports the block change. The difference is L × (α_part − α_block) × ΔT, and only when you enter a part coefficient.</p></details>
-<script src="/js/shop-calcs.js?v=1.0.163"></script>
+<script src="/js/shop-calcs.js?v=1.0.164"></script>
 <script>
 (function () {
   var S = window.GBCShop;
@@ -167,6 +167,6 @@
 </script>
 </main>
 <footer><a href="/">Calculator</a> · <a href="/calculators/">All calculators</a> · <a href="/calculators/stacks/">Common sizes</a> · <a href="/calculators/sine-bar-gage-block-stack.html">Sine bar</a> · <a href="/llms.txt">llms.txt</a> · <a href="/faq.html">FAQ</a><br>Free, no login. Always verify critical stacks against your set's calibration certificate.<p class="legal-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p><p class="seasonal-xlink no-print"><span aria-hidden="true">🎄</span> <a href="https://askmachinist.com/guides/machinist-christmas-gift-guide" rel="noopener">Machinist Christmas gift guide</a> · <a data-gbc-games="1" href="https://oppsgo.com/christmas-games" target="_blank" rel="noopener">Free Christmas Games</a></p><p class="nick-also no-print">More from Nick: <a href="https://oppsgo.com">OppsGo</a> free browser games · <a href="/arcade/">Break Room</a></p><p class="gbc-legal">© 2026 GageBlockCalc</p><div class="calc-version no-print"><span id="calcVersion" class="notranslate" translate="no"></span></div></footer>
-<script src="/seasonal.js?v=1.0.163" defer></script>
-<script src="/version.js?v=1.0.163" defer></script>
+<script src="/seasonal.js?v=1.0.164" defer></script>
+<script src="/version.js?v=1.0.164" defer></script>
 </body></html>
