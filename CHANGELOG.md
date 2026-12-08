@@ -1,3 +1,9 @@
+## 2026-12-08 — Search recovery: H1 and title restore the head keywords (v1.0.164)
+
+- Search Console showed clicks at 211 (Nov 6 to Dec 5) against 289 (Oct 7 to Nov 5), and average position at 5.7 against 3.6. On Oct 27 (v1.0.101) the home H1 had become the brand name alone. The H1 now shows "GageBlockCalc" with a visible small "Gage Block Calculator" line under it. The title is "Gage Block Calculator — Free Gauge Block Stack Builder | GageBlockCalc", and the meta description names both "gage" and "gauge". The "gauge block calculator" query fell from position 1.0 to 1.8 and lost 10 clicks.
+- No calculator logic changed: `algorithm.js` is untouched.
+- Version stamp is 1.0.164. Rollback is v1.0.163 at 6a17e5d.
+
 ## 2026-12-07 — Sets we'd buy affiliate box (v1.0.163)
 
 - A short, muted "Gage block sets we'd buy" box now sits under the calculator result on the home page and replaces the FAQ "Tools for this work" line. It links the inch 81-piece Amazon search, the inch 36-piece listing (B0C4GDDX4W), and the metric 112-piece listing (B003U9W3B2) already used on the shop panel and set pages, each tagged `gageblockcalc-20`, with the Amazon Associate disclosure. No new ASINs, prices, or ratings. `algorithm.js` is unchanged.
