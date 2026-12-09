@@ -1,3 +1,8 @@
+## 2026-12-09 — Guides name the "gauge" spelling (v1.0.165)
+
+- Search Console (Nov 8 to Dec 7) showed three guides getting impressions for "gauge"-spelled questions with no "gauge" anywhere on the page: "how do i properly care for and store gauge blocks?" (7 impressions, position 35.7), "gauge block wringing" (3, 36.7) and "how to calibrate calipers with gauge blocks" (2, 59.5). The care and storage, how to wring, and check calipers guides now name "gauge blocks" in the title, og:title and meta description, with a small "Also spelled gauge blocks, and called slip gauges in the UK" line under the H1. H1s, body text, JSON-LD and the home page are unchanged. `scripts/build-shop-guides.js` carries the same text; sitemap lastmod is 2026-12-09 for the three pages. `test/guides.test.js` checks it. `algorithm.js` is unchanged.
+- Version stamp is 1.0.165. Rollback is v1.0.164 at c83cd2c.
+
 ## 2026-12-08 — Search recovery: H1 and title restore the head keywords (v1.0.164)
 
 - Search Console showed clicks at 211 (Nov 6 to Dec 5) against 289 (Oct 7 to Nov 5), and average position at 5.7 against 3.6. On Oct 27 (v1.0.101) the home H1 had become the brand name alone. The H1 now shows "GageBlockCalc" with a visible small "Gage Block Calculator" line under it. The title is "Gage Block Calculator — Free Gauge Block Stack Builder | GageBlockCalc", and the meta description names both "gage" and "gauge". The "gauge block calculator" query fell from position 1.0 to 1.8 and lost 10 clicks.

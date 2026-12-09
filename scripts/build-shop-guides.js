@@ -375,10 +375,10 @@ const wringFaq = [
 
 writePage({
   path: 'guides/how-to-wring-gage-blocks.html',
-  title: 'How to Wring Gage Blocks | GageBlockCalc',
-  ogTitle: 'How to Wring Gage Blocks',
+  title: 'How to Wring Gage Blocks (Gauge Block Wringing) | GageBlockCalc',
+  ogTitle: 'How to Wring Gage Blocks (Gauge Block Wringing)',
   h1: 'How to Wring Gage Blocks',
-  description: 'Wring gage blocks so the joint disappears: clean faces, a trace of oil, a sliding twist, and a worked 0.8682 in stack from the 81-piece set.',
+  description: 'Wring gage blocks (gauge blocks) so the joint disappears: clean faces, a trace of oil, a sliding twist, and a worked 0.8682 in stack from the 81-piece set.',
   canonical: 'https://gageblockcalc.com/guides/how-to-wring-gage-blocks.html',
   ld: [
     howToLd('How to wring gage blocks', wringSteps),
@@ -386,6 +386,7 @@ writePage({
     crumbs([homeCrumb(), calcCrumb(), { name: 'How to wring gage blocks', item: 'https://gageblockcalc.com/guides/how-to-wring-gage-blocks.html' }])
   ],
   body: `
+<p class="aka" style="margin-top:-.5rem;color:#475569;font-size:.95rem">Also spelled <i>gauge blocks</i>, and called slip gauges in the UK.</p>
 <p>Wringing is how two gage blocks become one length. The faces are flat and smooth enough that a trace of oil and a sliding twist make them hold. The joint should nearly disappear. If you can see a thick line, the blocks are not wrung. They are sitting on oil or dirt.</p>
 <h2>Steps</h2>
 ${stepsHtml(wringSteps)}
@@ -479,10 +480,10 @@ const caliperFaq = [
 
 writePage({
   path: 'guides/check-calipers-with-gage-blocks.html',
-  title: 'How to Check Calipers with Gage Blocks | GageBlockCalc',
-  ogTitle: 'How to Check Calipers with Gage Blocks',
+  title: 'How to Check Calipers with Gage Blocks (Gauge Blocks) | GageBlockCalc',
+  ogTitle: 'How to Check Calipers with Gage Blocks (Gauge Blocks)',
   h1: 'How to Check Calipers with Gage Blocks',
-  description: 'Check a caliper against gage blocks at more than one size, and along the jaws. Worked checks at 0.250 in, 1.000 in, and 4.000 in on an 81-piece set.',
+  description: 'Check a caliper against gage blocks (gauge blocks) at more than one size, and along the jaws. Worked checks at 0.250 in, 1.000 in, and 4.000 in on an 81-piece set.',
   canonical: 'https://gageblockcalc.com/guides/check-calipers-with-gage-blocks.html',
   ld: [
     howToLd('How to check calipers with gage blocks', caliperSteps),
@@ -490,6 +491,7 @@ writePage({
     crumbs([homeCrumb(), calcCrumb(), { name: 'Check calipers with gage blocks', item: 'https://gageblockcalc.com/guides/check-calipers-with-gage-blocks.html' }])
   ],
   body: `
+<p class="aka" style="margin-top:-.5rem;color:#475569;font-size:.95rem">Also spelled <i>gauge blocks</i>, and called slip gauges in the UK.</p>
 <p>A caliper check compares the caliper reading to a length you already know. The gage block is that length. This is a shop check. It is not a calibration with an uncertainty budget. If the job needs a calibration, send the caliper to a lab.</p>
 <h2>Steps</h2>
 ${stepsHtml(caliperSteps)}
@@ -965,10 +967,10 @@ const careFaq = [
 
 writePage({
   path: 'guides/gage-block-care-and-storage.html',
-  title: 'Gage Block Care and Storage | GageBlockCalc',
-  ogTitle: 'Gage Block Care and Storage',
+  title: 'Gage Block Care and Storage: How to Store Gauge Blocks | GageBlockCalc',
+  ogTitle: 'Gage Block Care and Storage (Gauge Blocks)',
   h1: 'Gage Block Care and Storage',
-  description: 'How to wipe, oil, stone, and store gage blocks. Steel needs a rust film in the case. Do not leave a stack wrung. Reference temperature is 20 °C.',
+  description: 'How to wipe, oil, stone, and store gage blocks (gauge blocks). Steel needs a rust film in the case. Do not leave a stack wrung. Reference temperature is 20 °C.',
   canonical: 'https://gageblockcalc.com/guides/gage-block-care-and-storage.html',
   ld: [
     howToLd('How to care for and store gage blocks', [
@@ -981,6 +983,7 @@ writePage({
     crumbs([homeCrumb(), calcCrumb(), { name: 'Gage block care and storage', item: 'https://gageblockcalc.com/guides/gage-block-care-and-storage.html' }])
   ],
   body: `
+<p class="aka" style="margin-top:-.5rem;color:#475569;font-size:.95rem">Also spelled <i>gauge blocks</i>, and called slip gauges in the UK.</p>
 <p>Gage blocks stay the length on the certificate only if the faces stay clean, flat, and free of rust. Most of the damage in a shop set is fingerprints, a stack left wrung, and a burr that someone kept using.</p>
 <h2>Steps</h2>
 <ol class="steps">

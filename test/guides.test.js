@@ -168,5 +168,16 @@ const arcade = fs.readFileSync(path.join(root, 'arcade/index.html'), 'utf8');
 if (!arcade.includes("frame-src https://oppsgo.com")) bad('arcade CSP changed');
 if (!arcade.includes('href="/about.html"')) bad('arcade missing about');
 
+// v1.0.165: guides searched with the "gauge" spelling name it in title, description and a line under the H1.
+['guides/gage-block-care-and-storage.html', 'guides/how-to-wring-gage-blocks.html', 'guides/check-calipers-with-gage-blocks.html'].forEach(function (rel) {
+  const html = fs.readFileSync(path.join(root, rel), 'utf8');
+  const title = (html.match(/<title>([^<]+)<\/title>/) || [])[1] || '';
+  const desc = (html.match(/<meta name="description" content="([^"]+)"/) || [])[1] || '';
+  if (!/gauge/i.test(title)) bad(rel + ' title lacks gauge spelling');
+  if (!/gauge blocks/i.test(desc)) bad(rel + ' description lacks gauge spelling');
+  if (title.length > 75) bad(rel + ' title too long ' + title.length);
+  if (!/<\/h1>\n<p class="aka"[^>]*>Also spelled <i>gauge blocks<\/i>/.test(html)) bad(rel + ' missing gauge spelling line under H1');
+});
+
 console.log(fail ? fail + ' FAILURES' : 'ALL PASS');
 process.exit(fail ? 1 : 0);
