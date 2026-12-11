@@ -1,3 +1,9 @@
+## 2026-12-11 — Grades and materials guides name the "gauge" spelling (v1.0.167)
+
+- Search Console (Nov 12 to Dec 9): the grades guide got 53 impressions and the materials guide 32 with 0 clicks, including "grades of gauge blocks" (position 5) and "gage blocks" on mobile (position 2). Neither page said "gauge". Title, description and a line under the H1 now do, as v1.0.165 did for care, wring and calipers.
+- Home page and calculator untouched (v1.0.164 is still being measured; recheck Dec 21).
+- Version stamp is 1.0.167. Rollback is v1.0.166 at 1584377.
+
 ## 2026-12-11 — Shop calculators link each other (v1.0.166)
 
 - The seven shop calculators (tap drill, thread wire, dovetail over pins, taper, bolt circle, speeds and feeds, countersink depth) now each link all six others in their Related nav. Bolt circle and taper had linked only one or two of them; tap drill, thread wire, dovetail and speeds and feeds were missing three; countersink was missing dovetail. Taper also gets the "Gage block calculator" home link the others already had. New links sit before the AskMachinist links; nothing else on the pages changed. Sitemap lastmod is 2026-12-11 for the seven pages. `test/shop-crosslinks.test.js` checks the links, no duplicates and no broken targets. `algorithm.js` is unchanged.
