@@ -1,3 +1,8 @@
+## 2026-12-11 — Shop calculators link each other (v1.0.166)
+
+- The seven shop calculators (tap drill, thread wire, dovetail over pins, taper, bolt circle, speeds and feeds, countersink depth) now each link all six others in their Related nav. Bolt circle and taper had linked only one or two of them; tap drill, thread wire, dovetail and speeds and feeds were missing three; countersink was missing dovetail. Taper also gets the "Gage block calculator" home link the others already had. New links sit before the AskMachinist links; nothing else on the pages changed. Sitemap lastmod is 2026-12-11 for the seven pages. `test/shop-crosslinks.test.js` checks the links, no duplicates and no broken targets. `algorithm.js` is unchanged.
+- Version stamp is 1.0.166. Rollback is v1.0.165 at 1867cac.
+
 ## 2026-12-09 — Guides name the "gauge" spelling (v1.0.165)
 
 - Search Console (Nov 8 to Dec 7) showed three guides getting impressions for "gauge"-spelled questions with no "gauge" anywhere on the page: "how do i properly care for and store gauge blocks?" (7 impressions, position 35.7), "gauge block wringing" (3, 36.7) and "how to calibrate calipers with gauge blocks" (2, 59.5). The care and storage, how to wring, and check calipers guides now name "gauge blocks" in the title, og:title and meta description, with a small "Also spelled gauge blocks, and called slip gauges in the UK" line under the H1. H1s, body text, JSON-LD and the home page are unchanged. `scripts/build-shop-guides.js` carries the same text; sitemap lastmod is 2026-12-09 for the three pages. `test/guides.test.js` checks it. `algorithm.js` is unchanged.
