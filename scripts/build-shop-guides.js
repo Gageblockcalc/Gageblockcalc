@@ -419,10 +419,10 @@ const gradeFaq = [
 
 writePage({
   path: 'guides/gage-block-grades.html',
-  title: 'Gage Block Grades 00, 0, AS-1, AS-2, and B | GageBlockCalc',
-  ogTitle: 'Gage Block Grades 00, 0, AS-1, AS-2, and B',
+  title: 'Gage Block Grades: 00, 0, AS-1, AS-2, B (Gauge Blocks) | GageBlockCalc',
+  ogTitle: 'Gage Block Grades: 00, 0, AS-1, AS-2, B (Gauge Blocks)',
   h1: 'Gage Block Grades: 00, 0, AS-1, AS-2, and B',
-  description: 'What ASME B89.1.9 grades 00, 0, AS-1, and AS-2 mean, how the older grade B differs, and the length tolerance charts list through 1 inch.',
+  description: 'What ASME B89.1.9 grades 00, 0, AS-1, and AS-2 mean for gage blocks (gauge blocks), how the older grade B differs, and the length tolerance charts list through 1 inch.',
   canonical: 'https://gageblockcalc.com/guides/gage-block-grades.html',
   ld: [
     howToLd('How to read a gage block grade', [
@@ -434,6 +434,7 @@ writePage({
     crumbs([homeCrumb(), calcCrumb(), { name: 'Gage block grades', item: 'https://gageblockcalc.com/guides/gage-block-grades.html' }])
   ],
   body: `
+<p class="aka" style="margin-top:-.5rem;color:#475569;font-size:.95rem">Also spelled <i>gauge blocks</i>, and called slip gauges in the UK.</p>
 <p>A grade is the tolerance the blocks were made and certified to. It is not a different stack. A grade 00 one-inch block and an AS-2 one-inch block are both nominally 1 inch. The grade says how far the true length is allowed to sit from that nominal size, and how much the length is allowed to vary across the face.</p>
 <h2>The names in use</h2>
 <p><b>ASME B89.1.9</b> is the US gage block standard. It names four grades: <b>00</b>, <b>0</b>, <b>AS-1</b>, and <b>AS-2</b>. Grade 00 is the tightest. AS-2 is the widest. The length limit gets wider as the block gets longer, so you read the row for that nominal length. The B89.1.9 length tolerance applies across the measuring face, not only at the center reference point. That is a real difference from older specs that toleranced the center and then added a separate variation.</p>
