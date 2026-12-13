@@ -12,8 +12,9 @@ module.exports = [
     context: 'This size is one block. The 81-piece thousandths series runs from 0.101 in through 0.149 in, and 0.105 in is in that series. The next micrometer check, 0.210 in, is not one block.',
   },
   {
-    slug: '0.210-in-81', target: '0.210', set: 'inch-81', wear: false, landing: true,
+    slug: '0.210-in-81', target: '0.210', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'The middle check of a 0–1 in micrometer, between 0.105 in and 0.315 in, so the spindle stops at a different thimble reading than zero.',
+    metaUse: 'The middle check of a 0–1 in micrometer, between 0.105 in and 0.315 in.',
     context: 'There is no 0.210 in block. 0.110 in is in the thousandths series and 0.100 in is in the 0.050 in series. One joint. 0.105 in, the check below this one, is a single block.',
   },
   {
@@ -37,7 +38,7 @@ module.exports = [
     context: '0.375 in is 0.250 in plus 0.125 in. Both are in the 0.050 in series, which steps from 0.050 in through 0.950 in. There is no 0.375 in block to pick up instead.',
   },
   {
-    slug: '0.5000-in-81', target: '0.500', set: 'inch-81', wear: false, landing: true,
+    slug: '0.5000-in-81', target: '0.500', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'Half an inch. The setup height and micrometer check people reach for before they start combining smaller blocks.',
     context: 'The 0.050 in series includes 0.500 in, so the fewest stack is that single block. Two 0.250 in blocks are not available; the set has one 0.250 in block. Keep the half-inch block for this size.',
   },
@@ -62,7 +63,7 @@ module.exports = [
     context: '0.750 in and 0.125 in are both in the 0.050 in series. There is no 0.875 in block. Wring the 0.750 in block first, then 0.125 in.',
   },
   {
-    slug: '1.0000-in-81', target: '1.000', set: 'inch-81', wear: false, landing: true,
+    slug: '1.0000-in-81', target: '1.000', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'A one-inch reference for a micrometer, a height gage, or a setup that wants a full inch with no wrung joint.',
     context: 'The whole-inch blocks in an 81-piece set are 1, 2, 3, and 4 in, one of each. 1.000 in is the 1 in block. The next size in this library, 1.250 in, adds the 0.250 in block on top of it.',
   },
@@ -72,13 +73,14 @@ module.exports = [
     context: '1.000 in plus 0.250 in. The whole inch is its own block, and 0.250 in is in the 0.050 in series. One joint. Do not split the quarter inch into smaller pieces while 0.250 in is in the set.',
   },
   {
-    slug: '1.500-in-81', target: '1.500', set: 'inch-81', wear: false, landing: false,
+    slug: '1.500-in-81', target: '1.500', set: 'inch-81', wear: false, landing: false, lastmod: '2026-12-13',
     use: '1-1/2 in, a setup height between the 1 in and 2 in blocks, built from those two pieces of the set.',
     context: 'The set has one 1 in block and one 0.500 in block. Do not break the half inch into smaller blocks. There is only one 0.250 in block, and the 0.500 in block is already the right piece.',
   },
   {
-    slug: '2.5000-in-81', target: '2.500', set: 'inch-81', wear: false, landing: true,
+    slug: '2.5000-in-81', target: '2.500', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: '2.500 in is two blocks, and it is also the exact stack height for a 5 in sine bar at 30 degrees, because sin(30°) is 1/2.',
+    metaUse: 'Also the exact stack height for a 5 in sine bar at 30 degrees: sin(30°) is 1/2.',
     context: 'Wring the 2 in block and the 0.500 in block. Both are single blocks in the set, so the stack has one joint. A 10 degree angle on the same 5 in bar is a different, rounded height: 0.8682 in.',
   },
   {
@@ -92,17 +94,18 @@ module.exports = [
     context: 'There is no 0.420 in block. 0.120 in is in the thousandths series, 0.101 in through 0.149 in. 0.300 in is in the 0.050 in series, 0.050 in through 0.950 in. One joint. The check below this one, 0.315 in, is 0.200 in plus 0.115 in.',
   },
   {
-    slug: '1.125-in-81', target: '1.125', set: 'inch-81', wear: false, landing: false,
+    slug: '1.125-in-81', target: '1.125', set: 'inch-81', wear: false, landing: false, lastmod: '2026-12-13',
     use: '1-1/8 in. A spacer or a height between the 1 in block and the 1-1/4 in stack, when the drawing is in eighths of an inch.',
+    metaUse: '1-1/8 in. A spacer or a height between the 1 in block and the 1-1/4 in stack.',
     context: '1.000 in plus 0.125 in. The whole inch is its own block. 0.125 in is in the thousandths series, 0.101 in through 0.149 in, not a 0.050 in step. One joint. There is no 1.125 in block. 1.250 in, the next size up in this library, adds 0.250 in instead.',
   },
   {
-    slug: '2.0000-in-81', target: '2.000', set: 'inch-81', wear: false, landing: true,
+    slug: '2.0000-in-81', target: '2.000', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'The 2 in reference for a 1–2 in micrometer, a height gage, or a setup that wants two full inches and no wrung joint.',
     context: 'The whole-inch blocks in an 81-piece set are 1, 2, 3, and 4 in, one of each. 2.000 in is the 2 in block. Two 1 in blocks are not in the box. The 1 in page and the 4 in page are the other single whole-inch blocks already written out.',
   },
   {
-    slug: '3.5355-in-81', target: '3.5355', set: 'inch-81', wear: false, landing: true,
+    slug: '3.5355-in-81', target: '3.5355', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'Stack height for a 5 in sine bar at 45 degrees, after rounding to 0.0001 in. 5 × sin(45°) is 3.53553391 in, which is 0.00003391 in above 3.5355 in.',
     context: '0.1005 in clears the fourth decimal. That series is 0.1001 in through 0.1009 in. 0.135 in clears the thousandths that remain, from the 0.101 in through 0.149 in series. 0.300 in is in the 0.050 in series, and 3.000 in is the 3 in block. A 30 degree angle on the same 5 in bar is the exact 2.500 in stack.',
   },
@@ -112,7 +115,7 @@ module.exports = [
     context: 'A 36-piece set includes 0.1001 in through 0.1009 in, and 0.1005 in clears that 5. 0.150 in is in the hundredths series (0.110 in through 0.190 in), and 0.500 in is in the tenths series. Three blocks.',
   },
   {
-    slug: '0.625-in-36', target: '0.625', set: 'inch-36', wear: false, landing: true,
+    slug: '0.625-in-36', target: '0.625', set: 'inch-36', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'Five-eighths of an inch when the box on the bench is a 36-piece set, not an 81-piece set.',
     context: 'This set’s fewest stack is 0.400 + 0.120 + 0.105. 0.400 in is in the 0.100–0.500 in series, 0.120 in is in the hundredths series, and 0.105 in is in the thousandths series. The 81-piece recipe for the same size is 0.500 + 0.125.',
   },
@@ -192,8 +195,9 @@ module.exports = [
     context: 'One block. 50 + 25 spends two long blocks and adds a joint. Take the 75 mm block off the rack first.',
   },
   {
-    slug: '100.00-mm-112', target: '100', set: 'metric-112', wear: false, landing: true,
+    slug: '100.00-mm-112', target: '100', set: 'metric-112', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'The 100 mm block, the longest block in a 112-piece metric set, for a stack that should not spend the 75 mm and 25 mm blocks.',
+    metaUse: 'The longest block in a 112-piece metric set, for a stack that should not spend the 75 mm and 25 mm blocks.',
     context: 'One block. 75 + 25 uses the two other long blocks and a wrung joint this size does not need. An 88-piece set also contains a 100 mm block, in its 10 mm series.',
   },
   {
@@ -212,17 +216,18 @@ module.exports = [
     context: 'The 88-piece long series steps by 10 mm, so 25 mm is 20 + 5. 20 mm is in the 10 mm series and 5 mm is in the 0.5 mm series, which stops at 9.5 mm. Do not look for a 25 mm block in this box.',
   },
   {
-    slug: '41.125-mm-88', target: '41.125', set: 'metric-88', wear: false, landing: true,
+    slug: '41.125-mm-88', target: '41.125', set: 'metric-88', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'The same 41.125 mm target as the 112-piece recipe, built on an 88-piece set whose long blocks step by 10 mm.',
+    metaUse: 'The same target as the 112-piece recipe, on an 88-piece set whose long blocks step by 10 mm.',
     context: '1.005 mm and 1.12 mm match the first two blocks of the 112-piece stack. The remainder, 39 mm, is not 25 + 14 on this set. It is 30 + 9: 30 mm is in the 10 mm series, and 9 mm is in the 0.5 mm series, which stops at 9.5 mm.',
   },
   {
-    slug: '1.2941-in-81', target: '1.2941', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    slug: '1.2941-in-81', target: '1.2941', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'Stack height for a 5 in sine bar at 15 degrees, after rounding to 0.0001 in. 5 × sin(15°) is 1.29409523 in, which is 0.00000477 in under 1.2941 in.',
     context: '0.1001 in clears the fourth decimal. 0.144 in clears the thousandths that remain. 0.050 in and the 1 in block finish the size, four blocks in all. A 10 in bar at 15 degrees is a different height, 2.5882 in, so check which bar is on the plate.',
   },
   {
-    slug: '1.7101-in-81', target: '1.7101', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    slug: '1.7101-in-81', target: '1.7101', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'Stack height for a 5 in sine bar at 20 degrees, after rounding to 0.0001 in. 5 × sin(20°) is 1.71010072 in, which is 0.00000072 in above 1.7101 in.',
     context: '0.1001 in clears the fourth decimal. 0.110 in clears the thousandths. 0.500 in and the 1 in block finish the size. 1.7101 in is close to the 10 in bar at 10 degrees, 1.7365 in, but it is not the same stack.',
   },
@@ -267,12 +272,12 @@ module.exports = [
     context: '0.1008 in clears the fourth decimal. 0.135 in clears the thousandths. 0.200 in, from the 0.050 in series, finishes the size. Three blocks, two joints. This is not 0.4375 in, which is 7/16 in and a different recipe on AskMachinist. A 10 in bar at 5 degrees is 0.8716 in.',
   },
   {
-    slug: '1.7365-in-81', target: '1.7365', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    slug: '1.7365-in-81', target: '1.7365', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'Stack height for a 10 in sine bar at 10 degrees, after rounding to 0.0001 in. 10 × sin(10°) is 1.73648178 in, which is 0.00001822 in under 1.7365 in.',
     context: '0.1005 in clears the fourth decimal. 0.136 in clears the thousandths. 0.500 in and the 1 in block finish the size. Four blocks. 1.7365 in is close to the 5 in bar at 20 degrees, 1.7101 in, but it is not the same stack.',
   },
   {
-    slug: '2.5882-in-81', target: '2.5882', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    slug: '2.5882-in-81', target: '2.5882', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'Stack height for a 10 in sine bar at 15 degrees, after rounding to 0.0001 in. 10 × sin(15°) is 2.58819045 in, which is 0.00000955 in under 2.5882 in.',
     context: '0.1002 in clears the fourth decimal. 0.138 in clears the thousandths. 0.350 in is in the 0.050 in series and the 2 in block finishes the size. Four blocks. A 5 in bar at 15 degrees is 1.2941 in, a different height, so check which bar is on the plate.',
   },
@@ -293,22 +298,23 @@ module.exports = [
     context: '0.1006 in clears the fourth decimal. 0.121 in clears the thousandths. 0.650 in finishes the size. Three blocks. 0.8716 in is close to the 5 in bar at 10 degrees, 0.8682 in, but it is not the same stack. A 5 in bar at 5 degrees is 0.4358 in, about half this height after rounding.'
   },
   {
-    slug: '3.4202-in-81', target: '3.4202', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    slug: '3.4202-in-81', target: '3.4202', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'Stack height for a 10 in sine bar at 20 degrees, after rounding to 0.0001 in. 10 × sin(20°) is 3.42020143 in, which is 0.00000143 in above 3.4202 in.',
     context: '0.1002 in clears the fourth decimal. 0.120 in clears the thousandths. 0.200 in, from the 0.050 in series, and the 3 in block finish the size. Four blocks. A 5 in bar at 20 degrees is 1.7101 in, about half this height. A 100 mm bar at 20 degrees is the 34.202 mm recipe, not this stack.'
   },
   {
-    slug: '5.0000-in-81', target: '5.000', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    slug: '5.0000-in-81', target: '5.000', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: '5.000 in is two blocks, and it is also the exact stack height for a 10 in sine bar at 30 degrees, because sin(30°) is 1/2.',
+    metaUse: 'Also the exact stack height for a 10 in sine bar at 30 degrees: sin(30°) is 1/2.',
     context: 'Wring the 4 in block and the 1 in block. Both are single blocks in the set, so the stack has one joint. A 5 in bar at 30 degrees is the exact 2.500 in stack, half this height. Do not reach 5.000 in by wringing 2.000 + 2.000 + 1.000 while the 4 in block is in the set; that adds a joint this size does not need.'
   },
   {
-    slug: '7.0711-in-81', target: '7.0711', set: 'inch-81', wear: false, landing: true, lastmod: '2026-11-30',
+    slug: '7.0711-in-81', target: '7.0711', set: 'inch-81', wear: false, landing: true, lastmod: '2026-12-13',
     use: 'Stack height for a 10 in sine bar at 45 degrees, after rounding to 0.0001 in. 10 × sin(45°) is 7.07106781 in, which is 0.00003219 in under 7.0711 in.',
     context: '0.1001 in clears the fourth decimal. 0.121 in clears the thousandths. 0.850 in, from the 0.050 in series, plus the 2 in and 4 in blocks finish the size. Five blocks. A 5 in bar at 45 degrees is 3.5355 in, about half this height.'
   },
   {
-    slug: '50.00-mm-88', target: '50', set: 'metric-88', wear: false, landing: true, lastmod: '2026-11-30',
+    slug: '50.00-mm-88', target: '50', set: 'metric-88', wear: false, landing: true, lastmod: '2026-12-13',
     use: '50 mm is one block, and it is also the exact stack height for a 100 mm sine bar at 30 degrees, because sin(30°) is 1/2.',
     context: 'The 88-piece set includes a 50 mm block in the 10 mm series. Do not build 50 mm as 40 + 10 while that block is in the set; that adds a joint. A 112-piece set also has a 50 mm block, with its own recipe page. A 5 in bar at 30 degrees is the exact 2.500 in stack, not this height.'
   },

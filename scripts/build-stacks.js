@@ -192,17 +192,6 @@ function neighbors(recipe, solvedAll) {
   return picked;
 }
 
-function clipAtWord(text, max) {
-  const clean = String(text).replace(/\s+/g, ' ').trim();
-  if (clean.length <= max) return /[.!?]$/.test(clean) ? clean : clean + '.';
-  let cut = clean.slice(0, max);
-  const sentence = cut.lastIndexOf('. ');
-  if (sentence >= 80) return cut.slice(0, sentence + 1);
-  const space = cut.lastIndexOf(' ');
-  if (space >= 80) cut = cut.slice(0, space);
-  return cut.replace(/[.,;: ]+$/, '') + '.';
-}
-
 function metaDescription(solved) {
   const recipe = solved.recipe;
   const m = solved.meta;
@@ -210,9 +199,23 @@ function metaDescription(solved) {
   const kind = m.unit === 'mm' ? 'metric' : 'inch';
   const article = /^8/.test(m.code) ? 'an' : 'a';
   const wear = recipe.wear ? ' with wear blocks' : '';
-  const lead = solved.display + ' on ' + article + ' ' + m.code + '-piece ' + kind + ' set' + wear
-    + ' uses ' + solved.labels.join(' + ') + ' (' + n + (n === 1 ? ' block' : ' blocks') + '). ';
-  return clipAtWord(lead + recipe.use, 158);
+  const blocks = solved.labels.join(' + ') + ' (' + n + (n === 1 ? ' block' : ' blocks') + '). ';
+  const lead = solved.display + ' on ' + article + ' ' + m.code + '-piece ' + kind + ' set' + wear + ' uses ' + blocks;
+  const compact = solved.display + ', ' + m.code + '-piece set' + wear + ': ' + blocks;
+  // Search snippets get whole sentences of the shop use, never a sentence cut
+  // mid-phrase. Prefer the full lead, then the most sentences that fit; the
+  // compact lead is only for a first sentence too long for the full lead.
+  // metaUse is a shorter whole-sentence version of use for the few recipes
+  // whose first sentence does not fit; it only restates use.
+  const sentences = String(recipe.metaUse || recipe.use).replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9])/);
+  for (const head of [lead, compact]) {
+    for (let k = sentences.length; k >= 1; k--) {
+      const use = sentences.slice(0, k).join(' ');
+      const text = head + use;
+      if (text.length <= 158 && text.length >= 80) return /[.!?]$/.test(text) ? text : text + '.';
+    }
+  }
+  fail(recipe.slug + ' meta description needs a shorter metaUse (no whole sentence fits)');
 }
 
 function pageTitle(solved) {
