@@ -135,6 +135,15 @@ recipes.forEach((recipe) => {
   if (count < 3 || count > 4) bad(recipe.slug + ' related count ' + count);
   const desc = (html.match(/name="description" content="([^"]*)"/) || [])[1] || '';
   if (desc.length < 80 || desc.length > 160 || !/[.!?]$/.test(desc)) bad(recipe.slug + ' description ' + desc.length);
+  // The snippet after the block list is whole sentences of metaUse/use, never a phrase cut mid-way.
+  const plain = desc.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const tail = plain.split(/ blocks?\)\. /)[1] || '';
+  const source = String(recipe.metaUse || recipe.use).replace(/\s+/g, ' ').trim();
+  const whole = source.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).some((_, i, all) => all.slice(0, i + 1).join(' ') === tail);
+  if (!tail || !whole) bad(recipe.slug + ' description is not whole sentences: ' + tail);
+  if (recipe.metaUse && recipe.metaUse.length >= recipe.use.length) bad(recipe.slug + ' metaUse should be shorter than use');
+  const og = (html.match(/property="og:description" content="([^"]*)"/) || [])[1];
+  if (og !== desc) bad(recipe.slug + ' og:description differs');
   const blocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   const data = JSON.parse(blocks[1]);
   const types = data.map((d) => d['@type']);

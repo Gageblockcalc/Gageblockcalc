@@ -1,3 +1,9 @@
+## 2026-12-13 — Stack pages: search snippets end on whole sentences (v1.0.168)
+
+- 19 of the 62 stack pages had a meta description cut mid-phrase by the 158-character clip, so Google showed endings like "a setup that wants two full inches and.", "a 5 in sine bar at 30." or "because." The six sine-bar pages (1.2941, 1.7101, 1.7365, 2.5882, 3.4202, 3.5355 and 7.0711 in) lost their whole "Stack height for a … sine bar at … degrees" sentence and showed only the block list. The 2.000 in page had 12 impressions at position 8.7 with 0 clicks (Search Console, Nov 13 to Dec 11).
+- `scripts/build-stacks.js` now builds the description from whole sentences of the shop use: the full lead first, then a compact lead ("2.000 in, 81-piece set: 2.000 (1 block).") if no sentence fits. Six recipes get a shorter `metaUse` that only restates their existing use text. The build fails if no whole sentence fits, and `test/stacks.test.js` checks every description ends on whole sentences and matches og:description. Page bodies, titles, stacks and JSON-LD are unchanged; sitemap lastmod is 2026-12-13 for the 19 pages. `algorithm.js` is unchanged.
+- Version stamp is 1.0.168. Rollback is v1.0.167 at f0bc2e5.
+
 ## 2026-12-11 — Grades and materials guides name the "gauge" spelling (v1.0.167)
 
 - Search Console (Nov 12 to Dec 9): the grades guide got 53 impressions and the materials guide 32 with 0 clicks, including "grades of gauge blocks" (position 5) and "gage blocks" on mobile (position 2). Neither page said "gauge". Title, description and a line under the H1 now do, as v1.0.165 did for care, wring and calipers.
