@@ -1,3 +1,8 @@
+## 2026-12-15 — Calculators hub: structured data lists every calculator (v1.0.169)
+
+- The /calculators/ page links 22 calculators, but its ItemList JSON-LD named only 10 (none of the 12 shop and reference calculators: angle gage blocks, stack tolerance, temperature correction, inch/mm conversion, sine bar angle table, tap drill, thread wire, dovetail, taper, bolt circle, speeds and feeds, countersink depth). The ItemList now names all 22 using each page's own title, and the page gets the BreadcrumbList the other calculator pages already have. The meta and og descriptions (204 characters, listing only stack calculators) are now 153 characters and mention the shop calculators. Visible page content is unchanged. `test/shop-crosslinks.test.js` checks every calculator card is in the ItemList, positions, no broken URLs, the BreadcrumbList and the description length. Sitemap lastmod is 2026-12-15 for /calculators/. `algorithm.js` is unchanged.
+- Version stamp is 1.0.169. Rollback is v1.0.168 at c9b53fe.
+
 ## 2026-12-13 — Stack pages: search snippets end on whole sentences (v1.0.168)
 
 - 19 of the 62 stack pages had a meta description cut mid-phrase by the 158-character clip, so Google showed endings like "a setup that wants two full inches and.", "a 5 in sine bar at 30." or "because." The six sine-bar pages (1.2941, 1.7101, 1.7365, 2.5882, 3.4202, 3.5355 and 7.0711 in) lost their whole "Stack height for a … sine bar at … degrees" sentence and showed only the block list. The 2.000 in page had 12 impressions at position 8.7 with 0 clicks (Search Console, Nov 13 to Dec 11).
